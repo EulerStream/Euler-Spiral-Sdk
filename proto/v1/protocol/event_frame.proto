@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.frame;
+
+import "v1/protocol/framing.proto";
+
+// One event between Euler Stream's own servers. A client is never sent this one: it gets JSON, or gateway.proto's over gRPC
+message EventFrame {
+
+  EventFrameContext context = 1;
+  string type = 2;
+  bytes payload = 3;        // the message `type` names, or TikTok's own bytes where that is a Webcast message
+
+}

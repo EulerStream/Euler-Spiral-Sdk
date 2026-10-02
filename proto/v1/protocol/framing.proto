@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.frame;
+
+import "v1/protocol/commands.proto";
+
+// Platform list
+enum Platform {
+
+  PLATFORM_TIKTOK = 0;
+
+}
+
+// Generic event context with each Event frame
+message EventFrameContext {
+
+  string channel = 1;                              // The channel (i.e. creator's username)
+
+  ServerContext server_context = 2;
+  optional PlatformContext platform_context = 3;
+  optional protocol.CommandContext command_context = 4;
+
+  message ServerContext {
+    string server_room_id = 1;
+    string server_event_id = 2;
+    int64 server_ts_ms = 3;                        // Current time on our own server
+    string connection_id = 4;                      // The receiving client's own connection
+
+  }
+
+  message PlatformContext {
+    optional string platform_room_id = 1;          // The subscription's numerical room identifier
+    optional string platform_event_id = 2;
+    optional int64 platform_ts_ms = 3;             // Timestamp on the event from the platform, if provided
+    optional Platform platform = 4;
+  }
+
+}

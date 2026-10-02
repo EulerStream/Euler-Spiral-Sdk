@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol;
+
+message CommandContext {
+
+  string correlation_id = 1; // Must be UUIDv4 format
+
+}
