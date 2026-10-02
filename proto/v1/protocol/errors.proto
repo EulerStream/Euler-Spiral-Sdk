@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol;
+
+// Raised by every SDK target; never sent on the wire
+enum SpiralErrorCode {
+
+  SPIRAL_ERROR_CODE_UNSPECIFIED = 0;
+  SPIRAL_ERROR_CODE_INVALID_OPTIONS = 1;
+  SPIRAL_ERROR_CODE_NOT_CONNECTED = 2;
+  SPIRAL_ERROR_CODE_CONNECT_FAILED = 3;
+  SPIRAL_ERROR_CODE_CLOSED = 4;
+  SPIRAL_ERROR_CODE_TIMEOUT = 5;
+  SPIRAL_ERROR_CODE_DECODE = 6;
+  SPIRAL_ERROR_CODE_UNSUPPORTED = 7;
+
+}
