@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol;
+
+// Gateway connection mode
+enum GatewayConnectionMode {
+
+  GATEWAY_CONNECTION_MODE_DIRECT = 0;
+  GATEWAY_CONNECTION_MODE_MULTIPLEXED = 1;
+
+}
+
+// Gateway transport
+enum GatewayTransport {
+
+  GATEWAY_TRANSPORT_WSS = 0;
+  GATEWAY_TRANSPORT_SSE = 1;     // Direct mode only
+  GATEWAY_TRANSPORT_GRPC = 2;    // Bidirectional streaming
+
+}
