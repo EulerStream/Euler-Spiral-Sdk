@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.tiktok;
+
+enum TikTokWebcastPlatform {
+  TIKTOK_WEBCAST_PLATFORM_UNSPECIFIED = 0;
+  TIKTOK_WEBCAST_PLATFORM_WEB = 1;
+  TIKTOK_WEBCAST_PLATFORM_MOBILE = 2;
+}
+
+message TikTokSubscribeCommandOptions {
+
+  oneof session {
+    string x_cookie_header = 1;
+    string x_oauth_token = 2;
+  }
+
+  optional bool normalize_unique_id = 3;  // Defaults to true
+  optional bool use_enterprise_api = 4;     // Defaults to false
+  TikTokWebcastPlatform webcast_platform = 5;
+
+}
