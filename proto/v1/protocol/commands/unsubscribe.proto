@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol.commands;
+
+import "v1/protocol/framing.proto";
+import "v1/protocol/commands.proto";
+
+message UnsubscribeCommand {
+
+  protocol.CommandContext context = 1;
+
+  frame.Platform platform = 2;
+  string channel = 3;
+
+}
+
+
+enum UnsubscribeCommandResponseCode {
+
+  UNSUBSCRIBE_RESPONSE_CODE_UNSPECIFIED = 0;
+  UNSUBSCRIBE_RESPONSE_CODE_UNSUBSCRIBED = 1;         // Idempotent, returns this if not currently subscribed
+  UNSUBSCRIBE_RESPONSE_CODE_ERROR = 2;
+
+}
+
+message UnsubscribeResult {
+
+  UnsubscribeCommandResponseCode code = 2;
+  optional string message = 3;
+
+}

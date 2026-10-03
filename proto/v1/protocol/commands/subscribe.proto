@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol.commands;
+
+import "v1/protocol/event_frame.proto";
+import "v1/protocol/framing.proto";
+import "v1/platforms/tiktok/common/subscribe_command_options.proto";
+import "v1/platforms/tiktok/common/close_detail.proto";
+import "v1/protocol/commands.proto";
+
+message SubscribeCommand {
+
+  protocol.CommandContext context = 1;
+
+  frame.Platform platform = 2;
+  string channel = 3;
+
+  oneof options {
+    tiktok.TikTokSubscribeCommandOptions tiktok = 10;
+  }
+
+}
+
+
+enum SubscribeCommandResponseCode {
+
+  SUBSCRIBE_RESPONSE_CODE_UNSPECIFIED = 0;
+  SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED = 1;             // Idempotent, returns this if already subscribed
+  SUBSCRIBE_RESPONSE_CODE_OFFLINE = 2;
+  SUBSCRIBE_RESPONSE_CODE_ERROR = 3;
+  SUBSCRIBE_RESPONSE_CODE_INVALID_OPTIONS = 4;        // legacy close 4400
+  SUBSCRIBE_RESPONSE_CODE_NO_PERMISSION = 5;          // legacy close 4403
+  SUBSCRIBE_RESPONSE_CODE_TOO_MANY_SUBSCRIPTIONS = 6; // legacy close 4429
+
+}
+
+message SubscribeResult {
+
+  SubscribeCommandResponseCode code = 2;
+  optional string message = 3;
+
+  repeated frame.EventFrame replay = 4;
+
+  // Set only between servers and the gateway: this server is shutting down, so the same subscribe may be sent again to another
+  optional bool retry_on_another_server = 5;
+
+  // Set only when the platform's connector refused for a reason of its own; absent when the server refused
+  oneof detail {
+    tiktok.TikTokCloseDetail tiktok = 100;
+  }
+
+}
+

@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol.commands;
+
+import "v1/protocol/framing.proto";
+import "v1/protocol/commands.proto";
+
+message SubscriptionsCommand {
+
+  protocol.CommandContext context = 1;
+
+}
+
+
+enum SubscriptionsCommandResponseCode {
+
+  SUBSCRIPTIONS_RESPONSE_CODE_UNSPECIFIED = 0;
+  SUBSCRIPTIONS_RESPONSE_CODE_LISTED = 1;             // Returned with an empty list when the socket has no subscriptions
+  SUBSCRIPTIONS_RESPONSE_CODE_ERROR = 2;
+
+}
+
+message Subscription {
+
+  frame.Platform platform = 1;
+  string channel = 2;
+  string shard_id = 3;
+
+}
+
+message SubscriptionsResult {
+
+  SubscriptionsCommandResponseCode code = 2;
+  optional string message = 3;
+
+  repeated Subscription subscriptions = 4;           // The current socket's subscriptions only
+
+}
