@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.tiktok;
+
+// The Webcast message a global event was made from
+message TikTokWebcastMessage {
+
+  string method = 1;                     // e.g. WebcastGiftMessage, which a client is sent as TikTokGiftEvent
+  bytes payload = 2;                     // as TikTok sent it; a client is sent the message decoded
+
+  optional int64 msg_id = 3;
+
+}

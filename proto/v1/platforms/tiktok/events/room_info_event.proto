@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.tiktok;
+
+message TikTokRoomInfoEvent {
+
+  string json = 1;
+
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.tiktok;
+
+// A Webcast message no schema version has. One a schema has goes out under its own name, e.g. TikTokLikeEvent
+message TikTokUnknownEvent {
+
+  string method = 1;
+  bytes payload = 2;                     // as TikTok sent it
+
+  optional int64 msg_id = 3;
+
+}
