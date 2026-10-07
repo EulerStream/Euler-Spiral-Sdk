@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+message GlobalUser {
+
+  string id = 1;
+  string username = 2;         // Username (e.g. tv_asahi_news)
+  string nickname = 3;         // Nickname (e.g. TV Asahi News)
+  GlobalUserAttributes attributes = 4;
+  repeated GlobalBadge badges = 5;
+
+}
+
+message GlobalUserAttributes {
+
+  bool is_moderator = 4;
+  bool is_subscriber = 5;
+  bool is_broadcaster = 6;
+  bool is_vip = 7;
+
+}
+
+message GlobalBadge {
+
+  string name = 1;
+  optional string version = 2;
+
+}

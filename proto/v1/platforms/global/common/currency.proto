@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+// Whether a value is real money or a platform's own currency
+enum GlobalCurrencyType {
+
+  GLOBAL_CURRENCY_TYPE_UNSPECIFIED = 0;
+  GLOBAL_CURRENCY_TYPE_FIAT = 1;
+  GLOBAL_CURRENCY_TYPE_VIRTUAL = 2;
+
+}
+
+// A platform's own virtual currency
+enum GlobalCurrency {
+
+  GLOBAL_CURRENCY_UNSPECIFIED = 0;
+  GLOBAL_CURRENCY_DIAMONDS = 1;
+  GLOBAL_CURRENCY_BITS = 2;
+  GLOBAL_CURRENCY_KICKS = 3;
+
+}
+
+// A value paid in real money
+message GlobalFiatCurrencyDetail {
+
+  optional string currency_iso = 1;   // ISO 4217 code, e.g. USD; absent when the platform does not say which currency
+
+}
+
+// A value paid in a platform's virtual currency
+message GlobalVirtualCurrencyDetail {
+
+  GlobalCurrency currency = 1;
+
+}
+
+// A monetary value
+message GlobalValue {
+
+  uint64 amount = 1;                  // fiat: micros of the currency (5.00 is 5000000); virtual: whole units
+  GlobalCurrencyType type = 2;
+
+  oneof detail {
+    GlobalFiatCurrencyDetail fiat = 3;
+    GlobalVirtualCurrencyDetail virtual = 4;
+  }
+
+}

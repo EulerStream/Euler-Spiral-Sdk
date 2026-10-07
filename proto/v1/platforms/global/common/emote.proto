@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+message GlobalTextRange {
+
+  uint32 start = 1;   // zero-based, inclusive, indexes into GlobalMessageSentEvent.text
+  uint32 end = 2;
+
+}
+
+message GlobalEmote {
+
+  string id = 1;
+  string name = 2;
+  optional string image_url = 3;
+  repeated GlobalTextRange positions = 4;
+
+}
