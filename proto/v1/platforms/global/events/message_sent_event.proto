@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/global/common/emote.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+
+message GlobalMessageSentEvent {
+
+  message Reply {
+
+    string parent_message_id = 1;
+    optional string parent_user_id = 2;
+
+  }
+
+  GlobalUser user = 1;
+  string text = 2;
+  repeated GlobalEmote emotes = 3;
+  optional Reply reply_to = 4;
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+  }
+
+}
