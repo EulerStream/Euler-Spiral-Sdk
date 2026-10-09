@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/tiktok/common/close_detail.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+
+enum GlobalRoomStatusState {
+  GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED = 0;
+  GLOBAL_ROOM_STATUS_STATE_CONNECTING = 1;
+  GLOBAL_ROOM_STATUS_STATE_CONNECTED = 2;
+  GLOBAL_ROOM_STATUS_STATE_RECONNECTING = 3;
+  GLOBAL_ROOM_STATUS_STATE_OFFLINE = 4;
+  GLOBAL_ROOM_STATUS_STATE_ENDED = 5;
+  GLOBAL_ROOM_STATUS_STATE_ERROR = 6;
+}
+
+message GlobalRoomStatusChangedEvent {
+
+  GlobalRoomStatusState state = 1;
+  optional uint32 attempt = 2;
+  optional bool terminal = 3;
+  optional string message = 4;
+
+  oneof detail {
+    tiktok.TikTokCloseDetail tiktok = 100;
+  }
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok_webcast_control_message = 110;
+  }
+
+}

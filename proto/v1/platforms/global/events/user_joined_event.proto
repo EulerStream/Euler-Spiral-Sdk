@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+
+message GlobalUserJoinedEvent {
+
+  GlobalUser user = 1;
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+  }
+
+}

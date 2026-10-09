@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/category.proto";
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/events/room_info_event.proto";
+
+// The room as it stood when it was connected to
+message GlobalRoomInfoEvent {
+
+  GlobalUser broadcaster = 1;
+  optional string title = 2;
+  optional uint32 viewer_count = 3;
+  optional int64 started_at_ms = 4;
+  repeated GlobalCategory categories = 5;
+  optional string cover_url = 6;
+
+  oneof source {
+    tiktok.TikTokRoomInfoEvent tiktok = 100;
+  }
+
+}

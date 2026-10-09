@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+
+message GlobalUserBannedEvent {
+
+  GlobalUser user = 1;
+  optional uint32 duration_seconds = 2;   // absent when it is permanent, or when the platform does not say how long
+  optional GlobalUser moderator = 3;      // who banned them
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+  }
+
+}
