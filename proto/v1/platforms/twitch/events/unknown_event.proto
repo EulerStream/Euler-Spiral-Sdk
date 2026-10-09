@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchUnknownEvent {
+
+  string line = 1;             // chat: the IRC line as received, CRLF stripped; empty for a Hermes notification
+
+  optional string topic = 2;   // Hermes: the notification's topic, without the channel id
+  optional string json = 3;    // Hermes: the notification's payload as received
+
+}

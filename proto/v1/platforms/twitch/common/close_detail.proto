@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchCloseReason {
+  TWITCH_CLOSE_REASON_UNSPECIFIED = 0;
+  TWITCH_CLOSE_REASON_RECONNECT_REQUESTED = 1;   // Twitch moved the socket (chat RECONNECT, Hermes reconnect) and the move failed
+  TWITCH_CLOSE_REASON_AUTHENTICATION_FAILED = 2; // NOTICE * :Login authentication failed
+  TWITCH_CLOSE_REASON_CHANNEL_SUSPENDED = 3;     // NOTICE msg_channel_suspended on JOIN
+  TWITCH_CLOSE_REASON_BANNED = 4;                // own PART after a ban
+  TWITCH_CLOSE_REASON_KEEPALIVE_TIMEOUT = 5;     // no longer sent: a silent socket is NO_MESSAGES_TIMEOUT
+  TWITCH_CLOSE_REASON_STREAM_DOWN = 6;           // Hermes stream-down, or the channel was found offline
+  TWITCH_CLOSE_REASON_SOCKET_CLOSED = 7;         // Twitch closed the socket without a reason of its own
+  TWITCH_CLOSE_REASON_SUBSCRIBE_TIMEOUT = 8;     // the socket did not confirm in time: Hermes a subscribe, chat its JOIN
+  TWITCH_CLOSE_REASON_CHANNEL_NOT_FOUND = 9;     // Twitch has no channel by that login
+  TWITCH_CLOSE_REASON_CHANNEL_FETCH_ERROR = 10;  // the channel lookup failed
+  TWITCH_CLOSE_REASON_CONNECT_FAILED = 11;       // the socket could not be opened
+  TWITCH_CLOSE_REASON_NO_MESSAGES_TIMEOUT = 12;  // nothing at all on a socket for 60 s, or no event for a while though the channel is live
+}
+
+// A Twitch room is two sockets, and the room ends when either does
+enum TwitchSocket {
+  TWITCH_SOCKET_UNSPECIFIED = 0;
+  TWITCH_SOCKET_CHAT = 1;                        // irc-ws.chat.twitch.tv
+  TWITCH_SOCKET_HERMES = 2;                      // hermes.twitch.tv
+}
+
+message TwitchCloseDetail {
+
+  TwitchCloseReason reason = 1;
+  optional string message = 2;
+  optional TwitchSocket socket = 3;              // the socket the reason is about
+  optional uint32 code = 4;                      // the WebSocket close code, when Twitch closed the socket
+
+}

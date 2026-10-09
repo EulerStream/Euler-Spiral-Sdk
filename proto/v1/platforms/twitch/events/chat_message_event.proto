@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchChatMessageEvent {
+
+  string channel = 1;
+  string login = 2;
+  string text = 3;
+  bool is_action = 4;                      // text began with \001ACTION (/me)
+
+  string id = 10;
+  string user_id = 11;
+  string room_id = 12;
+  string display_name = 13;
+  string color = 14;
+  string badges = 15;
+  string badge_info = 16;
+  string emotes = 17;
+  string flags = 18;
+  optional uint32 bits = 19;
+  bool mod = 20;
+  bool subscriber = 21;
+  bool turbo = 22;
+  bool vip = 23;
+  bool first_msg = 24;
+  bool returning_chatter = 25;
+  string user_type = 26;
+  int64 tmi_sent_ts = 27;
+  string client_nonce = 28;
+  string gifs = 29;
+
+  optional string reply_parent_msg_id = 30;
+  optional string reply_parent_user_id = 31;
+  optional string reply_parent_user_login = 32;
+  optional string reply_parent_display_name = 33;
+  optional string reply_parent_msg_body = 34;
+  optional string reply_thread_parent_msg_id = 35;
+  optional string reply_thread_parent_user_login = 36;
+
+  optional string source_id = 40;
+  optional string source_room_id = 41;
+  optional string source_badges = 42;
+  optional string source_badge_info = 43;
+  optional bool source_only = 44;
+
+  map<string, string> tags = 100;
+
+}
