@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchClearChatEvent {
+
+  string channel = 1;
+  optional string target_login = 2;        // absent when the whole room was cleared
+
+  string room_id = 10;
+  optional string target_user_id = 11;
+  optional uint32 ban_duration = 12;       // seconds; absent with a target means a permanent ban
+  int64 tmi_sent_ts = 13;
+
+  map<string, string> tags = 100;
+
+}
