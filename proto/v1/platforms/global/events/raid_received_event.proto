@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/twitch/events/user_notice_event.proto";
+
+message GlobalRaidReceivedEvent {
+
+  GlobalUser raider = 1;
+  optional uint32 viewer_count = 2;
+
+  oneof source {
+    twitch.TwitchUserNoticeEvent twitch = 101;
+  }
+
+}

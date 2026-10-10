@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/twitch/events/user_notice_event.proto";
+
+message GlobalSubscriptionGiftedEvent {
+
+  optional GlobalUser gifter = 1;        // absent when anonymous
+  optional GlobalUser recipient = 2;     // absent for community gifts
+  uint32 count = 3;
+  optional uint32 months = 4;
+  optional string tier = 5;
+
+  oneof source {
+    twitch.TwitchUserNoticeEvent twitch = 101;
+  }
+
+}
