@@ -5,7 +5,9 @@ package com.eulerstream.spiral.v1.protocol.commands;
 import "v1/protocol/event_frame.proto";
 import "v1/protocol/framing.proto";
 import "v1/platforms/tiktok/common/subscribe_command_options.proto";
+import "v1/platforms/twitch/common/subscribe_command_options.proto";
 import "v1/platforms/tiktok/common/close_detail.proto";
+import "v1/platforms/twitch/common/close_detail.proto";
 import "v1/protocol/commands.proto";
 
 message SubscribeCommand {
@@ -17,6 +19,7 @@ message SubscribeCommand {
 
   oneof options {
     tiktok.TikTokSubscribeCommandOptions tiktok = 10;
+    twitch.TwitchSubscribeCommandOptions twitch = 11;
   }
 
 }
@@ -47,6 +50,7 @@ message SubscribeResult {
   // Set only when the platform's connector refused for a reason of its own; absent when the server refused
   oneof detail {
     tiktok.TikTokCloseDetail tiktok = 100;
+    twitch.TwitchCloseDetail twitch = 101;
   }
 
 }

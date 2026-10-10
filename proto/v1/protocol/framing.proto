@@ -8,6 +8,7 @@ import "v1/protocol/commands.proto";
 enum Platform {
 
   PLATFORM_TIKTOK = 0;
+  PLATFORM_TWITCH = 1;
 
 }
 

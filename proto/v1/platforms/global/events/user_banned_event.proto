@@ -4,6 +4,7 @@ package com.eulerstream.spiral.v1.global;
 
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/twitch/events/clear_chat_event.proto";
 
 message GlobalUserBannedEvent {
 
@@ -13,6 +14,7 @@ message GlobalUserBannedEvent {
 
   oneof source {
     tiktok.TikTokWebcastMessage tiktok = 100;
+    twitch.TwitchClearChatEvent twitch = 101;
   }
 
 }
