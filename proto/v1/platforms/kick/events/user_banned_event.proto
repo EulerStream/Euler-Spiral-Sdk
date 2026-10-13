@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickUserBannedEvent {
+
+  KickEventCommon common = 1;             // event_id is the ban's id
+  KickUser user = 2;                      // who was banned
+  KickUser moderator = 3;                 // who banned them
+  bool permanent = 4;
+  optional uint32 duration_minutes = 5;   // a timeout's length, as Kick names it
+  optional int64 expire_time_ms = 6;      // when a timeout ends
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

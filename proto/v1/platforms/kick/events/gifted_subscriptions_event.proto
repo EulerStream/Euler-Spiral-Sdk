@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickGiftedSubscriptionsEvent {
+
+  KickEventCommon common = 1;
+  optional KickUser user = 2;             // the gifter, whom Kick names by name alone
+  repeated KickUser recipients = 3;       // named the same way
+  optional uint32 gifted_count = 4;       // how many subscriptions this gift gave
+  optional uint32 gifter_total = 5;       // how many the gifter has given the channel in all
+  optional string correlation_id = 6;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

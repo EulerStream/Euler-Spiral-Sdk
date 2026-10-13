@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickFollowersUpdatedEvent {
+
+  KickEventCommon common = 1;
+  optional KickUser user = 2;             // who followed or unfollowed, when Kick names them
+  uint32 follower_count = 3;              // the channel's followers after it
+  optional bool followed = 4;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
