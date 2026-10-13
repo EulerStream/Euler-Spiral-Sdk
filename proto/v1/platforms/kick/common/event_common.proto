@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+message KickEventCommon {
+
+  string room_id = 1;                     // the chat room the connection reads (Kick's chatroom id, also the frame's platformRoomId)
+  string channel_id = 2;                  // the channel that room is of
+  optional string event_id = 3;           // the id Kick gave this event, when it gave one
+  optional int64 create_time_ms = 4;      // when Kick says it happened, when it says
+
+}

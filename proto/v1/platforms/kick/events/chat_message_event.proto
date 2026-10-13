@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickChatMessageEvent {
+
+  KickEventCommon common = 1;             // event_id is the message's id
+  KickUser user = 2;
+  string content = 3;                     // emotes inline as [emote:<id>:<name>]
+  string type = 4;                        // "message" or "reply"
+  optional KickChatReply reply = 5;       // the message this one answers
+  optional string message_ref = 6;
+  optional string thread_parent_id = 7;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
+
+message KickChatReply {
+
+  string message_id = 1;
+  string content = 2;
+  KickUser user = 3;                      // who wrote the message that is answered
+
+}

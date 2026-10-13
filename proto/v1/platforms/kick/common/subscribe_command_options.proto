@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+message KickSubscribeCommandOptions {}

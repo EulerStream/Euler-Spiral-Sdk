@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+message KickUser {
+
+  string user_id = 1;                     // empty when Kick names the user by name alone
+  string unique_id = 2;                   // the handle (Kick's slug); empty when Kick sends none
+  string nickname = 3;                    // the name as shown (Kick's username)
+  optional string color = 4;
+  repeated KickBadge badges = 5;
+  optional string avatar_url = 6;         // only a KICKs gift's sender comes with one
+
+}
+
+message KickBadge {
+
+  string type = 1;
+  optional string text = 2;
+  optional uint32 count = 3;
+
+}

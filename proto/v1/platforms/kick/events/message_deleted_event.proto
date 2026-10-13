@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickMessageDeletedEvent {
+
+  KickEventCommon common = 1;             // event_id is the deletion's id
+  string message_id = 2;
+  bool ai_moderated = 3;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

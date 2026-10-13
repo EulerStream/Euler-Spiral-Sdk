@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+enum KickCloseReason {
+  KICK_CLOSE_REASON_UNSPECIFIED = 0;
+  KICK_CLOSE_REASON_REALTIME_ERROR = 1;        // Kick's realtime server answered an error, or told the client to disconnect
+  KICK_CLOSE_REASON_SUBSCRIPTION_FAILED = 2;   // the chat channel's subscription was refused or never confirmed
+  KICK_CLOSE_REASON_STREAM_ENDED = 3;          // KickStreamDownEvent
+  KICK_CLOSE_REASON_CHANNEL_BANNED = 4;        // KickStreamDownEvent.channel_banned
+  KICK_CLOSE_REASON_CHANNEL_NOT_FOUND = 5;     // 404 from the channel lookup
+  KICK_CLOSE_REASON_CHANNEL_FETCH_ERROR = 6;   // the channel lookup failed or was blocked
+  KICK_CLOSE_REASON_CONNECTION_CLOSED = 7;     // the realtime socket closed
+  KICK_CLOSE_REASON_NO_MESSAGES_TIMEOUT = 8;   // nothing at all for 60 s, or no event for a while though the channel is live
+}
+
+message KickCloseDetail {
+
+  KickCloseReason reason = 1;
+  optional string message = 2;
+
+}
