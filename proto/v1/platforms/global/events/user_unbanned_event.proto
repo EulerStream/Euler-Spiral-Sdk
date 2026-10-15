@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/kick/events/user_unbanned_event.proto";
+
+message GlobalUserUnbannedEvent {
+
+  GlobalUser user = 1;
+  optional GlobalUser moderator = 2;   // who lifted the ban
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    kick.KickUserUnbannedEvent kick = 102;
+  }
+
+}

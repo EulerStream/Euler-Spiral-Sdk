@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/kick/events/followers_updated_event.proto";
+
+message GlobalUserFollowedEvent {
+
+  optional GlobalUser user = 1;          // absent where the platform does not say who followed
+  optional uint32 follower_count = 2;    // the broadcaster's followers after it
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    kick.KickFollowersUpdatedEvent kick = 102;
+  }
+
+}
