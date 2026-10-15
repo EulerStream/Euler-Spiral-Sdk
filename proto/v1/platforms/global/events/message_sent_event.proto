@@ -6,6 +6,7 @@ import "v1/platforms/global/common/user.proto";
 import "v1/platforms/global/common/emote.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/chat_message_event.proto";
+import "v1/platforms/kick/events/chat_message_event.proto";
 
 message GlobalMessageSentEvent {
 
@@ -24,6 +25,7 @@ message GlobalMessageSentEvent {
   oneof source {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchChatMessageEvent twitch = 101;
+    kick.KickChatMessageEvent kick = 102;
   }
 
 }

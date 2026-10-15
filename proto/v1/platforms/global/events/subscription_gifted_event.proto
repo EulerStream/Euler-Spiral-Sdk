@@ -4,6 +4,7 @@ package com.eulerstream.spiral.v1.global;
 
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/twitch/events/user_notice_event.proto";
+import "v1/platforms/kick/events/gifted_subscriptions_event.proto";
 
 message GlobalSubscriptionGiftedEvent {
 
@@ -15,6 +16,7 @@ message GlobalSubscriptionGiftedEvent {
 
   oneof source {
     twitch.TwitchUserNoticeEvent twitch = 101;
+    kick.KickGiftedSubscriptionsEvent kick = 102;
   }
 
 }

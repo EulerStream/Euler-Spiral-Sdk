@@ -6,8 +6,10 @@ import "v1/protocol/event_frame.proto";
 import "v1/protocol/framing.proto";
 import "v1/platforms/tiktok/common/subscribe_command_options.proto";
 import "v1/platforms/twitch/common/subscribe_command_options.proto";
+import "v1/platforms/kick/common/subscribe_command_options.proto";
 import "v1/platforms/tiktok/common/close_detail.proto";
 import "v1/platforms/twitch/common/close_detail.proto";
+import "v1/platforms/kick/common/close_detail.proto";
 import "v1/protocol/commands.proto";
 
 message SubscribeCommand {
@@ -20,6 +22,7 @@ message SubscribeCommand {
   oneof options {
     tiktok.TikTokSubscribeCommandOptions tiktok = 10;
     twitch.TwitchSubscribeCommandOptions twitch = 11;
+    kick.KickSubscribeCommandOptions kick = 12;
   }
 
 }
@@ -51,6 +54,7 @@ message SubscribeResult {
   oneof detail {
     tiktok.TikTokCloseDetail tiktok = 100;
     twitch.TwitchCloseDetail twitch = 101;
+    kick.KickCloseDetail kick = 102;
   }
 
 }

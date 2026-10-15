@@ -9,6 +9,7 @@ enum Platform {
 
   PLATFORM_TIKTOK = 0;
   PLATFORM_TWITCH = 1;
+  PLATFORM_KICK = 2;
 
 }
 

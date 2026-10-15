@@ -5,6 +5,7 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/tiktok/common/close_detail.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/common/close_detail.proto";
+import "v1/platforms/kick/common/close_detail.proto";
 
 enum GlobalRoomStatusState {
   GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED = 0;
@@ -26,6 +27,7 @@ message GlobalRoomStatusChangedEvent {
   oneof detail {
     tiktok.TikTokCloseDetail tiktok = 100;
     twitch.TwitchCloseDetail twitch = 101;
+    kick.KickCloseDetail kick = 102;
   }
 
   oneof source {
