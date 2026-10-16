@@ -1,0 +1,84 @@
+import * as z from "zod/v4";
+import type {
+    KickSubscribeCommandOptions,
+    Platform,
+    TikTokSubscribeCommandOptions,
+    TwitchSubscribeCommandOptions,
+} from "./generated/events";
+
+
+// The words a connection's URL carries. A caller of the SDK writes these enums; a URL written by hand has the words themselves.
+export enum Transport {
+    WSS = "wss",
+    SSE = "sse",
+    GRPC = "grpc",
+}
+
+export enum ConnectionMode {
+    DIRECT = "direct",
+    MULTIPLEXED = "multiplexed",
+}
+
+export enum WebcastPlatform {
+    MOBILE = "mobile",
+    WEB = "web",
+}
+
+export enum PlatformName {
+    KICK = "kick",
+    TIKTOK = "tiktok",
+    TWITCH = "twitch",
+}
+
+
+// A value that is written into a cookie header: one that could end its pair and start another is refused
+export const CookieValueSchema = z.string().min(1).regex(
+    /^[^;,=\s\u0000-\u001f\u007f]+$/,
+    "not a valid cookie value",
+);
+
+const CookieSchema = z.object(
+    {
+        sessionId: CookieValueSchema,
+        ttTargetIdc: CookieValueSchema,
+    },
+).catchall(z.string());
+
+export const OAuthTokenSchema = z.string().regex(
+    /^[a-f0-9]{64}$/i,
+    "not a valid OAuth token",
+);
+
+// A caller writes a boolean, a URL carries its text
+const BooleanOptionSchema = z.union([z.boolean(), z.stringbool()]);
+
+// An option a URL leaves out takes the legacy contract's default
+export const TikTokOptionsSchema = z.object(
+    {
+        normalizeUniqueId: BooleanOptionSchema.default(true),
+        useEnterpriseApi: BooleanOptionSchema.default(false),
+        webcastPlatform: z.enum(WebcastPlatform).default(WebcastPlatform.WEB),
+        cookies: CookieSchema.optional(),
+        /** An access token of a TikTok OAuth app, in place of the cookies of the session it stands for */
+        oAuthToken: OAuthTokenSchema.optional(),
+    },
+).refine(
+    (options) => options.cookies === undefined || options.oAuthToken === undefined,
+    {
+        error: "You must provide either 'cookies' or 'oAuthToken', but not both.",
+        path: ["oAuthToken"],
+    },
+);
+
+
+export interface TikTokSessionCookies {
+    sessionId: string;
+    ttTargetIdc: string;
+}
+
+/** What a subscribe may say beside the channel, by platform. An option left out takes its default */
+export interface SubscribeOptions {
+    [Platform.PLATFORM_TIKTOK]: Partial<TikTokSubscribeCommandOptions>;
+    [Platform.PLATFORM_TWITCH]: Partial<TwitchSubscribeCommandOptions>;
+    [Platform.PLATFORM_KICK]: Partial<KickSubscribeCommandOptions>;
+}
