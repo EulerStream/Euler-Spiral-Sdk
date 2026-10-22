@@ -1,0 +1,190 @@
+import {afterEach, describe, expect, expectTypeOf, it, vi} from "vitest";
+import {
+    ConnectionMode,
+    Platform,
+    SubscribeCommandResponseCode,
+    type SpiralClient,
+    type WsTransportOptions,
+    SpiralClientEvent,
+} from "../src/common";
+import {SpiralWsClient, type SpiralWsParameters} from "../src/common";
+import {buildEvent, commandReply, startMockGateway, type CommandHandler, type MockGateway} from "./support/mock-gateway";
+
+const SUBSCRIBED = {
+    code: SubscribeCommandResponseCode.SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED,
+};
+const chatEvent = buildEvent(
+    "GlobalMessageSentEvent",
+    {
+        text: "hello",
+        user: {
+            id: "1",
+            username: "alice",
+        },
+    },
+);
+const replySubscribed: CommandHandler = (command, reply) => reply(commandReply(
+    command,
+    "SubscribeResult",
+    SUBSCRIBED,
+));
+
+const multiplexed: SpiralWsParameters = {
+    mode: ConnectionMode.MULTIPLEXED,
+    auth: {
+        apiKey: "k",
+    },
+};
+
+let gateway: MockGateway | undefined;
+let client: {close(): void} | undefined;
+
+afterEach(async () => {
+    client?.close();
+    client = undefined;
+    await gateway?.stop();
+    gateway = undefined;
+    vi.unstubAllEnvs();
+});
+
+async function connect(options: Omit<WsTransportOptions, "hostname"> = {}, onCommand?: CommandHandler): Promise<SpiralClient> {
+    gateway = await startMockGateway(onCommand);
+    const connected = new SpiralWsClient(
+        multiplexed,
+        {
+            hostname: new URL(gateway.url).host,
+            ...options,
+        },
+    );
+    client = connected;
+    await connected.connect();
+    return connected;
+}
+
+function recordFrames(target: SpiralClient) {
+    const seen = {
+        messages: [] as string[],
+        types: [] as string[],
+        natives: [] as string[],
+        unknown: [] as string[],
+    };
+    target.on(
+        SpiralClientEvent.GLOBAL_MESSAGE_SENT,
+        (frame) => seen.messages.push(frame.payload.text),
+    );
+    target.on(
+        SpiralClientEvent.TIKTOK_UNKNOWN,
+        (frame) => seen.natives.push(frame.payload.method),
+    );
+    target.on(
+        "frame",
+        (frame) => seen.types.push(frame.type),
+    );
+    target.on(
+        "unknown",
+        (frame) => seen.unknown.push(frame.type),
+    );
+    return seen;
+}
+
+describe("SpiralClient", () => {
+    it("connects with the parameters on the URL", async () => {
+        const connected = await connect();
+        expect(connected.connected).toBe(true);
+        expect(gateway!.connectionUrls).toEqual(["/?transport=wss&auth.apiKey=k&mode=multiplexed"]);
+    });
+
+    it("subscribes and resolves with the gateway's result", async () => {
+        const connected = await connect(
+            {},
+            replySubscribed,
+        );
+
+        const result = await connected.subscribe(
+            Platform.PLATFORM_TWITCH,
+            "xqc",
+        );
+
+        expect(result.code).toBe(SubscribeCommandResponseCode.SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED);
+        const sent = gateway!.received[0];
+        expect(sent.type).toBe("SubscribeCommand");
+        expect(sent.payload).toMatchObject(
+            {
+                platform: Platform.PLATFORM_TWITCH,
+                channel: "xqc",
+            },
+        );
+        expect(sent.payload.context?.correlationId).toBeTruthy();
+    });
+
+    it("dispatches an event by its name, and as unknown one it has no name for", async () => {
+        const connected = await connect();
+        const seen = recordFrames(connected);
+
+        gateway!.push(chatEvent);
+        gateway!.push(buildEvent(
+            "TikTokUnknownEvent",
+            {
+                method: "TikTokFutureEvent",
+                payload: "CJYB",
+            },
+        ));
+        gateway!.push(buildEvent(
+            "KickFutureEvent",
+            {},
+        ));
+
+        await vi.waitFor(() => expect(seen.types).toHaveLength(3));
+        expect(seen.messages).toEqual(["hello"]);
+        expect(seen.natives).toEqual(["TikTokFutureEvent"]);
+        expect(seen.unknown).toEqual(["KickFutureEvent"]);
+    });
+
+    it("names an event only if it can arrive as itself: one that comes inside a global event has no name to listen for", async () => {
+        const names = Object.values(SpiralClientEvent);
+
+        expect(names).not.toContain("KickChatMessageEvent");
+        expect(names).not.toContain("TwitchRoomInfoEvent");
+        // The whole chat cleared, and an unfollow, are nobody else's
+        expect(names).toEqual(expect.arrayContaining(["TwitchClearChatEvent", "KickFollowersUpdatedEvent"]));
+
+        const connected = await connect();
+        const seen = recordFrames(connected);
+        gateway!.push(buildEvent(
+            "KickChatMessageEvent",
+            {},
+        ));
+
+        await vi.waitFor(() => expect(seen.unknown).toEqual(["KickChatMessageEvent"]));
+    });
+
+    it("types an event's payload by its name, its enums by theirs", async () => {
+        const connected = await connect();
+
+        connected.on(SpiralClientEvent.GLOBAL_ROOM_STATUS_CHANGED, (event) => {
+            const type: SpiralClientEvent.GLOBAL_ROOM_STATUS_CHANGED = event.type;
+            expect(type).toBeDefined();
+            expectTypeOf(event.context.platformContext?.platform).toEqualTypeOf<Platform | undefined>();
+            expectTypeOf(event.payload).not.toHaveProperty("source");
+        });
+        connected.on(SpiralClientEvent.GLOBAL_GIFT_SENT, ({ payload }) => {
+            expectTypeOf(payload).toHaveProperty("twitch");
+            expectTypeOf(payload).toHaveProperty("tiktok");
+        });
+        connected.on(
+            "unknown",
+            (event) => expectTypeOf(event.payload).toEqualTypeOf<unknown>(),
+        );
+
+        connected.on(
+            // @ts-expect-error an event is named by its enum
+            "GlobalMessageSentEvent",
+            () => undefined,
+        );
+        connected.on(
+            // @ts-expect-error a name that is no event of ours
+            "GlobalNoSuchEvent",
+            () => undefined,
+        );
+    });
+});
