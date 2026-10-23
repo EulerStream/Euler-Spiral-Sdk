@@ -4,6 +4,8 @@ export * from "./utilities";
 export * from "./tiktok-name-mapper";
 export * from "./transports/base/transport";
 export * from "./transports/ws/transport";
+export * from "./transports/sse/transport";
 export * from "./clients/base-client";
 export * from "./clients/spiral-client";
 export * from "./clients/ws-client";
+export * from "./clients/sse-client";
