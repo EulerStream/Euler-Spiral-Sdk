@@ -1,7 +1,9 @@
 import {afterEach, describe, expect, expectTypeOf, it, vi} from "vitest";
 import {
+    ClientCloseCode,
     ConnectionMode,
     Platform,
+    SpiralErrorCode,
     SubscribeCommandResponseCode,
     type SpiralClient,
     type WsTransportOptions,
@@ -156,6 +158,116 @@ describe("SpiralClient", () => {
         ));
 
         await vi.waitFor(() => expect(seen.unknown).toEqual(["KickChatMessageEvent"]));
+    });
+
+    it("rejects in-flight commands with CLOSED carrying the gateway's close code", async () => {
+        const connected = await connect(
+            {},
+            () => gateway?.closeAll(ClientCloseCode.CLIENT_CLOSE_CODE_INVALID_AUTH),
+        );
+        const closed = new Promise<ClientCloseCode>((resolve) => connected.once(
+            "close",
+            (code) => resolve(code),
+        ));
+
+        await expect(connected.subscribe(
+            Platform.PLATFORM_TWITCH,
+            "xqc",
+        )).rejects.toMatchObject(
+            {
+                name: "SpiralError",
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_CLOSED,
+                closeCode: ClientCloseCode.CLIENT_CLOSE_CODE_INVALID_AUTH,
+            },
+        );
+        expect(await closed).toBe(ClientCloseCode.CLIENT_CLOSE_CODE_INVALID_AUTH);
+        expect(connected.connected).toBe(false);
+    });
+
+    it("times out a command and still emits the late reply without an error", async () => {
+        const connected = await connect({
+            commandTimeoutMs: 50,
+        }, (command, reply) =>
+            setTimeout(
+                () => reply(commandReply(
+                    command,
+                    "SubscribeResult",
+                    SUBSCRIBED,
+                )),
+                100,
+            ));
+        const errors: unknown[] = [];
+        connected.on(
+            "error",
+            (error) => errors.push(error),
+        );
+        const lateReply = new Promise((resolve) => connected.once(
+            SpiralClientEvent.GLOBAL_COMMAND,
+            resolve,
+        ));
+
+        await expect(connected.subscribe(
+            Platform.PLATFORM_TWITCH,
+            "xqc",
+        )).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_TIMEOUT,
+            },
+        );
+        await lateReply;
+        expect(errors).toEqual([]);
+    });
+
+    it("rejects with DECODE at once when a JSON reply carries a result type outside the schema", async () => {
+        const connected = await connect({
+            commandTimeoutMs: 5_000,
+        }, (command, reply) =>
+            reply(JSON.stringify(
+                {
+                    context: {},
+                    type: "GlobalCommandEvent",
+                    payload: {
+                        context: {
+                            correlationId: command.payload.context?.correlationId,
+                        },
+                        type: "ErrorResult",
+                        payload: {
+                            reason: "nope",
+                        },
+                    },
+                },
+            )));
+        const started = Date.now();
+
+        await expect(connected.subscriptions()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_DECODE,
+            },
+        );
+        expect(Date.now() - started).toBeLessThan(1_000);
+    });
+
+    it("never times out a command when commandTimeoutMs is Infinity", async () => {
+        const connected = await connect({
+            commandTimeoutMs: Number.POSITIVE_INFINITY,
+        }, (command, reply) =>
+            setTimeout(
+                () => reply(commandReply(
+                    command,
+                    "SubscribeResult",
+                    SUBSCRIBED,
+                )),
+                50,
+            ));
+
+        await expect(connected.subscribe(
+            Platform.PLATFORM_TWITCH,
+            "xqc",
+        )).resolves.toMatchObject(
+            {
+                code: SubscribeCommandResponseCode.SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED,
+            },
+        );
     });
 
     it("types an event's payload by its name, its enums by theirs", async () => {
