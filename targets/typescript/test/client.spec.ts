@@ -3,12 +3,14 @@ import {
     ClientCloseCode,
     ConnectionMode,
     Platform,
+    PlatformName,
     SpiralErrorCode,
     SubscribeCommandResponseCode,
     type SpiralClient,
     type WsTransportOptions,
     SpiralClientEvent,
 } from "../src/common";
+import {SpiralSseClient, type SpiralSseParameters} from "../src/common";
 import {SpiralWsClient, type SpiralWsParameters} from "../src/common";
 import {buildEvent, commandReply, startMockGateway, type CommandHandler, type MockGateway} from "./support/mock-gateway";
 
@@ -36,6 +38,15 @@ const multiplexed: SpiralWsParameters = {
     auth: {
         apiKey: "k",
     },
+};
+
+const directOverSse: SpiralSseParameters = {
+    mode: ConnectionMode.DIRECT,
+    auth: {
+        apiKey: "k",
+    },
+    platform: PlatformName.TWITCH,
+    uniqueId: "xqc",
 };
 
 let gateway: MockGateway | undefined;
@@ -266,6 +277,51 @@ describe("SpiralClient", () => {
         )).resolves.toMatchObject(
             {
                 code: SubscribeCommandResponseCode.SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED,
+            },
+        );
+    });
+
+    it("receives over SSE and refuses to send commands on it", async () => {
+        class FakeEventSource {
+            public readyState = 0;
+            public onopen: ((event: unknown) => void) | null = null;
+            public onmessage: ((event: {data: unknown}) => void) | null = null;
+            public onerror: ((event: unknown) => void) | null = null;
+            constructor(public readonly url: string) {
+                setTimeout(() => {
+                    this.readyState = 1;
+                    this.onopen?.({});
+                    this.onmessage?.(
+                        {
+                            data: chatEvent,
+                        },
+                    );
+                }, 0);
+            }
+            public addEventListener() {
+                // This stream is never closed by the gateway
+            }
+            public close() {
+                this.readyState = 2;
+            }
+        }
+        const sse = new SpiralSseClient(
+            directOverSse,
+            {
+                hostname: "localhost:1",
+                EventSource: FakeEventSource,
+            },
+        );
+        client = sse;
+        const seen = recordFrames(sse);
+
+        await sse.connect();
+
+        expect(sse.transport.url.toString()).toBe("http://localhost:1/twitch/@xqc?transport=sse&auth.apiKey=k&mode=direct");
+        await vi.waitFor(() => expect(seen.messages).toEqual(["hello"]));
+        await expect(sse.subscriptions()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_UNSUPPORTED,
             },
         );
     });
