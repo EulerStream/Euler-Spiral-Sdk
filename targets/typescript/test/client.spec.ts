@@ -6,6 +6,7 @@ import {
     PlatformName,
     SpiralErrorCode,
     SubscribeCommandResponseCode,
+    TikTokWebcastPlatform,
     type SpiralClient,
     type WsTransportOptions,
     SpiralClientEvent,
@@ -277,6 +278,90 @@ describe("SpiralClient", () => {
         )).resolves.toMatchObject(
             {
                 code: SubscribeCommandResponseCode.SUBSCRIBE_RESPONSE_CODE_SUBSCRIBED,
+            },
+        );
+    });
+
+    it("reconnects straight after close()", async () => {
+        const connected = await connect();
+
+        connected.close();
+        await connected.connect();
+
+        expect(connected.connected).toBe(true);
+        await vi.waitFor(() => expect(gateway?.connectionUrls).toHaveLength(2));
+    });
+
+    it("shares one connection attempt between concurrent connect() calls", async () => {
+        gateway = await startMockGateway();
+        const connected = new SpiralWsClient(
+            multiplexed,
+            {
+                hostname: new URL(gateway.url).host,
+            },
+        );
+        client = connected;
+
+        await Promise.all([connected.connect(), connected.connect()]);
+
+        expect(connected.connected).toBe(true);
+        expect(gateway.connectionUrls).toHaveLength(1);
+    });
+
+    it("sends the options of the platform it names, under that platform", async () => {
+        const connected = await connect(
+            {},
+            replySubscribed,
+        );
+
+        await connected.subscribe(
+            Platform.PLATFORM_TIKTOK,
+            "streamer",
+            {
+                useEnterpriseApi: true,
+                webcastPlatform: TikTokWebcastPlatform.TIKTOK_WEBCAST_PLATFORM_MOBILE,
+            },
+        );
+
+        expect(gateway!.received[0].payload).toMatchObject(
+            {
+                platform: "PLATFORM_TIKTOK",
+                channel: "streamer",
+                tiktok: {
+                    useEnterpriseApi: true,
+                    webcastPlatform: "TIKTOK_WEBCAST_PLATFORM_MOBILE",
+                },
+            },
+        );
+    });
+
+    it("refuses to send before connect", async () => {
+        const unconnected = new SpiralWsClient(
+            multiplexed,
+            {
+                hostname: "127.0.0.1:1",
+            },
+        );
+        await expect(unconnected.subscriptions()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_NOT_CONNECTED,
+            },
+        );
+    });
+
+    it("rejects connect with CONNECT_FAILED when nothing is listening", async () => {
+        const stopped = await startMockGateway();
+        await stopped.stop();
+        const unreachable = new SpiralWsClient(
+            multiplexed,
+            {
+                hostname: new URL(stopped.url).host,
+            },
+        );
+        client = unreachable;
+        await expect(unreachable.connect()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_CONNECT_FAILED,
             },
         );
     });
