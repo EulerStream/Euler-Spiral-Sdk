@@ -411,6 +411,22 @@ describe("SpiralClient", () => {
         );
     });
 
+    it("reports a message it cannot read as a DECODE error, and stays connected", async () => {
+        const connected = await connect();
+        const codes: SpiralErrorCode[] = [];
+        connected.on(
+            "error",
+            (error) => codes.push(error.code),
+        );
+
+        gateway!.push("not json");
+        gateway!.push("null");
+        gateway!.push('{"payload":{}}');
+
+        await vi.waitFor(() => expect(codes).toEqual(Array(3).fill(SpiralErrorCode.SPIRAL_ERROR_CODE_DECODE)));
+        expect(connected.connected).toBe(true);
+    });
+
     it("types an event's payload by its name, its enums by theirs", async () => {
         const connected = await connect();
 
