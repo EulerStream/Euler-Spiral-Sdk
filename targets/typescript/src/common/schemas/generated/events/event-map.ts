@@ -14,6 +14,7 @@ import type {
   GlobalUserFollowedEvent,
   GlobalUserJoinedEvent,
   GlobalUserUnbannedEvent,
+  GlobalViewerCountEvent,
   KickChannelSubscriptionEvent,
   KickFollowersUpdatedEvent,
   KickUnknownEvent,
@@ -39,6 +40,7 @@ export enum SpiralClientEvent {
   GLOBAL_USER_FOLLOWED = "GlobalUserFollowedEvent",
   GLOBAL_USER_JOINED = "GlobalUserJoinedEvent",
   GLOBAL_USER_UNBANNED = "GlobalUserUnbannedEvent",
+  GLOBAL_VIEWER_COUNT = "GlobalViewerCountEvent",
   KICK_CHANNEL_SUBSCRIPTION = "KickChannelSubscriptionEvent",
   KICK_FOLLOWERS_UPDATED = "KickFollowersUpdatedEvent",
   KICK_UNKNOWN = "KickUnknownEvent",
@@ -373,6 +375,7 @@ export interface SpiralEvents {
   [SpiralClientEvent.GLOBAL_USER_FOLLOWED]: GlobalUserFollowedEvent;
   [SpiralClientEvent.GLOBAL_USER_JOINED]: GlobalUserJoinedEvent;
   [SpiralClientEvent.GLOBAL_USER_UNBANNED]: GlobalUserUnbannedEvent;
+  [SpiralClientEvent.GLOBAL_VIEWER_COUNT]: GlobalViewerCountEvent;
   [SpiralClientEvent.KICK_CHANNEL_SUBSCRIPTION]: KickChannelSubscriptionEvent;
   [SpiralClientEvent.KICK_FOLLOWERS_UPDATED]: KickFollowersUpdatedEvent;
   [SpiralClientEvent.KICK_UNKNOWN]: KickUnknownEvent;
