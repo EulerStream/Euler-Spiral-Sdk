@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/twitch/events/viewer_count_event.proto";
+import "v1/platforms/kick/events/viewer_count_event.proto";
+
+message GlobalViewerCountEvent {
+
+  uint32 viewer_count = 1;   // watching now, not in all
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    twitch.TwitchViewerCountEvent twitch = 101;
+    kick.KickViewerCountEvent kick = 102;
+  }
+
+}

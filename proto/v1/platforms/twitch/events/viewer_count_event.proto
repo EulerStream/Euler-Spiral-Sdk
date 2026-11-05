@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchViewerCountEvent {
+
+  double server_time = 1;                  // seconds since the epoch, with a fraction
+  uint32 viewers = 2;
+
+  string collaboration_status = 10;
+  uint32 collaboration_viewers = 11;
+  string costream_status = 12;
+  uint32 costream_viewers = 13;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

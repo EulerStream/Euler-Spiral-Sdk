@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickViewerCountEvent {              // Kick's "ViewerCountUpdated"
+
+  KickEventCommon common = 1;             // create_time_ms is when Kick measured the count
+  uint32 viewer_count = 2;
+  optional int64 sequence = 3;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
