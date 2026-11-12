@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+message KickRoomInfoEvent {
+
+  string json = 1;                        // the channel as the API's Kick room info route answers it: unique_id, user and room_info
+
+}

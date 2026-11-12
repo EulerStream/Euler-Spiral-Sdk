@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+// The channel and its stream, filled from what the API's Twitch room info route answered when the room was resolved
+message TwitchRoomInfoEvent {
+
+  string id = 1;
+  string login = 2;
+  string display_name = 3;
+
+  string stream_id = 10;
+  string stream_type = 11;                 // e.g. live
+  optional string title = 12;
+  uint32 viewers_count = 13;
+  string created_at = 14;                  // when the stream started: RFC 3339 in UTC to the second, built from the API's Unix seconds
+
+  optional string game_id = 20;
+  optional string game_name = 21;
+
+}
