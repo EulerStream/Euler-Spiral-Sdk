@@ -5,7 +5,9 @@
 // source: v1/platforms/global/events/room_info_event.proto
 
 /* eslint-disable */
+import type { KickRoomInfoEvent } from "../../kick/events/room_info_event";
 import type { TikTokRoomInfoEvent } from "../../tiktok/events/room_info_event";
+import type { TwitchRoomInfoEvent } from "../../twitch/events/room_info_event";
 import type { GlobalCategory } from "../common/category";
 import type { GlobalUser } from "../common/user";
 
@@ -18,4 +20,6 @@ export interface GlobalRoomInfoEvent {
   categories: GlobalCategory[];
   coverUrl?: string | undefined;
   tiktok?: TikTokRoomInfoEvent | undefined;
+  twitch?: TwitchRoomInfoEvent | undefined;
+  kick?: KickRoomInfoEvent | undefined;
 }
