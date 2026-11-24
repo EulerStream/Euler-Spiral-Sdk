@@ -7,6 +7,7 @@ enum GatewayConnectionMode {
 
   GATEWAY_CONNECTION_MODE_DIRECT = 0;
   GATEWAY_CONNECTION_MODE_MULTIPLEXED = 1;
+  GATEWAY_CONNECTION_MODE_LEGACY = 2;    // WebSocket only; the default on the legacy host
 
 }
 
