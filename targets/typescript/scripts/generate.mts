@@ -25,6 +25,7 @@ const TYPE_OPTIONS = [
 const NOT_SENT = new Set([
   "v1/protocol/connection.proto",
   "v1/protocol/event_frame.proto",
+  "v1/platforms/tiktok/events/push_frame_event.proto",
 ]);
 const TIKTOK_MESSAGE = "v1/platforms/tiktok/common/webcast_message.proto";
 const COMMAND_EVENT = "v1/platforms/global/events/command_event.proto";
