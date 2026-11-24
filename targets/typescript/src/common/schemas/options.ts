@@ -17,6 +17,7 @@ export enum Transport {
 export enum ConnectionMode {
     DIRECT = "direct",
     MULTIPLEXED = "multiplexed",
+    LEGACY = "legacy",
 }
 
 export enum WebcastPlatform {
