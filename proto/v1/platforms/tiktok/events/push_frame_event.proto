@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.tiktok;
+
+message TikTokPushFrameEvent {
+
+  bytes frame = 1;           // TikTok's WebcastPushFrame, payload inflated, each message's payload emptied
+  uint32 message_count = 2;  // the frames published immediately before this one that came from this push frame
+
+}
