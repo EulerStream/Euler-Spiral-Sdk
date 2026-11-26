@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.protocol;
+
+import "google/protobuf/struct.proto";
+import "v1/protocol/framing.proto";
+
+// The gateway over gRPC. The call is the connection mode; protobuf is the envelope alone, and what it carries is the same
+// JSON a WebSocket or SSE client is sent
+service SpiralGateway {
+
+  // Opens with a SubscribeCommand
+  rpc Direct(CommandFrame) returns (stream EventFrame);
+  rpc Multiplexed(stream CommandFrame) returns (stream EventFrame);
+
+}
+
+message EventFrame {
+
+  frame.EventFrameContext context = 1;
+  string type = 2;                        // e.g. GlobalMessageSentEvent, or a TikTok message such as TikTokGiftEvent
+  google.protobuf.Struct payload = 3;     // the event's JSON
+
+}
+
+message CommandFrame {
+
+  string type = 1;                        // e.g. SubscribeCommand
+  google.protobuf.Struct payload = 2;     // the command's JSON
+
+}
