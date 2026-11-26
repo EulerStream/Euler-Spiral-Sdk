@@ -14,6 +14,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@bufbuild/protobuf": "^2.12.0",
     "@types/node": "^22.19.17",
     "@types/ws": "^8.18.1",
     "tiktok-live-proto-full-types": "0.2.0",
