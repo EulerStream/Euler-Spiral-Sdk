@@ -3,8 +3,28 @@
   "version": "0.1.0",
   "author": "eulerstream",
   "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./browser": {
+      "source": "./src/browser/index.ts",
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./server": {
+      "browser": null,
+      "source": "./src/server/index.ts",
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./legacy": {
+      "source": "./src/legacy/index.ts",
+      "types": "./dist/legacy.d.ts",
+      "import": "./dist/legacy.js"
+    }
+  },
   "scripts": {
     "generate": "tsx scripts/generate.mts",
+    "build": "tsdown --config-loader unconfig",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts && tsc --noEmit -p test/browser/tsconfig.json"
@@ -20,6 +40,7 @@
     "@types/ws": "^8.18.1",
     "tiktok-live-proto-full-types": "0.2.0",
     "ts-proto": "^2.11.6",
+    "tsdown": "^0.21.10",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
