@@ -1,6 +1,7 @@
 import type * as v2 from "tiktok-live-proto-full-types/v2";
 import type * as v3 from "tiktok-live-proto-full-types/v3";
 import {afterEach, describe, expect, expectTypeOf, it, vi} from "vitest";
+import {SpiralErrorCode} from "../src/common";
 import {createLegacyUrl, TikTokSpiralClient, type DecodedData} from "../src/legacy";
 import {startMockGateway, type MockGateway} from "./support/mock-gateway";
 
@@ -141,5 +142,88 @@ describe("TikTokSpiralClient", () => {
         expect(connected.transport.url.searchParams.get("features.schemaVersion")).toBe("v3");
         expectTypeOf(connected).not.toHaveProperty("send");
         expectTypeOf(connected).not.toHaveProperty("subscribe");
+    });
+
+    it("emits binary frames as raw beside the JSON events when rawMessages is on", async () => {
+        gateway = await startMockGateway();
+        const connected = new TikTokSpiralClient(
+            {
+                uniqueId: "@user",
+                features: {
+                    rawMessages: true,
+                },
+            },
+            {
+                hostname: new URL(gateway.url).host,
+            },
+        );
+        client = connected;
+        const frames: Uint8Array[] = [];
+        const messages: string[] = [];
+        const agents: string[] = [];
+        const errors: SpiralErrorCode[] = [];
+        connected.on(
+            "raw",
+            (frame) => frames.push(frame),
+        );
+        connected.on(
+            "message",
+            (event) => messages.push(event.type),
+        );
+        connected.on(
+            "tiktok.connect",
+            (data) => agents.push(data.agentId),
+        );
+        connected.on(
+            "error",
+            (error) => errors.push(error.code),
+        );
+
+        await connected.connect();
+        gateway.push(new Uint8Array([1, 2, 3]));
+        gateway.push(JSON.stringify(
+            {
+                timestamp: 1,
+                messages: [{
+                    type: "tiktok.connect",
+                    data: {
+                        agentId: "deprecated-1",
+                    },
+                }],
+            },
+        ));
+
+        await vi.waitFor(() => expect(agents).toEqual(["deprecated-1"]));
+        expect(frames).toEqual([new Uint8Array([1, 2, 3])]);
+        expect(messages).toEqual(["tiktok.connect"]);
+        expect(errors).toEqual([]);
+    });
+
+    it("reports a binary or malformed frame as a DECODE error", async () => {
+        gateway = await startMockGateway();
+        const connected = new TikTokSpiralClient(
+            {
+                uniqueId: "@user",
+            },
+            {
+                hostname: new URL(gateway.url).host,
+            },
+        );
+        client = connected;
+        const errors: SpiralErrorCode[] = [];
+        connected.on(
+            "error",
+            (error) => errors.push(error.code),
+        );
+
+        await connected.connect();
+        gateway.push(new Uint8Array([1, 2, 3]));
+        gateway.push(JSON.stringify(
+            {
+                nope: true,
+            },
+        ));
+
+        await vi.waitFor(() => expect(errors).toEqual([SpiralErrorCode.SPIRAL_ERROR_CODE_DECODE, SpiralErrorCode.SPIRAL_ERROR_CODE_DECODE]));
     });
 });
