@@ -7,10 +7,12 @@ import {
     SubscribeCommandResponseCode,
     type JsonObject,
     type SpiralClient,
+    type SpiralEvent,
     SpiralClientEvent,
 } from "../../src/common";
 import {buildCommandReply} from "../support/mock-gateway";
 import {
+    decodeEventFrame,
     encodeEventFrame,
     encodeEventPayload,
     SpiralGrpcClient,
@@ -172,5 +174,117 @@ describe("SpiralGrpcClient", () => {
             ClientCloseCode.CLIENT_CLOSE_CODE_MAX_LIFETIME_EXCEEDED,
             "max lifetime",
         );
+    });
+
+    it("connect() to an address nothing listens on rejects instead of hanging", async () => {
+        const unreachable = new SpiralGrpcClient(
+            multiplexed,
+            {
+                hostname: "127.0.0.1:1",
+            },
+        );
+        client = unreachable;
+
+        await expect(unreachable.connect()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_CONNECT_FAILED,
+            },
+        );
+    });
+
+    it("close() emits close once, even when the status arrives afterwards", async () => {
+        const connected = await start(multiplexed);
+        const closed = vi.fn();
+        connected.on(
+            "close",
+            closed,
+        );
+
+        await connected.connect();
+        connected.close();
+        await new Promise((resolve) => setTimeout(
+            resolve,
+            100,
+        ));
+
+        expect(closed).toHaveBeenCalledTimes(1);
+        expect(closed).toHaveBeenCalledWith(
+            ClientCloseCode.CLIENT_CLOSE_CODE_NORMAL,
+            "",
+        );
+    });
+
+    it("does not compile with a transport of the caller's", () => {
+        const wrong: SpiralGrpcParameters = {
+            ...multiplexed,
+            // @ts-expect-error the client sets its own transport
+            transport: "wss",
+        };
+
+        expect(new SpiralGrpcClient(wrong).transport.url.protocol).toBe("https:");
+    });
+
+    it("gives an event the same as its JSON, whatever the payload holds", async () => {
+        const payload = {
+            text: "héllo 👋",
+            count: 0,
+            ratio: 0.5,
+            flag: false,
+            nothing: null,
+            kinds: [],
+            empty: {},
+            nested: [{
+                a: [1, "2", [true]],
+            }],
+            id: "7412345678901234567",
+        };
+        const connected = await start(multiplexed);
+        const events: SpiralEvent[] = [];
+        connected.on(
+            "frame",
+            (event) => events.push(event),
+        );
+
+        await connected.connect();
+        gateway!.push(buildFrame(
+            "GlobalMessageSentEvent",
+            payload,
+        ));
+
+        await vi.waitFor(() => expect(events).toHaveLength(1));
+        expect(events[0]).toEqual(
+            {
+                type: "GlobalMessageSentEvent",
+                context: EventFrameContext.toJSON(CONTEXT),
+                payload,
+            },
+        );
+        expect(events[0].context).toMatchObject(
+            {
+                platformContext: {
+                    platform: Platform.PLATFORM_TWITCH,
+                },
+            },
+        );
+    });
+
+    it("decodes a frame whose payload was encoded apart from it, once for many clients", () => {
+        const shared = encodeEventPayload(CHAT);
+
+        expect(["a", "b"].map((channel) => decodeEventFrame(encodeEventFrame(
+            "GlobalMessageSentEvent",
+            {
+                ...CONTEXT,
+                channel,
+            },
+            shared,
+        )))).toMatchObject(["a", "b"].map((channel) => (
+            {
+                context: {
+                    channel,
+                },
+                payload: CHAT,
+            }
+        )));
     });
 });
