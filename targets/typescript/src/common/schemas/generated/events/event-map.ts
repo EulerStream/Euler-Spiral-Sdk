@@ -20,6 +20,7 @@ import type {
   KickUnknownEvent,
   TikTokUnknownEvent,
   TwitchClearChatEvent,
+  TwitchStreamUpEvent,
   TwitchUnknownEvent,
   TwitchUserNoticeEvent,
 } from ".";
@@ -356,6 +357,7 @@ export enum SpiralClientEvent {
   TIKTOK_WHISPER = "TikTokWhisperEvent",
   TIKTOK_WISHLIST_UPDATE = "TikTokWishlistUpdateEvent",
   TWITCH_CLEAR_CHAT = "TwitchClearChatEvent",
+  TWITCH_STREAM_UP = "TwitchStreamUpEvent",
   TWITCH_UNKNOWN = "TwitchUnknownEvent",
   TWITCH_USER_NOTICE = "TwitchUserNoticeEvent",
 }
@@ -381,6 +383,7 @@ export interface SpiralEvents {
   [SpiralClientEvent.KICK_UNKNOWN]: KickUnknownEvent;
   [SpiralClientEvent.TIKTOK_UNKNOWN]: TikTokUnknownEvent;
   [SpiralClientEvent.TWITCH_CLEAR_CHAT]: TwitchClearChatEvent;
+  [SpiralClientEvent.TWITCH_STREAM_UP]: TwitchStreamUpEvent;
   [SpiralClientEvent.TWITCH_UNKNOWN]: TwitchUnknownEvent;
   [SpiralClientEvent.TWITCH_USER_NOTICE]: TwitchUserNoticeEvent;
 }

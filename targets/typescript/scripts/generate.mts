@@ -133,6 +133,7 @@ const inGlobal = new Set(protos
 const SENT_ALONE = [
   "KickFollowersUpdatedEvent",
   "TwitchClearChatEvent",
+  "TwitchStreamUpEvent",
   "TwitchUserNoticeEvent",
 ];
 

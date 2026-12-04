@@ -44,6 +44,8 @@ export * from "./v1/platforms/twitch/events/chat_message_event";
 export * from "./v1/platforms/twitch/events/clear_chat_event";
 export * from "./v1/platforms/twitch/events/clear_message_event";
 export * from "./v1/platforms/twitch/events/room_info_event";
+export * from "./v1/platforms/twitch/events/stream_down_event";
+export * from "./v1/platforms/twitch/events/stream_up_event";
 export * from "./v1/platforms/twitch/events/unknown_event";
 export * from "./v1/platforms/twitch/events/user_notice_event";
 export * from "./v1/platforms/twitch/events/viewer_count_event";

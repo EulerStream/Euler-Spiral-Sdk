@@ -9,6 +9,8 @@ import type { KickCloseDetail } from "../../kick/common/close_detail";
 import type { TikTokCloseDetail } from "../../tiktok/common/close_detail";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchCloseDetail } from "../../twitch/common/close_detail";
+import type { TwitchStreamDownEvent } from "../../twitch/events/stream_down_event";
+import type { TwitchStreamUpEvent } from "../../twitch/events/stream_up_event";
 
 export enum GlobalRoomStatusState {
   GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED = "GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED",
@@ -29,4 +31,6 @@ export interface GlobalRoomStatusChangedEvent {
   twitch?: TwitchCloseDetail | undefined;
   kick?: KickCloseDetail | undefined;
   tiktokWebcastControlMessage?: TikTokWebcastMessage | undefined;
+  twitchStreamUp?: TwitchStreamUpEvent | undefined;
+  twitchStreamDown?: TwitchStreamDownEvent | undefined;
 }
