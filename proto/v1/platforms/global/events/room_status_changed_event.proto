@@ -5,6 +5,8 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/tiktok/common/close_detail.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/common/close_detail.proto";
+import "v1/platforms/twitch/events/stream_down_event.proto";
+import "v1/platforms/twitch/events/stream_up_event.proto";
 import "v1/platforms/kick/common/close_detail.proto";
 
 enum GlobalRoomStatusState {
@@ -32,6 +34,8 @@ message GlobalRoomStatusChangedEvent {
 
   oneof source {
     tiktok.TikTokWebcastMessage tiktok_webcast_control_message = 110;
+    twitch.TwitchStreamUpEvent twitch_stream_up = 113;
+    twitch.TwitchStreamDownEvent twitch_stream_down = 114;
   }
 
 }

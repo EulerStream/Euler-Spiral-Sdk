@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchStreamUpEvent {
+
+  double server_time = 1;                  // seconds since the epoch, with a fraction
+  uint32 play_delay = 2;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
