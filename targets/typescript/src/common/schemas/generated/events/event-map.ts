@@ -7,6 +7,7 @@ import type {
   GlobalRaidReceivedEvent,
   GlobalRoomInfoEvent,
   GlobalRoomStatusChangedEvent,
+  GlobalStreamInfoEvent,
   GlobalSubscriptionGiftedEvent,
   GlobalSubscriptionRenewedEvent,
   GlobalSubscriptionStartedEvent,
@@ -17,6 +18,7 @@ import type {
   GlobalViewerCountEvent,
   KickChannelSubscriptionEvent,
   KickFollowersUpdatedEvent,
+  KickStreamUpEvent,
   KickUnknownEvent,
   TikTokUnknownEvent,
   TwitchClearChatEvent,
@@ -34,6 +36,7 @@ export enum SpiralClientEvent {
   GLOBAL_RAID_RECEIVED = "GlobalRaidReceivedEvent",
   GLOBAL_ROOM_INFO = "GlobalRoomInfoEvent",
   GLOBAL_ROOM_STATUS_CHANGED = "GlobalRoomStatusChangedEvent",
+  GLOBAL_STREAM_INFO = "GlobalStreamInfoEvent",
   GLOBAL_SUBSCRIPTION_GIFTED = "GlobalSubscriptionGiftedEvent",
   GLOBAL_SUBSCRIPTION_RENEWED = "GlobalSubscriptionRenewedEvent",
   GLOBAL_SUBSCRIPTION_STARTED = "GlobalSubscriptionStartedEvent",
@@ -44,6 +47,7 @@ export enum SpiralClientEvent {
   GLOBAL_VIEWER_COUNT = "GlobalViewerCountEvent",
   KICK_CHANNEL_SUBSCRIPTION = "KickChannelSubscriptionEvent",
   KICK_FOLLOWERS_UPDATED = "KickFollowersUpdatedEvent",
+  KICK_STREAM_UP = "KickStreamUpEvent",
   KICK_UNKNOWN = "KickUnknownEvent",
   TIKTOK_AI_BEAUTY_RESULT = "TikTokAIBeautyResultEvent",
   TIKTOK_AIGC_BACKGROUND_REVIEW = "TikTokAIGCBackgroundReviewEvent",
@@ -370,6 +374,7 @@ export interface SpiralEvents {
   [SpiralClientEvent.GLOBAL_RAID_RECEIVED]: GlobalRaidReceivedEvent;
   [SpiralClientEvent.GLOBAL_ROOM_INFO]: GlobalRoomInfoEvent;
   [SpiralClientEvent.GLOBAL_ROOM_STATUS_CHANGED]: GlobalRoomStatusChangedEvent;
+  [SpiralClientEvent.GLOBAL_STREAM_INFO]: GlobalStreamInfoEvent;
   [SpiralClientEvent.GLOBAL_SUBSCRIPTION_GIFTED]: GlobalSubscriptionGiftedEvent;
   [SpiralClientEvent.GLOBAL_SUBSCRIPTION_RENEWED]: GlobalSubscriptionRenewedEvent;
   [SpiralClientEvent.GLOBAL_SUBSCRIPTION_STARTED]: GlobalSubscriptionStartedEvent;
@@ -380,6 +385,7 @@ export interface SpiralEvents {
   [SpiralClientEvent.GLOBAL_VIEWER_COUNT]: GlobalViewerCountEvent;
   [SpiralClientEvent.KICK_CHANNEL_SUBSCRIPTION]: KickChannelSubscriptionEvent;
   [SpiralClientEvent.KICK_FOLLOWERS_UPDATED]: KickFollowersUpdatedEvent;
+  [SpiralClientEvent.KICK_STREAM_UP]: KickStreamUpEvent;
   [SpiralClientEvent.KICK_UNKNOWN]: KickUnknownEvent;
   [SpiralClientEvent.TIKTOK_UNKNOWN]: TikTokUnknownEvent;
   [SpiralClientEvent.TWITCH_CLEAR_CHAT]: TwitchClearChatEvent;

@@ -6,6 +6,8 @@
 
 /* eslint-disable */
 import type { KickCloseDetail } from "../../kick/common/close_detail";
+import type { KickStreamDownEvent } from "../../kick/events/stream_down_event";
+import type { KickStreamUpEvent } from "../../kick/events/stream_up_event";
 import type { TikTokCloseDetail } from "../../tiktok/common/close_detail";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchCloseDetail } from "../../twitch/common/close_detail";
@@ -31,6 +33,8 @@ export interface GlobalRoomStatusChangedEvent {
   twitch?: TwitchCloseDetail | undefined;
   kick?: KickCloseDetail | undefined;
   tiktokWebcastControlMessage?: TikTokWebcastMessage | undefined;
+  kickStreamUp?: KickStreamUpEvent | undefined;
+  kickStreamDown?: KickStreamDownEvent | undefined;
   twitchStreamUp?: TwitchStreamUpEvent | undefined;
   twitchStreamDown?: TwitchStreamDownEvent | undefined;
 }

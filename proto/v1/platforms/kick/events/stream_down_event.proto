@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickStreamDownEvent {             // Kick's "StopStreamBroadcast"
+
+  KickEventCommon common = 1;
+  optional string stream_id = 2;
+  bool channel_banned = 3;                // the stream stopped because the channel was banned
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

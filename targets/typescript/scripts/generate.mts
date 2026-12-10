@@ -132,6 +132,7 @@ const inGlobal = new Set(protos
 // These a connector sends by themselves too, when what they tell is nobody else's: a chat cleared whole, an unfollow
 const SENT_ALONE = [
   "KickFollowersUpdatedEvent",
+  "KickStreamUpEvent",
   "TwitchClearChatEvent",
   "TwitchStreamUpEvent",
   "TwitchUserNoticeEvent",

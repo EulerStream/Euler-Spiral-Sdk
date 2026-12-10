@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickStreamInfoUpdatedEvent {      // Kick's "LivestreamUpdated"
+
+  KickEventCommon common = 1;
+  optional string title = 2;
+  optional string language = 3;
+  optional bool is_mature = 4;
+  repeated KickCategory categories = 5;
+  repeated string tags = 6;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
+
+message KickCategory {
+
+  string id = 1;
+  string name = 2;
+  optional string slug = 3;
+
+}

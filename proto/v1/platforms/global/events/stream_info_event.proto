@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/category.proto";
+import "v1/platforms/kick/events/stream_info_updated_event.proto";
+
+message GlobalStreamInfoEvent {
+
+  optional string title = 1;
+  repeated GlobalCategory categories = 2;
+
+  oneof source {
+    kick.KickStreamInfoUpdatedEvent kick = 102;
+  }
+
+}
