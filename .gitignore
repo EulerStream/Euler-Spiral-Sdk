@@ -3,5 +3,13 @@ dist
 coverage
 *.tgz
 
+# Playwright and Vitest's browser mode
+test-results
+playwright-report
+blob-report
+playwright/.cache
+__screenshots__
+.vitest-attachments
+
 .idea
 .DS_Store
