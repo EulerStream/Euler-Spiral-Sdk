@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchRaidEventType {
+  TWITCH_RAID_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_RAID_EVENT_TYPE_UPDATE = 1;       // raid_update_v2: the channel is gathering viewers to raid with
+  TWITCH_RAID_EVENT_TYPE_GO = 2;           // raid_go_v2: the viewers are sent to the target
+}
+
+// The channel's own raid of another channel; a raid it receives arrives on chat as a TwitchUserNoticeEvent
+message TwitchRaidEvent {
+
+  TwitchRaidEventType type = 1;
+  string id = 2;
+  string creator_id = 3;
+  uint32 viewer_count = 4;
+
+  string source_id = 10;
+  string source_login = 11;
+  string source_display_name = 12;
+  string source_profile_image = 13;
+
+  string target_id = 20;
+  string target_login = 21;
+  string target_display_name = 22;
+  string target_profile_image = 23;
+
+  uint32 transition_jitter_seconds = 30;
+  uint32 force_raid_now_seconds = 31;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

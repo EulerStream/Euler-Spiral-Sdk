@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchPredictionEventType {
+  TWITCH_PREDICTION_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_PREDICTION_EVENT_TYPE_CREATED = 1;
+  TWITCH_PREDICTION_EVENT_TYPE_UPDATED = 2;
+}
+
+enum TwitchPredictionStatus {
+  TWITCH_PREDICTION_STATUS_UNSPECIFIED = 0;
+  TWITCH_PREDICTION_STATUS_ACTIVE = 1;
+  TWITCH_PREDICTION_STATUS_LOCKED = 2;
+  TWITCH_PREDICTION_STATUS_RESOLVE_PENDING = 3;
+  TWITCH_PREDICTION_STATUS_RESOLVED = 4;
+  TWITCH_PREDICTION_STATUS_CANCEL_PENDING = 5;
+  TWITCH_PREDICTION_STATUS_CANCELED = 6;
+}
+
+enum TwitchPredictionResult {
+  TWITCH_PREDICTION_RESULT_UNSPECIFIED = 0;
+  TWITCH_PREDICTION_RESULT_WIN = 1;
+  TWITCH_PREDICTION_RESULT_LOSE = 2;
+}
+
+message TwitchPredictionEvent {
+
+  TwitchPredictionEventType type = 1;
+  string timestamp = 2;                    // RFC 3339, as received
+  string id = 3;
+  string channel_id = 4;
+  string title = 5;
+  TwitchPredictionStatus status = 6;
+
+  string created_at = 10;
+  TwitchPredictionActor created_by = 11;
+  optional string locked_at = 12;
+  optional TwitchPredictionActor locked_by = 13;
+  optional string ended_at = 14;
+  optional TwitchPredictionActor ended_by = 15;
+  uint32 prediction_window_seconds = 16;
+
+  repeated TwitchPredictionOutcome outcomes = 20;
+  optional string winning_outcome_id = 21;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message TwitchPredictionActor {
+
+  string type = 1;
+  string user_id = 2;
+  string user_display_name = 3;
+  optional string extension_client_id = 4;
+
+}
+
+message TwitchPredictionOutcome {
+
+  string id = 1;
+  string color = 2;
+  string title = 3;
+  uint64 total_points = 4;
+  uint32 total_users = 5;
+
+  repeated TwitchPredictor top_predictors = 10;
+
+  optional string badge_set_id = 20;
+  optional string badge_version = 21;
+
+}
+
+message TwitchPredictor {
+
+  string id = 1;
+  string user_id = 2;
+  string user_display_name = 3;
+  uint64 points = 4;
+  string predicted_at = 5;
+  string updated_at = 6;
+
+  optional TwitchPredictionResult result = 10;   // absent until the prediction is resolved
+  optional int64 points_won = 11;
+
+}

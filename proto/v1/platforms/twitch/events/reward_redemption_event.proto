@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchRewardRedemptionEventType {
+  TWITCH_REWARD_REDEMPTION_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_REWARD_REDEMPTION_EVENT_TYPE_REDEEMED = 1;         // reward-redeemed
+  TWITCH_REWARD_REDEMPTION_EVENT_TYPE_STATUS_UPDATED = 2;   // redemption-status-update
+}
+
+enum TwitchRewardRedemptionStatus {
+  TWITCH_REWARD_REDEMPTION_STATUS_UNSPECIFIED = 0;
+  TWITCH_REWARD_REDEMPTION_STATUS_UNFULFILLED = 1;
+  TWITCH_REWARD_REDEMPTION_STATUS_FULFILLED = 2;
+  TWITCH_REWARD_REDEMPTION_STATUS_CANCELED = 3;
+  TWITCH_REWARD_REDEMPTION_STATUS_ACTION_TAKEN = 4;
+}
+
+message TwitchRewardRedemptionEvent {
+
+  TwitchRewardRedemptionEventType type = 1;
+  string timestamp = 2;                    // RFC 3339, as received
+  string id = 3;
+  string channel_id = 4;
+  string redeemed_at = 5;
+  TwitchRewardRedemptionStatus status = 6;
+  optional string user_input = 7;
+
+  string user_id = 10;
+  string user_login = 11;
+  string user_display_name = 12;
+
+  TwitchCustomReward reward = 20;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message TwitchCustomReward {
+
+  string id = 1;
+  string channel_id = 2;
+  string title = 3;
+  string prompt = 4;
+  uint64 cost = 5;
+  string background_color = 6;
+
+  optional string image_url = 10;          // the largest image: the reward's own, else Twitch's default for it
+
+  bool is_user_input_required = 20;
+  bool is_sub_only = 21;
+  bool is_enabled = 22;
+  bool is_paused = 23;
+  bool is_in_stock = 24;
+
+}

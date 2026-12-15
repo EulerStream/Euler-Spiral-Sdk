@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchPollEventType {
+  TWITCH_POLL_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_POLL_EVENT_TYPE_CREATE = 1;
+  TWITCH_POLL_EVENT_TYPE_UPDATE = 2;
+  TWITCH_POLL_EVENT_TYPE_COMPLETE = 3;
+  TWITCH_POLL_EVENT_TYPE_ARCHIVE = 4;
+  TWITCH_POLL_EVENT_TYPE_TERMINATE = 5;
+  TWITCH_POLL_EVENT_TYPE_MODERATE = 6;
+}
+
+enum TwitchPollStatus {
+  TWITCH_POLL_STATUS_UNSPECIFIED = 0;
+  TWITCH_POLL_STATUS_ACTIVE = 1;
+  TWITCH_POLL_STATUS_COMPLETED = 2;
+  TWITCH_POLL_STATUS_TERMINATED = 3;
+  TWITCH_POLL_STATUS_ARCHIVED = 4;
+  TWITCH_POLL_STATUS_MODERATED = 5;
+  TWITCH_POLL_STATUS_INVALID = 6;
+}
+
+message TwitchPollEvent {
+
+  TwitchPollEventType type = 1;
+  string poll_id = 2;
+  string owned_by = 3;
+  string created_by = 4;
+  string title = 5;
+  TwitchPollStatus status = 6;
+
+  string started_at = 10;                  // RFC 3339, as received
+  optional string ended_at = 11;
+  optional string ended_by = 12;
+  uint32 duration_seconds = 13;
+  uint64 remaining_duration_milliseconds = 14;
+
+  bool multi_choice = 20;
+  bool bits_votes = 21;
+  uint32 bits_votes_cost = 22;
+  bool channel_points_votes = 23;
+  uint32 channel_points_votes_cost = 24;
+
+  repeated TwitchPollChoice choices = 30;
+  TwitchPollVotes votes = 31;
+  TwitchPollTokens tokens = 32;
+  uint32 total_voters = 33;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message TwitchPollChoice {
+
+  string choice_id = 1;
+  string title = 2;
+  TwitchPollVotes votes = 3;
+  TwitchPollTokens tokens = 4;
+  uint32 total_voters = 5;
+
+}
+
+message TwitchPollVotes {
+
+  uint64 total = 1;
+  uint64 bits = 2;
+  uint64 channel_points = 3;
+  uint64 base = 4;
+
+}
+
+message TwitchPollTokens {
+
+  uint64 bits = 1;
+  uint64 channel_points = 2;
+
+}
