@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/events/gift_leaderboard_event.proto";
+
+message KickKicksLeaderboardEvent {       // Kick's "KicksLeaderboardUpdated": who has gifted the most KICKs
+
+  KickEventCommon common = 1;
+  repeated KickGifter all_time = 2;
+  repeated KickGifter weekly = 3;
+  repeated KickGifter monthly = 4;
+  optional bool all_time_enabled = 5;     // whether the channel shows the board
+  optional bool weekly_enabled = 6;
+  optional bool monthly_enabled = 7;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickPollEvent {                   // Kick's "PollUpdateEvent": a poll as it stands, sent when it opens and as votes come in
+
+  KickEventCommon common = 1;
+  string title = 2;
+  repeated KickPollOption options = 3;
+  optional int32 duration = 4;            // seconds the poll runs
+  optional int32 remaining = 5;           // seconds left
+  optional int32 result_display_duration = 6;
+  bool has_voted = 7;
+  optional string voted_option_id = 8;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
+
+message KickPollOption {
+
+  string option_id = 1;
+  string label = 2;
+  uint32 votes = 3;
+
+}

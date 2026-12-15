@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickGiftLeaderboardEvent {        // Kick's "GiftsLeaderboardUpdated": who has gifted the most subscriptions
+
+  KickEventCommon common = 1;
+  optional KickUser user = 2;             // the gifter whose gift moved the board
+  repeated KickGifter all_time = 3;
+  repeated KickGifter weekly = 4;
+  repeated KickGifter monthly = 5;
+  optional uint32 gifted_count = 6;       // how many subscriptions that gift gave
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
+
+message KickGifter {
+
+  KickUser user = 1;
+  uint32 quantity = 2;
+
+}

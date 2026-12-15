@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+
+message KickRoomSettingsEvent {           // Kick's "ChatroomUpdatedEvent": a mode that is absent is one the update said nothing of
+
+  KickEventCommon common = 1;
+  optional KickSlowMode slow_mode = 2;
+  optional bool subscribers_only = 3;
+  optional KickFollowersMode followers_mode = 4;
+  optional bool emotes_only = 5;
+  optional KickBotProtection bot_protection = 6;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
+
+message KickSlowMode {
+
+  bool enabled = 1;
+  optional int32 message_interval = 2;
+
+}
+
+message KickFollowersMode {
+
+  bool enabled = 1;
+  optional int32 min_duration = 2;
+
+}
+
+message KickBotProtection {
+
+  bool enabled = 1;
+  optional int32 remaining_time = 2;
+
+}

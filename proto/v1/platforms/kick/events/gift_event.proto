@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickGiftEvent {                   // Kick's "KicksGifted", seen live 2026-12-15
+
+  KickEventCommon common = 1;             // event_id is the gift's transaction id
+  KickUser user = 2;                      // the sender, whom Kick sends with a colour and a picture and no handle
+  string gift_id = 3;
+  string gift_name = 4;
+  uint32 amount = 5;                      // KICKs the gift cost
+  optional string type = 6;
+  optional string tier = 7;
+  optional string message = 8;
+  optional uint32 character_limit = 9;
+  optional uint32 pinned_duration_ms = 10;    // how long the gift stays pinned (600000 is ten minutes), 0 when it is not
+  optional int64 expire_time_ms = 11;     // when a pinned gift's pin ends
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}

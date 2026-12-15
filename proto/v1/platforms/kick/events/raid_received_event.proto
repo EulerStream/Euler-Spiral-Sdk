@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.kick;
+
+import "v1/platforms/kick/common/event_common.proto";
+import "v1/platforms/kick/common/user.proto";
+
+message KickRaidReceivedEvent {           // Kick's "StreamHostEvent": another channel sends its viewers to this one
+
+  KickEventCommon common = 1;
+  KickUser user = 2;                      // the channel that hosts this one, which Kick names by name alone
+  uint32 viewer_count = 3;                // the viewers it brings
+  optional string message = 4;
+
+  optional string unmapped_json = 100;    // JSON object of every key of Kick's payload, at any depth, that nothing here models, structure above it preserved; absent when Kick sent nothing more
+
+}
