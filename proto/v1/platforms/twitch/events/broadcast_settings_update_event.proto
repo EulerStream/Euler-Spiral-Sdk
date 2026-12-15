@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchBroadcastSettingsUpdateEvent {
+
+  string channel_id = 1;
+  string channel = 2;
+
+  string old_status = 10;                  // the stream's title before the change
+  string status = 11;
+
+  string old_game = 20;
+  string game = 21;
+  uint64 old_game_id = 22;
+  uint64 game_id = 23;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

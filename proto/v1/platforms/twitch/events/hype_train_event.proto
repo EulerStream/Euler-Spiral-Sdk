@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchHypeTrainEventType {
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_START = 1;                 // hype-train-start
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_PROGRESSION = 2;           // hype-train-progression: one contribution
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_LEVEL_UP = 3;              // hype-train-level-up
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_END = 4;                   // hype-train-end
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_CONDUCTOR_UPDATE = 5;      // hype-train-conductor-update
+  TWITCH_HYPE_TRAIN_EVENT_TYPE_COOLDOWN_EXPIRATION = 6;   // hype-train-cooldown-expiration: another train may start
+}
+
+message TwitchHypeTrainEvent {
+
+  TwitchHypeTrainEventType type = 1;
+  optional string id = 2;                  // start
+  optional string channel_id = 3;          // start
+
+  optional int64 started_at = 10;          // milliseconds since the epoch
+  optional int64 expires_at = 11;
+  optional int64 ended_at = 12;
+  optional string ending_reason = 13;      // end: e.g. COMPLETED, EXPIRE
+  optional int64 time_to_expire = 14;      // level-up: milliseconds since the epoch
+
+  optional TwitchHypeTrainProgress progress = 20;
+
+  optional string user_id = 30;            // progression and conductor-update: who contributed
+  optional string user_login = 31;
+  optional string user_display_name = 32;
+  optional string source = 33;             // progression and conductor-update: e.g. BITS, SUBS
+  optional string action = 34;             // progression: e.g. CHEER, TIER_1_SUB
+  optional uint64 quantity = 35;           // progression
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message TwitchHypeTrainProgress {
+
+  uint32 level = 1;
+  uint64 value = 2;                        // toward this level's goal
+  uint64 goal = 3;
+  uint64 total = 4;                        // across the whole train
+  uint32 remaining_seconds = 5;
+
+}

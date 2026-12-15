@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchCommercialEvent {
+
+  double server_time = 1;                  // seconds since the epoch, with a fraction
+  uint32 length = 2;                       // seconds the ad break runs
+  bool scheduled = 3;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

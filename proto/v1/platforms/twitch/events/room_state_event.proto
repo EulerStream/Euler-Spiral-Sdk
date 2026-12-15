@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchRoomStateEvent {
+
+  string channel = 1;
+
+  optional string room_id = 10;
+  optional bool emote_only = 11;
+  optional int32 followers_only = 12;      // minutes; -1 means off
+  optional bool r9k = 13;
+  optional uint32 slow = 14;               // seconds
+  optional bool subs_only = 15;
+
+  map<string, string> tags = 100;
+
+}

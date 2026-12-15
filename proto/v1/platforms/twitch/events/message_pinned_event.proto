@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+enum TwitchMessagePinnedEventType {
+  TWITCH_MESSAGE_PINNED_EVENT_TYPE_UNSPECIFIED = 0;
+  TWITCH_MESSAGE_PINNED_EVENT_TYPE_PIN = 1;          // pin-message
+  TWITCH_MESSAGE_PINNED_EVENT_TYPE_UPDATE = 2;       // update-message: the pin's end moved
+  TWITCH_MESSAGE_PINNED_EVENT_TYPE_UNPIN = 3;        // unpin-message
+}
+
+message TwitchMessagePinnedEvent {
+
+  TwitchMessagePinnedEventType type = 1;
+  string id = 2;                           // the pin's own id, the same on its pin, updates and unpin
+
+  optional string moderator_id = 10;       // who pinned it, or who unpinned it
+  optional string moderator_display_name = 11;
+  optional string reason = 12;             // unpin: e.g. UNPIN, DELETE
+
+  optional string message_id = 20;         // pin: the chat message that was pinned
+  optional string message_text = 21;
+  optional string sender_id = 22;
+  optional string sender_display_name = 23;
+
+  optional int64 starts_at = 30;           // seconds since the epoch
+  optional int64 ends_at = 31;
+  optional int64 updated_at = 32;
+  optional int64 sent_at = 33;
+
+  optional string unmapped_json = 100;     // JSON object of every payload key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
