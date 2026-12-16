@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeThumbnail {
+
+  string url = 1;
+  optional uint32 width = 2;
+  optional uint32 height = 3;
+
+}
+
+message YouTubeThumbnailList {
+
+  repeated YouTubeThumbnail thumbnails = 1;
+  YouTubeAccessibility accessibility = 2;
+
+}
+
+message YouTubeAccessibility {
+
+  YouTubeAccessibilityData accessibility_data = 1;
+
+}
+
+message YouTubeAccessibilityData {
+
+  string label = 1;
+
+}
+
+message YouTubeIcon {
+
+  string icon_type = 1;                     // e.g. OWNER, MODERATOR, VERIFIED
+
+}

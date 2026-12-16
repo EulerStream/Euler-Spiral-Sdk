@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/image.proto";
+
+message YouTubeAuthorBadge {
+
+  YouTubeAuthorBadgeRenderer live_chat_author_badge_renderer = 1;
+
+}
+
+message YouTubeAuthorBadgeRenderer {
+
+  YouTubeThumbnailList custom_thumbnail = 1;   // member badges
+  YouTubeIcon icon = 2;                        // built-in badges
+  string tooltip = 3;
+
+}

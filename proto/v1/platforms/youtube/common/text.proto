@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/image.proto";
+
+message YouTubeSimpleText {
+
+  string simple_text = 1;
+
+}
+
+message YouTubeMessageRuns {
+
+  repeated YouTubeMessageRun runs = 1;
+  optional string simple_text = 2;          // some texts come as one string in place of runs
+
+}
+
+message YouTubeMessageRun {
+
+  optional string text = 1;
+  YouTubeChatEmoji emoji = 2;               // a run holds text or one emoji
+  optional bool bold = 3;
+  optional bool italics = 4;
+
+}
+
+message YouTubeChatEmoji {
+
+  string emoji_id = 1;                      // the character itself for a Unicode emoji, an id for a channel's own
+  repeated string shortcuts = 2;            // e.g. :christmas_tree:
+  repeated string search_terms = 3;
+  YouTubeThumbnailList image = 4;
+  bool is_custom_emoji = 5;
+
+}
+
+message YouTubeViewModelText {
+
+  string content = 1;
+
+}
