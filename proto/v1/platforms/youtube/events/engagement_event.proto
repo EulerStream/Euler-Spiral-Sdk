@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/image.proto";
+import "v1/platforms/youtube/common/text.proto";
+
+message YouTubeEngagementEvent {            // liveChatViewerEngagementMessageRenderer: a notice from YouTube itself, such as the chat's welcome
+
+  string id = 1;
+  int64 timestamp_usec = 2;
+  YouTubeIcon icon = 3;
+  YouTubeMessageRuns message = 4;
+
+  optional string unmapped_json = 100;     // JSON object of every renderer key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

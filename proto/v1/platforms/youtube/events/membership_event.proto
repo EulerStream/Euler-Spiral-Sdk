@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/author_badge.proto";
+import "v1/platforms/youtube/common/image.proto";
+import "v1/platforms/youtube/common/text.proto";
+
+message YouTubeMembershipEvent {            // liveChatMembershipItemRenderer: a new member, or a member's milestone
+
+  string id = 1;
+  int64 timestamp_usec = 2;
+  YouTubeSimpleText author_name = 3;
+  YouTubeThumbnailList author_photo = 4;
+  string author_external_channel_id = 5;
+  repeated YouTubeAuthorBadge author_badges = 6;
+
+  YouTubeMessageRuns header_primary_text = 10;   // milestones only, e.g. Member for 6 months
+  YouTubeMessageRuns header_subtext = 11;        // New member, or the membership level's name
+  YouTubeMessageRuns message = 12;               // milestones only: the member's own text
+
+  optional string unmapped_json = 100;     // JSON object of every renderer key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

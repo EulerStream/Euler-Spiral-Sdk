@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/text.proto";
+
+message YouTubePollUpdateEvent {            // updateLiveChatPollAction: a running poll's choices and vote shares
+
+  YouTubePollToUpdate poll_to_update = 1;
+
+  optional string unmapped_json = 100;     // JSON object of every action key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message YouTubePollToUpdate {
+
+  YouTubePollRenderer poll_renderer = 1;
+
+}
+
+message YouTubePollRenderer {
+
+  string live_chat_poll_id = 1;
+  YouTubePollHeader header = 2;
+  repeated YouTubePollChoice choices = 3;
+
+}
+
+message YouTubePollHeader {
+
+  YouTubePollHeaderRenderer poll_header_renderer = 1;
+
+}
+
+message YouTubePollHeaderRenderer {
+
+  YouTubeMessageRuns poll_question = 1;
+
+}
+
+message YouTubePollChoice {
+
+  YouTubeMessageRuns text = 1;
+  optional double vote_ratio = 2;           // 0 to 1
+  YouTubeSimpleText vote_percentage = 3;    // as shown, e.g. 40%
+
+}

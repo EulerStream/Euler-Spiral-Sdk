@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeReactionEvent {              // emojiFountainDataEntity: the emoji reactions sent since the last update
+
+  string key = 1;
+  repeated YouTubeReactionBucket reaction_buckets = 2;
+  optional int64 update_time_usec = 3;
+
+  optional string unmapped_json = 100;     // JSON object of every entity key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
+
+message YouTubeReactionBucket {
+
+  optional uint32 total_reactions = 1;
+  YouTubeReactionDuration duration = 2;
+  optional double intensity_score = 3;
+  repeated YouTubeReactionCount reactions_data = 4;
+
+}
+
+message YouTubeReactionDuration {
+
+  int64 seconds = 1;
+
+}
+
+message YouTubeReactionCount {
+
+  string unicode_emoji_id = 1;
+  uint32 reaction_count = 2;
+
+}

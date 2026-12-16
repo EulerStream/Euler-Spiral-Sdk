@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeRoomInfoEvent {              // the stream as its page showed it when the room was resolved
+
+  string video_id = 1;
+  string channel_id = 2;
+  string channel_name = 3;
+  string title = 4;
+  optional uint32 concurrent_viewers = 5;
+  optional string start_timestamp = 6;      // ISO 8601
+
+}
