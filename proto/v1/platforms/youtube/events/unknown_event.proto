@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeUnknownEvent {
+
+  string action = 1;                        // the chat action's key, e.g. addBannerToLiveChatCommand
+  optional string item = 2;                 // addChatItemAction only: the item's renderer key
+  string json = 3;                          // the whole action as received
+
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeMessageDeletedEvent {        // removeChatItemAction or markChatItemAsDeletedAction
+
+  string target_item_id = 1;                // the id of the chat item removed
+
+  optional string unmapped_json = 100;     // JSON object of every action key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

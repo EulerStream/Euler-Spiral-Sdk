@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/text.proto";
+
+message YouTubeGiftEvent {                  // giftMessageViewModel: a gift bought with Jewels
+
+  string id = 1;
+  YouTubeViewModelText text = 2;            // e.g. sent Samosa
+  YouTubeViewModelText author_name = 3;
+  string gift_image_a11y_label = 4;         // the whole event in one sentence
+
+  optional string unmapped_json = 100;     // JSON object of every view model key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

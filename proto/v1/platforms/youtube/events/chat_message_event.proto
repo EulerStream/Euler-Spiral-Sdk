@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+import "v1/platforms/youtube/common/author_badge.proto";
+import "v1/platforms/youtube/common/image.proto";
+import "v1/platforms/youtube/common/text.proto";
+
+message YouTubeChatMessageEvent {           // liveChatTextMessageRenderer
+
+  string id = 1;
+  int64 timestamp_usec = 2;                 // microseconds since the epoch
+  YouTubeSimpleText author_name = 3;        // the author's handle as shown, e.g. @name
+  YouTubeThumbnailList author_photo = 4;
+  string author_external_channel_id = 5;    // UC…
+  repeated YouTubeAuthorBadge author_badges = 6;
+
+  YouTubeMessageRuns message = 10;
+
+  optional string unmapped_json = 100;     // JSON object of every renderer key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}

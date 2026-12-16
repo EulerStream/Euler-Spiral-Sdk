@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.youtube;
+
+message YouTubeAuthorMessagesDeletedEvent { // removeChatItemByAuthorAction or markChatItemsByAuthorAsDeletedAction: a ban or a timeout, YouTube does not say which
+
+  string external_channel_id = 1;           // the author whose messages were all removed
+
+  optional string unmapped_json = 100;     // JSON object of every action key, at any depth, this message does not model, structure above it preserved; absent when all keys were mapped
+
+}
