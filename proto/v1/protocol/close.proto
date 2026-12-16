@@ -16,5 +16,7 @@ enum ClientCloseCode {
   CLIENT_CLOSE_CODE_KEEPALIVE_TIMEOUT = 4408;
   CLIENT_CLOSE_CODE_TOO_MANY_CONNECTIONS = 4429;
   CLIENT_CLOSE_CODE_MAX_LIFETIME_EXCEEDED = 4555;
+  // A multiplexed connection that held no subscription for longer than the gateway allows
+  CLIENT_CLOSE_CODE_NO_SUBSCRIPTION = 4558;
 
 }
