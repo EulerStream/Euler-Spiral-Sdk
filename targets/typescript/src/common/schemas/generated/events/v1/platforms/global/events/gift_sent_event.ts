@@ -5,6 +5,7 @@
 // source: v1/platforms/global/events/gift_sent_event.proto
 
 /* eslint-disable */
+import type { KickGiftEvent } from "../../kick/events/gift_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchChatMessageEvent } from "../../twitch/events/chat_message_event";
 import type { GlobalValue } from "../common/currency";
@@ -19,4 +20,5 @@ export interface GlobalGiftSentEvent {
   message?: string | undefined;
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchChatMessageEvent | undefined;
+  kick?: KickGiftEvent | undefined;
 }

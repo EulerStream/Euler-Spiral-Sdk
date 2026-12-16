@@ -3,9 +3,14 @@ import type {
   GlobalCommandEvent,
   GlobalGiftSentEvent,
   GlobalMessageDeletedEvent,
+  GlobalMessagePinnedEvent,
   GlobalMessageSentEvent,
+  GlobalMessageUnpinnedEvent,
+  GlobalPollEvent,
   GlobalRaidReceivedEvent,
+  GlobalRewardRedeemedEvent,
   GlobalRoomInfoEvent,
+  GlobalRoomSettingsEvent,
   GlobalRoomStatusChangedEvent,
   GlobalStreamInfoEvent,
   GlobalSubscriptionGiftedEvent,
@@ -16,12 +21,21 @@ import type {
   GlobalUserJoinedEvent,
   GlobalUserUnbannedEvent,
   GlobalViewerCountEvent,
+  KickChannelGiftedSubscriptionsEvent,
   KickChannelSubscriptionEvent,
   KickFollowersUpdatedEvent,
+  KickGiftLeaderboardEvent,
+  KickKicksLeaderboardEvent,
   KickStreamUpEvent,
   KickUnknownEvent,
   TikTokUnknownEvent,
   TwitchClearChatEvent,
+  TwitchCommercialEvent,
+  TwitchHypeTrainEvent,
+  TwitchMessagePinnedEvent,
+  TwitchPredictionEvent,
+  TwitchRaidEvent,
+  TwitchRewardRedemptionEvent,
   TwitchStreamUpEvent,
   TwitchUnknownEvent,
   TwitchUserNoticeEvent,
@@ -32,9 +46,14 @@ export enum SpiralClientEvent {
   GLOBAL_COMMAND = "GlobalCommandEvent",
   GLOBAL_GIFT_SENT = "GlobalGiftSentEvent",
   GLOBAL_MESSAGE_DELETED = "GlobalMessageDeletedEvent",
+  GLOBAL_MESSAGE_PINNED = "GlobalMessagePinnedEvent",
   GLOBAL_MESSAGE_SENT = "GlobalMessageSentEvent",
+  GLOBAL_MESSAGE_UNPINNED = "GlobalMessageUnpinnedEvent",
+  GLOBAL_POLL = "GlobalPollEvent",
   GLOBAL_RAID_RECEIVED = "GlobalRaidReceivedEvent",
+  GLOBAL_REWARD_REDEEMED = "GlobalRewardRedeemedEvent",
   GLOBAL_ROOM_INFO = "GlobalRoomInfoEvent",
+  GLOBAL_ROOM_SETTINGS = "GlobalRoomSettingsEvent",
   GLOBAL_ROOM_STATUS_CHANGED = "GlobalRoomStatusChangedEvent",
   GLOBAL_STREAM_INFO = "GlobalStreamInfoEvent",
   GLOBAL_SUBSCRIPTION_GIFTED = "GlobalSubscriptionGiftedEvent",
@@ -45,8 +64,11 @@ export enum SpiralClientEvent {
   GLOBAL_USER_JOINED = "GlobalUserJoinedEvent",
   GLOBAL_USER_UNBANNED = "GlobalUserUnbannedEvent",
   GLOBAL_VIEWER_COUNT = "GlobalViewerCountEvent",
+  KICK_CHANNEL_GIFTED_SUBSCRIPTIONS = "KickChannelGiftedSubscriptionsEvent",
   KICK_CHANNEL_SUBSCRIPTION = "KickChannelSubscriptionEvent",
   KICK_FOLLOWERS_UPDATED = "KickFollowersUpdatedEvent",
+  KICK_GIFT_LEADERBOARD = "KickGiftLeaderboardEvent",
+  KICK_KICKS_LEADERBOARD = "KickKicksLeaderboardEvent",
   KICK_STREAM_UP = "KickStreamUpEvent",
   KICK_UNKNOWN = "KickUnknownEvent",
   TIKTOK_AI_BEAUTY_RESULT = "TikTokAIBeautyResultEvent",
@@ -361,6 +383,12 @@ export enum SpiralClientEvent {
   TIKTOK_WHISPER = "TikTokWhisperEvent",
   TIKTOK_WISHLIST_UPDATE = "TikTokWishlistUpdateEvent",
   TWITCH_CLEAR_CHAT = "TwitchClearChatEvent",
+  TWITCH_COMMERCIAL = "TwitchCommercialEvent",
+  TWITCH_HYPE_TRAIN = "TwitchHypeTrainEvent",
+  TWITCH_MESSAGE_PINNED = "TwitchMessagePinnedEvent",
+  TWITCH_PREDICTION = "TwitchPredictionEvent",
+  TWITCH_RAID = "TwitchRaidEvent",
+  TWITCH_REWARD_REDEMPTION = "TwitchRewardRedemptionEvent",
   TWITCH_STREAM_UP = "TwitchStreamUpEvent",
   TWITCH_UNKNOWN = "TwitchUnknownEvent",
   TWITCH_USER_NOTICE = "TwitchUserNoticeEvent",
@@ -370,9 +398,14 @@ export interface SpiralEvents {
   [SpiralClientEvent.GLOBAL_COMMAND]: GlobalCommandEvent;
   [SpiralClientEvent.GLOBAL_GIFT_SENT]: GlobalGiftSentEvent;
   [SpiralClientEvent.GLOBAL_MESSAGE_DELETED]: GlobalMessageDeletedEvent;
+  [SpiralClientEvent.GLOBAL_MESSAGE_PINNED]: GlobalMessagePinnedEvent;
   [SpiralClientEvent.GLOBAL_MESSAGE_SENT]: GlobalMessageSentEvent;
+  [SpiralClientEvent.GLOBAL_MESSAGE_UNPINNED]: GlobalMessageUnpinnedEvent;
+  [SpiralClientEvent.GLOBAL_POLL]: GlobalPollEvent;
   [SpiralClientEvent.GLOBAL_RAID_RECEIVED]: GlobalRaidReceivedEvent;
+  [SpiralClientEvent.GLOBAL_REWARD_REDEEMED]: GlobalRewardRedeemedEvent;
   [SpiralClientEvent.GLOBAL_ROOM_INFO]: GlobalRoomInfoEvent;
+  [SpiralClientEvent.GLOBAL_ROOM_SETTINGS]: GlobalRoomSettingsEvent;
   [SpiralClientEvent.GLOBAL_ROOM_STATUS_CHANGED]: GlobalRoomStatusChangedEvent;
   [SpiralClientEvent.GLOBAL_STREAM_INFO]: GlobalStreamInfoEvent;
   [SpiralClientEvent.GLOBAL_SUBSCRIPTION_GIFTED]: GlobalSubscriptionGiftedEvent;
@@ -383,12 +416,21 @@ export interface SpiralEvents {
   [SpiralClientEvent.GLOBAL_USER_JOINED]: GlobalUserJoinedEvent;
   [SpiralClientEvent.GLOBAL_USER_UNBANNED]: GlobalUserUnbannedEvent;
   [SpiralClientEvent.GLOBAL_VIEWER_COUNT]: GlobalViewerCountEvent;
+  [SpiralClientEvent.KICK_CHANNEL_GIFTED_SUBSCRIPTIONS]: KickChannelGiftedSubscriptionsEvent;
   [SpiralClientEvent.KICK_CHANNEL_SUBSCRIPTION]: KickChannelSubscriptionEvent;
   [SpiralClientEvent.KICK_FOLLOWERS_UPDATED]: KickFollowersUpdatedEvent;
+  [SpiralClientEvent.KICK_GIFT_LEADERBOARD]: KickGiftLeaderboardEvent;
+  [SpiralClientEvent.KICK_KICKS_LEADERBOARD]: KickKicksLeaderboardEvent;
   [SpiralClientEvent.KICK_STREAM_UP]: KickStreamUpEvent;
   [SpiralClientEvent.KICK_UNKNOWN]: KickUnknownEvent;
   [SpiralClientEvent.TIKTOK_UNKNOWN]: TikTokUnknownEvent;
   [SpiralClientEvent.TWITCH_CLEAR_CHAT]: TwitchClearChatEvent;
+  [SpiralClientEvent.TWITCH_COMMERCIAL]: TwitchCommercialEvent;
+  [SpiralClientEvent.TWITCH_HYPE_TRAIN]: TwitchHypeTrainEvent;
+  [SpiralClientEvent.TWITCH_MESSAGE_PINNED]: TwitchMessagePinnedEvent;
+  [SpiralClientEvent.TWITCH_PREDICTION]: TwitchPredictionEvent;
+  [SpiralClientEvent.TWITCH_RAID]: TwitchRaidEvent;
+  [SpiralClientEvent.TWITCH_REWARD_REDEMPTION]: TwitchRewardRedemptionEvent;
   [SpiralClientEvent.TWITCH_STREAM_UP]: TwitchStreamUpEvent;
   [SpiralClientEvent.TWITCH_UNKNOWN]: TwitchUnknownEvent;
   [SpiralClientEvent.TWITCH_USER_NOTICE]: TwitchUserNoticeEvent;

@@ -134,6 +134,8 @@ const SENT_ALONE = [
   "KickFollowersUpdatedEvent",
   "KickStreamUpEvent",
   "TwitchClearChatEvent",
+  "TwitchMessagePinnedEvent",
+  "TwitchRewardRedemptionEvent",
   "TwitchStreamUpEvent",
   "TwitchUserNoticeEvent",
 ];

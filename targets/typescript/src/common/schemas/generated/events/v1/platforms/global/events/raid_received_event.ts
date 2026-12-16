@@ -5,6 +5,7 @@
 // source: v1/platforms/global/events/raid_received_event.proto
 
 /* eslint-disable */
+import type { KickRaidReceivedEvent } from "../../kick/events/raid_received_event";
 import type { TwitchUserNoticeEvent } from "../../twitch/events/user_notice_event";
 import type { GlobalUser } from "../common/user";
 
@@ -12,4 +13,5 @@ export interface GlobalRaidReceivedEvent {
   raider: GlobalUser | undefined;
   viewerCount?: number | undefined;
   twitch?: TwitchUserNoticeEvent | undefined;
+  kick?: KickRaidReceivedEvent | undefined;
 }

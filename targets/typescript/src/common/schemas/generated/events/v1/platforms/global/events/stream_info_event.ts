@@ -6,10 +6,12 @@
 
 /* eslint-disable */
 import type { KickStreamInfoUpdatedEvent } from "../../kick/events/stream_info_updated_event";
+import type { TwitchBroadcastSettingsUpdateEvent } from "../../twitch/events/broadcast_settings_update_event";
 import type { GlobalCategory } from "../common/category";
 
 export interface GlobalStreamInfoEvent {
   title?: string | undefined;
   categories: GlobalCategory[];
+  twitch?: TwitchBroadcastSettingsUpdateEvent | undefined;
   kick?: KickStreamInfoUpdatedEvent | undefined;
 }
