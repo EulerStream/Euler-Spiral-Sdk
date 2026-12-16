@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/twitch/events/room_state_event.proto";
+import "v1/platforms/kick/events/room_settings_event.proto";
+
+message GlobalRoomSettingsEvent {
+
+  optional bool emote_only = 1;
+  optional uint32 slow_mode_seconds = 2;
+  optional int32 followers_only_minutes = 3;   // negative means off
+  optional bool subscribers_only = 4;
+  optional bool unique_chat = 5;
+
+  oneof source {
+    twitch.TwitchRoomStateEvent twitch = 101;
+    kick.KickRoomSettingsEvent kick = 102;
+  }
+
+}

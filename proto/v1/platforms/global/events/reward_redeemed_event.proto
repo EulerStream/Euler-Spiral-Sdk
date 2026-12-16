@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/twitch/events/reward_redemption_event.proto";
+import "v1/platforms/kick/events/reward_redemption_event.proto";
+
+message GlobalRewardRedeemedEvent {
+
+  GlobalUser user = 1;
+  optional string reward_title = 2;
+  optional uint64 cost = 3;           // in the channel's own points
+  optional string user_input = 4;
+
+  oneof source {
+    twitch.TwitchRewardRedemptionEvent twitch = 101;
+    kick.KickRewardRedemptionEvent kick = 102;
+  }
+
+}

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/twitch/events/poll_event.proto";
+import "v1/platforms/kick/events/poll_event.proto";
+import "v1/platforms/kick/events/poll_deleted_event.proto";
+
+enum GlobalPollStatus {
+  GLOBAL_POLL_STATUS_UNSPECIFIED = 0;   // the platform does not say
+  GLOBAL_POLL_STATUS_ACTIVE = 1;
+  GLOBAL_POLL_STATUS_ENDED = 2;
+}
+
+// A poll as it stands: sent when it opens, as votes come in and when it ends
+message GlobalPollEvent {
+
+  optional string poll_id = 1;
+  optional string title = 2;
+  GlobalPollStatus status = 3;
+  repeated GlobalPollOption options = 4;
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    twitch.TwitchPollEvent twitch = 101;
+    kick.KickPollEvent kick = 102;
+    kick.KickPollDeletedEvent kick_poll_deleted = 111;
+  }
+
+}
+
+message GlobalPollOption {
+
+  optional string id = 1;
+  optional string label = 2;
+  optional uint64 votes = 3;
+  optional double vote_ratio = 4;   // 0 to 1, where the platform gives shares and not counts
+
+}

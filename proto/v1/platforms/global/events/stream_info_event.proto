@@ -3,6 +3,7 @@ syntax = "proto3";
 package com.eulerstream.spiral.v1.global;
 
 import "v1/platforms/global/common/category.proto";
+import "v1/platforms/twitch/events/broadcast_settings_update_event.proto";
 import "v1/platforms/kick/events/stream_info_updated_event.proto";
 
 message GlobalStreamInfoEvent {
@@ -11,6 +12,7 @@ message GlobalStreamInfoEvent {
   repeated GlobalCategory categories = 2;
 
   oneof source {
+    twitch.TwitchBroadcastSettingsUpdateEvent twitch = 101;
     kick.KickStreamInfoUpdatedEvent kick = 102;
   }
 
