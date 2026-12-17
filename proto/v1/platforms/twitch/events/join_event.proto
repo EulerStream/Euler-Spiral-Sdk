@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.twitch;
+
+message TwitchJoinEvent {
+
+  string channel = 1;
+  string login = 2;
+
+}
