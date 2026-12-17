@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+message WhatnotMoney {
+  int64 amount = 1;   // ISO minor units (cents)
+  string currency = 2;
+}

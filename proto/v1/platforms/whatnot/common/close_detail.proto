@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+enum WhatnotCloseReason {
+  WHATNOT_CLOSE_REASON_UNSPECIFIED = 0;
+  WHATNOT_CLOSE_REASON_CHANNEL_NOT_FOUND = 1;       // getUser null, or join LIVESTREAM_NOT_FOUND
+  WHATNOT_CLOSE_REASON_CHANNEL_FETCH_ERROR = 2;     // the room lookup failed
+  WHATNOT_CLOSE_REASON_STREAM_ENDED = 3;            // a non-PLAYING status, or the re-check found it offline
+  WHATNOT_CLOSE_REASON_CONNECT_FAILED = 4;          // the socket could not be opened
+  WHATNOT_CLOSE_REASON_SOCKET_CLOSED = 5;           // Whatnot closed the socket
+  WHATNOT_CLOSE_REASON_KEEPALIVE_TIMEOUT = 6;       // no longer sent: a silent socket is NO_MESSAGES_TIMEOUT
+  WHATNOT_CLOSE_REASON_SUBSCRIBE_TIMEOUT = 7;       // a topic join was not confirmed in time
+  WHATNOT_CLOSE_REASON_FORBIDDEN = 8;               // join answered FORBIDDEN / UNAUTHORIZED
+  WHATNOT_CLOSE_REASON_RATE_LIMITED = 9;            // RATE_LIMITED, close 4200
+  WHATNOT_CLOSE_REASON_VIEWER_LIMIT_EXCEEDED = 10;  // VIEWER_LIMIT_EXCEEDED
+  WHATNOT_CLOSE_REASON_BANNED = 11;                 // USER_LIVESTREAM_BANNED / BLOCKED_BY_SELLER / USER_PLATFORM_BANNED
+  WHATNOT_CLOSE_REASON_ERROR = 12;
+  WHATNOT_CLOSE_REASON_NO_MESSAGES_TIMEOUT = 13;    // nothing at all for 60 s, or no event for a while though the show is live
+}
+
+message WhatnotCloseDetail {
+  WhatnotCloseReason reason = 1;
+  optional string message = 2;
+  optional uint32 code = 3;
+}

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/user.proto";
+import "v1/platforms/whatnot/common/money.proto";
+
+message WhatnotBid {
+  string id = 1;
+  optional WhatnotUser user = 2;
+  optional WhatnotMoney price = 3;
+  optional WhatnotMoney upper_bound_price = 4;   // max bids (from the web client's cache code)
+  optional int64 price_cents = 5;
+  optional int64 create_time_ms = 6;
+  optional string user_agent = 7;
+}

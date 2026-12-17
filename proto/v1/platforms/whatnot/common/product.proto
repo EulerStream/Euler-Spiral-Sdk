@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/user.proto";
+import "v1/platforms/whatnot/common/money.proto";
+import "v1/platforms/whatnot/common/bid.proto";
+
+message WhatnotQuantity {
+  optional int32 remaining = 1;
+  optional int32 sold = 2;
+  optional int32 total = 3;
+}
+
+message WhatnotProductMedia {
+  string id = 1;
+  string type = 2;
+  string key = 3;
+  string bucket = 4;
+}
+
+message WhatnotProductGiveaway {
+  bool buyer_appreciation = 1;
+  bool only_domestic = 2;
+  bool only_followers = 3;
+  bool only_trivia_winners = 4;
+  bool party_purchase = 5;
+  optional int64 giveaway_end_time_ms = 6;
+  optional int64 buyer_appreciation_cutoff_time_ms = 7;
+  optional string buyer_appreciation_seller_rules = 8;
+}
+
+message WhatnotGiveawayState {
+  string product_id = 1;
+  uint32 entry_count = 2;
+}
+
+message WhatnotProduct {
+  string id = 1;
+  string listing_id = 2;
+  optional string listing_node_id = 3;
+  optional string livestream_id = 4;
+  optional string name = 5;
+  optional string subtitle = 6;
+  optional string description = 7;
+  optional string transaction_type = 8;        // AUCTION / GIVEAWAY / ...
+  optional string status = 9;                  // ACTIVE / SOLD / ...
+  optional string seller_user_id = 10;
+  uint32 bid_count = 11;
+  optional WhatnotBid highest_bid = 12;
+  optional WhatnotMoney next_bid_price = 13;
+  optional int64 next_bid_cents = 14;
+  optional WhatnotMoney asking_price = 15;
+  optional int64 asking_price_cents = 16;
+  optional WhatnotMoney auction_minimum_price = 17;
+  optional int64 auction_end_time_ms = 18;
+  optional bool is_auction_active = 19;
+  optional bool is_sudden_death = 20;
+  optional bool is_dutch_auction = 21;
+  optional WhatnotMoney sold_price = 22;
+  optional int64 sold_price_cents = 23;
+  optional string order_id = 24;
+  optional string purchaser_user_id = 25;
+  optional WhatnotUser purchaser_user = 26;
+  optional uint32 payment_failed = 27;
+  optional string payment_status = 28;
+  optional string payment_error_message = 29;
+  optional WhatnotQuantity quantity = 30;
+  optional WhatnotProductGiveaway giveaway = 31;
+  repeated WhatnotProductMedia media = 32;
+  optional string unmapped_json = 100;
+}

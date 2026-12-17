@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+message WhatnotEventCommon {
+  string room_id = 1;                 // livestream UUID (also the frame's platformRoomId)
+  optional string event_id = 2;       // when Whatnot gave this event an id
+  optional int64 create_time_ms = 3;  // when Whatnot says it happened
+}

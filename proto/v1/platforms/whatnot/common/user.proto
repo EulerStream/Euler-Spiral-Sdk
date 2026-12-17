@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+message WhatnotUser {
+  string user_id = 1;                 // wire user.id
+  string unique_id = 2;               // wire user.username
+  optional string profile_image_url = 3;
+  optional uint32 days_since_created = 4;
+  optional string loyalty_tier = 5;   // NO_TIER / BRONZE / SILVER / GOLD / PLATINUM / DIAMOND
+  optional string jumbotron_type = 6;
+  bool is_moderator = 7;
+  bool is_employee = 8;
+  bool is_host = 9;
+  bool is_cohost = 10;
+  bool is_nominated_moderator = 11;
+  bool is_booster = 12;
+  bool is_new_user = 13;
+  bool is_top_buyer = 14;
+  bool loyalty_tier_visible = 15;
+}
