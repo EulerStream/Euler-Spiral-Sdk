@@ -7,6 +7,9 @@ import "v1/platforms/global/common/currency.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/chat_message_event.proto";
 import "v1/platforms/kick/events/gift_event.proto";
+import "v1/platforms/youtube/events/gift_event.proto";
+import "v1/platforms/youtube/events/super_chat_event.proto";
+import "v1/platforms/youtube/events/super_sticker_event.proto";
 
 message GlobalGiftSentEvent {
 
@@ -20,6 +23,9 @@ message GlobalGiftSentEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchChatMessageEvent twitch = 101;
     kick.KickGiftEvent kick = 102;
+    youtube.YouTubeSuperChatEvent youtube_super_chat = 103;
+    youtube.YouTubeSuperStickerEvent youtube_super_sticker = 110;   // a platform's second source counts up from 110, clear of the per-platform numbers
+    youtube.YouTubeGiftEvent youtube_gift = 111;
   }
 
 }

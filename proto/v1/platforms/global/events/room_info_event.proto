@@ -7,6 +7,7 @@ import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/events/room_info_event.proto";
 import "v1/platforms/twitch/events/room_info_event.proto";
 import "v1/platforms/kick/events/room_info_event.proto";
+import "v1/platforms/youtube/events/room_info_event.proto";
 
 // The room as it stood when it was connected to
 message GlobalRoomInfoEvent {
@@ -22,6 +23,7 @@ message GlobalRoomInfoEvent {
     tiktok.TikTokRoomInfoEvent tiktok = 100;
     twitch.TwitchRoomInfoEvent twitch = 101;
     kick.KickRoomInfoEvent kick = 102;
+    youtube.YouTubeRoomInfoEvent youtube = 103;
   }
 
 }

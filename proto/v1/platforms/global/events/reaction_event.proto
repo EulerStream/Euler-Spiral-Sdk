@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/youtube/events/reaction_event.proto";
+
+// Likes and emoji reactions
+message GlobalReactionEvent {
+
+  optional GlobalUser user = 1;             // absent where the platform does not say who reacted
+  optional uint32 count = 2;                // how many this event adds; absent where only the total is known
+  optional uint64 total_count = 3;          // the stream's reactions in all
+  repeated GlobalReactionCount kinds = 4;   // the count by kind, where the platform has more than one
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    youtube.YouTubeReactionEvent youtube = 103;
+  }
+
+}
+
+message GlobalReactionCount {
+
+  string kind = 1;     // an emoji, or the platform's own name for the reaction
+  uint32 count = 2;
+
+}

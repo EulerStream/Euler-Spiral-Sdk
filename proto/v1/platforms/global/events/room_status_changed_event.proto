@@ -10,6 +10,7 @@ import "v1/platforms/twitch/events/stream_up_event.proto";
 import "v1/platforms/kick/events/stream_down_event.proto";
 import "v1/platforms/kick/events/stream_up_event.proto";
 import "v1/platforms/kick/common/close_detail.proto";
+import "v1/platforms/youtube/common/close_detail.proto";
 
 enum GlobalRoomStatusState {
   GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED = 0;
@@ -32,6 +33,7 @@ message GlobalRoomStatusChangedEvent {
     tiktok.TikTokCloseDetail tiktok = 100;
     twitch.TwitchCloseDetail twitch = 101;
     kick.KickCloseDetail kick = 102;
+    youtube.YouTubeCloseDetail youtube = 103;
   }
 
   oneof source {

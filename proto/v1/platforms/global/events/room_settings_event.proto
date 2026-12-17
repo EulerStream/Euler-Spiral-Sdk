@@ -4,6 +4,7 @@ package com.eulerstream.spiral.v1.global;
 
 import "v1/platforms/twitch/events/room_state_event.proto";
 import "v1/platforms/kick/events/room_settings_event.proto";
+import "v1/platforms/youtube/events/mode_change_event.proto";
 
 message GlobalRoomSettingsEvent {
 
@@ -16,6 +17,7 @@ message GlobalRoomSettingsEvent {
   oneof source {
     twitch.TwitchRoomStateEvent twitch = 101;
     kick.KickRoomSettingsEvent kick = 102;
+    youtube.YouTubeModeChangeEvent youtube = 103;
   }
 
 }

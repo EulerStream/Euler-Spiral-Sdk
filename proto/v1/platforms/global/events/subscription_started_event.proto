@@ -6,6 +6,7 @@ import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/user_notice_event.proto";
 import "v1/platforms/kick/events/subscription_event.proto";
+import "v1/platforms/youtube/events/membership_event.proto";
 
 message GlobalSubscriptionStartedEvent {
 
@@ -18,6 +19,7 @@ message GlobalSubscriptionStartedEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchUserNoticeEvent twitch = 101;
     kick.KickSubscriptionEvent kick = 102;
+    youtube.YouTubeMembershipEvent youtube = 103;
   }
 
 }

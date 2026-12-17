@@ -6,6 +6,7 @@ import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/poll_event.proto";
 import "v1/platforms/kick/events/poll_event.proto";
 import "v1/platforms/kick/events/poll_deleted_event.proto";
+import "v1/platforms/youtube/events/poll_update_event.proto";
 
 enum GlobalPollStatus {
   GLOBAL_POLL_STATUS_UNSPECIFIED = 0;   // the platform does not say
@@ -25,6 +26,7 @@ message GlobalPollEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchPollEvent twitch = 101;
     kick.KickPollEvent kick = 102;
+    youtube.YouTubePollUpdateEvent youtube = 103;
     kick.KickPollDeletedEvent kick_poll_deleted = 111;
   }
 
