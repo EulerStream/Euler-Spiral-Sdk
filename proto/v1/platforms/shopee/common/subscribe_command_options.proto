@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.shopee;
+
+message ShopeeSubscribeCommandOptions {
+  // The Shopee marketplace to read from: TH, SG, MY, ID, VN, PH, TW, BR, MX, CL or CO.
+  // Omitted means TH, the marketplace Shopee Live was first wired against.
+  string region = 1;
+}

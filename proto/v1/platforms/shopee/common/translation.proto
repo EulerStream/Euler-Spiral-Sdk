@@ -1,0 +1,6 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeTranslation {
+  string lang = 1;
+  string tran = 2;
+}
