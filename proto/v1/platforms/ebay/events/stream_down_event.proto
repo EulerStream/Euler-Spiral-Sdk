@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayStreamDownEvent {
+
+  string event_id = 1;
+  int64 server_created_at = 2;
+
+  optional string unmapped_json = 100;
+
+}

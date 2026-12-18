@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+import "v1/platforms/ebay/common/user.proto";
+
+message EbayChannel {
+
+  string id = 1;
+  string name = 2;
+
+}
+
+message EbayTag {
+
+  string id = 1;
+  string name = 2;
+
+}
+
+message EbayPlaybackEndpoint {
+
+  string vendor = 1;
+  string protocol = 2;
+  string url = 3;
+
+}
+
+message EbayLiveEventOptions {
+
+  bool enable_auctions_auto_charge = 1;
+  bool enable_in_stream_xo = 2;
+  string auction_v2_bid_experience = 3;
+  bool enable_max_bid = 4;
+  bool enable_websocket_place_bid = 5;
+
+}
+
+message EbayRoomInfoEvent {
+
+  string id = 1;
+  string vendor_event_id = 2;
+  string shoplive_stream_key = 3;
+  string title = 4;
+  string description = 5;
+  string state = 6;
+  EbayUserRef seller = 7;
+  uint32 viewer_count = 8;
+  uint32 watched_count = 9;
+  int64 start_time = 10;
+  optional int64 end_time = 11;
+  bool is_case_break = 12;
+  uint32 site_id = 13;
+  repeated EbayChannel channels = 14;
+  repeated EbayTag tags = 15;
+  optional string preview_image_url = 16;
+  optional string preview_live_url = 17;
+  repeated EbayPlaybackEndpoint playback_endpoints = 18;
+  optional string replay_url = 19;
+  EbayLiveEventOptions live_event_options = 20;
+  map<string, string> touchstone_flags = 21;
+
+  optional string unmapped_json = 100;
+
+}

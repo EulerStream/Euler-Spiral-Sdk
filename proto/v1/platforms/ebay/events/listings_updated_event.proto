@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+import "v1/platforms/ebay/common/money.proto";
+import "v1/platforms/ebay/common/user.proto";
+import "v1/platforms/ebay/events/auction_event.proto";
+
+message EbayListingSaleInfo {
+
+  string typename = 1;
+  optional string details_typename = 2;
+  optional EbayMoney starting_price = 3;
+  optional EbayMoney current_bid = 4;
+  optional int32 bid_round = 5;
+  optional string ending_at = 6;
+  optional EbayUserRef leader = 7;
+  optional EbayMoney recommended_bid = 8;
+  optional string ended_at = 9;
+  optional EbayAuctionResult result = 10;
+  optional bool extendable = 11;
+
+}
+
+// A listing of a patch (is_patch) holds its id and what changed. A field the patch left out is absent, and the listing
+// keeps the value it had
+message EbayListing {
+
+  string listing_id = 1;
+  optional string title = 2;
+  optional string listing_detail_url = 3;
+  optional string image_url = 4;
+  optional EbayMoney original_price = 5;
+  optional EbayListingSaleInfo sale_info = 6;
+  optional bool is_visible_in_event = 7;
+  optional bool is_purchasable_in_event = 8;
+  optional bool is_pinned_in_event = 9;
+  optional string stock_status = 10;
+  optional bool is_msku = 11;
+  optional int32 quantity_available = 12;
+  optional int32 quantity_sold = 13;
+  optional string variation_info_json = 14;
+
+}
+
+message EbayEventListingsUpdatedEvent {
+
+  string event_id = 1;
+  bool is_patch = 2;
+  repeated EbayListing event_listings = 3;
+  int64 server_created_at = 4;
+
+}

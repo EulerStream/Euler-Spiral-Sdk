@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayStreamHealthNoticeEvent {
+
+  string event_id = 1;
+  string severity = 2;
+  string reason = 3;
+  string evaluator = 4;
+  string last_evaluated = 5;
+  int64 server_created_at = 6;
+
+}

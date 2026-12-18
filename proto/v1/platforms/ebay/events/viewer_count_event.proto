@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayViewerCountEvent {
+
+  uint32 concurrent_viewers = 1;
+  int64 server_created_at = 2;
+
+}

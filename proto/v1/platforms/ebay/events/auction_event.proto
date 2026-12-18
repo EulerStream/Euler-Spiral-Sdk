@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+import "v1/platforms/ebay/common/user.proto";
+import "v1/platforms/ebay/common/money.proto";
+
+message EbayAuctionSequence {
+
+  string auction_id = 1;
+  int32 sequence_number = 2;
+
+}
+
+message EbayAuctionResult {
+
+  string typename = 1;
+  EbayUserRef winner = 2;
+  EbayMoney winning_bid = 3;
+
+}
+
+message EbayAuctionWillStartEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  optional string routing_hint = 3;
+  optional string geo_token = 4;
+  int64 server_created_at = 5;
+
+}
+
+message EbayAuctionStartedEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  string auction_id = 3;
+  EbayAuctionSequence auction_sequence = 4;
+  string started_at = 5;
+  string ending_at = 6;
+  uint32 bid_duration_sec = 7;
+  bool extendable = 8;
+  EbayMoney starting_price = 9;
+  optional string geo_token = 10;
+  optional string routing_hint = 11;
+  EbayUserRef seller = 12;
+  bool is_v2 = 13;
+  int64 server_created_at = 14;
+
+}
+
+message EbayAuctionNewBidLeaderEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  EbayAuctionSequence auction_sequence = 3;
+  int32 bid_round = 4;
+  EbayUserRef bidder = 5;
+  optional EbayMoney previous_bid = 6;
+  EbayMoney recommended_bid = 7;
+  EbayMoney winning_bid = 8;
+  int64 server_created_at = 9;
+
+}
+
+message EbayBidTimeExtendedEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  EbayAuctionSequence auction_sequence = 3;
+  string ending_at = 4;
+  int64 server_created_at = 5;
+
+}
+
+message EbayAuctionBiddingClosedEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  optional EbayAuctionSequence auction_sequence = 3;
+  int64 server_created_at = 4;
+
+}
+
+message EbayAuctionEndedEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  string auction_id = 3;
+  optional EbayAuctionSequence auction_sequence = 4;
+  string started_at = 5;
+  string ended_at = 6;
+  EbayAuctionResult result = 7;
+  int64 server_created_at = 8;
+
+}
+
+message EbayAuctionResetEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  optional string auction_id = 3;
+  optional EbayAuctionSequence auction_sequence = 4;
+  int64 server_created_at = 5;
+
+}
+
+message EbayAuctionDetailsEvent {
+
+  string event_id = 1;
+  string listing_id = 2;
+  string auction_id = 3;
+  optional string request_id = 4;
+  string status = 5;
+  string details_typename = 6;
+  optional EbayMoney starting_price = 7;
+  optional EbayMoney current_bid = 8;
+  optional int32 bid_round = 9;
+  optional string ending_at = 10;
+  optional EbayUserRef leader = 11;
+  optional EbayMoney recommended_bid = 12;
+  optional string ended_at = 13;
+  optional EbayAuctionResult result = 14;
+  int64 server_created_at = 15;
+
+}

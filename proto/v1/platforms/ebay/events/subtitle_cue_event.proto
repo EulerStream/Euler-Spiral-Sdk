@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbaySubtitleCueEvent {
+
+  string vtt_fragment = 1;
+  optional string target_locale = 2;
+  int64 server_created_at = 3;
+
+}

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayPlaybackEndpointsUpdatedEvent {
+
+  string event_id = 1;
+  int64 server_created_at = 2;
+
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayStreamReactionEvent {
+
+  string event_id = 1;
+  string reaction_type = 2;
+  int64 server_created_at = 3;
+
+}
