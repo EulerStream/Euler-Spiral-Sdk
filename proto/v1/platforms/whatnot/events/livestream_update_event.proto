@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+
+message WhatnotLivestreamUpdateEvent {
+  WhatnotEventCommon common = 1;
+  optional string status = 2;
+  optional string title = 3;
+  optional uint32 active_viewers = 4;
+  optional uint32 share_count = 5;
+  optional string pinned_product_id = 6;
+  optional string host_username = 7;
+  optional string user_id = 8;
+  optional int64 start_time_ms = 9;
+  optional int64 status_updated_at_ms = 10;
+  repeated string tags = 11;
+  repeated string categories = 12;
+  optional string seller_currency = 13;
+  optional string country_code = 14;
+  optional string live_type = 15;
+  optional uint32 shop_total_count = 16;
+  optional string active_giveaway_live_product_id = 17;
+  optional string unmapped_json = 100;
+}

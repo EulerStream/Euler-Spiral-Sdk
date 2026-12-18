@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/user.proto";
+
+message WhatnotPresenceEntry {
+  WhatnotUser user = 1;
+  string phx_ref = 2;
+  optional int64 online_at_ms = 3;
+}
+
+message WhatnotPresenceDiffEvent {
+  WhatnotEventCommon common = 1;
+  repeated WhatnotPresenceEntry joins = 2;
+  repeated WhatnotPresenceEntry leaves = 3;
+  optional string unmapped_json = 100;
+}

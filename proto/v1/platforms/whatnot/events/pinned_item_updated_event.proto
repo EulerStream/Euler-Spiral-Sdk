@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+
+message WhatnotPinnedItem {
+  string type = 1;
+  optional string json = 2;
+}
+
+message WhatnotPinnedItemUpdatedEvent {
+  WhatnotEventCommon common = 1;
+  repeated WhatnotPinnedItem items = 2;
+  optional string pin_metadata_json = 3;
+  optional uint32 version = 4;
+  optional string unmapped_json = 100;
+}
