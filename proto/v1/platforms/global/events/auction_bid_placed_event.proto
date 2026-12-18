@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/currency.proto";
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/whatnot/events/new_bid_event.proto";
+import "v1/platforms/ebay/events/auction_event.proto";
+
+// A bid that took the lead
+message GlobalAuctionBidPlacedEvent {
+
+  string auction_id = 1;
+  optional GlobalUser bidder = 2;
+  optional GlobalValue amount = 3;
+
+  oneof source {
+    whatnot.WhatnotNewBidEvent whatnot = 105;
+    ebay.EbayAuctionNewBidLeaderEvent ebay = 106;
+  }
+
+}

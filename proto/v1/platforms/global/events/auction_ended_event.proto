@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/currency.proto";
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/whatnot/events/auction_ended_event.proto";
+import "v1/platforms/ebay/events/auction_event.proto";
+
+message GlobalAuctionEndedEvent {
+
+  string auction_id = 1;
+  optional GlobalUser winner = 2;          // absent when nobody won
+  optional GlobalValue winning_bid = 3;
+
+  oneof source {
+    whatnot.WhatnotAuctionEndedEvent whatnot = 105;
+    ebay.EbayAuctionEndedEvent ebay = 106;
+  }
+
+}

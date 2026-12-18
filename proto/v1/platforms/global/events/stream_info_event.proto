@@ -5,6 +5,7 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/global/common/category.proto";
 import "v1/platforms/twitch/events/broadcast_settings_update_event.proto";
 import "v1/platforms/kick/events/stream_info_updated_event.proto";
+import "v1/platforms/whatnot/events/livestream_update_event.proto";
 
 message GlobalStreamInfoEvent {
 
@@ -14,6 +15,7 @@ message GlobalStreamInfoEvent {
   oneof source {
     twitch.TwitchBroadcastSettingsUpdateEvent twitch = 101;
     kick.KickStreamInfoUpdatedEvent kick = 102;
+    whatnot.WhatnotLivestreamUpdateEvent whatnot = 105;
   }
 
 }

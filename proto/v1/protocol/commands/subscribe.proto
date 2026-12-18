@@ -8,10 +8,14 @@ import "v1/platforms/tiktok/common/subscribe_command_options.proto";
 import "v1/platforms/twitch/common/subscribe_command_options.proto";
 import "v1/platforms/kick/common/subscribe_command_options.proto";
 import "v1/platforms/youtube/common/subscribe_command_options.proto";
+import "v1/platforms/whatnot/common/subscribe_command_options.proto";
+import "v1/platforms/ebay/common/subscribe_command_options.proto";
 import "v1/platforms/tiktok/common/close_detail.proto";
 import "v1/platforms/twitch/common/close_detail.proto";
 import "v1/platforms/kick/common/close_detail.proto";
 import "v1/platforms/youtube/common/close_detail.proto";
+import "v1/platforms/whatnot/common/close_detail.proto";
+import "v1/platforms/ebay/common/close_detail.proto";
 import "v1/protocol/commands.proto";
 
 message SubscribeCommand {
@@ -26,6 +30,8 @@ message SubscribeCommand {
     twitch.TwitchSubscribeCommandOptions twitch = 11;
     kick.KickSubscribeCommandOptions kick = 12;
     youtube.YouTubeSubscribeCommandOptions youtube = 13;
+    whatnot.WhatnotSubscribeCommandOptions whatnot = 15;
+    ebay.EbaySubscribeCommandOptions ebay = 16;
   }
 
 }
@@ -59,6 +65,8 @@ message SubscribeResult {
     twitch.TwitchCloseDetail twitch = 101;
     kick.KickCloseDetail kick = 102;
     youtube.YouTubeCloseDetail youtube = 103;
+    whatnot.WhatnotCloseDetail whatnot = 105;
+    ebay.EbayCloseDetail ebay = 106;
   }
 
 }

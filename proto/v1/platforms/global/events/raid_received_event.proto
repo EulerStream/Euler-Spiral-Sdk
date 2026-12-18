@@ -5,6 +5,8 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/twitch/events/user_notice_event.proto";
 import "v1/platforms/kick/events/raid_received_event.proto";
+import "v1/platforms/whatnot/events/raid_received_event.proto";
+import "v1/platforms/ebay/events/system_message_event.proto";
 
 message GlobalRaidReceivedEvent {
 
@@ -14,6 +16,8 @@ message GlobalRaidReceivedEvent {
   oneof source {
     twitch.TwitchUserNoticeEvent twitch = 101;
     kick.KickRaidReceivedEvent kick = 102;
+    whatnot.WhatnotRaidReceivedEvent whatnot = 105;
+    ebay.EbaySystemMessageEvent ebay = 106;
   }
 
 }

@@ -5,6 +5,8 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/viewer_count_event.proto";
 import "v1/platforms/kick/events/viewer_count_event.proto";
+import "v1/platforms/whatnot/events/livestream_update_event.proto";
+import "v1/platforms/ebay/events/viewer_count_event.proto";
 
 message GlobalViewerCountEvent {
 
@@ -14,6 +16,8 @@ message GlobalViewerCountEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchViewerCountEvent twitch = 101;
     kick.KickViewerCountEvent kick = 102;
+    whatnot.WhatnotLivestreamUpdateEvent whatnot = 105;
+    ebay.EbayViewerCountEvent ebay = 106;
   }
 
 }

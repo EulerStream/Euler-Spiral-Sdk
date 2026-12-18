@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/whatnot/events/livestream_shared_event.proto";
+
+message GlobalStreamSharedEvent {
+
+  optional GlobalUser user = 1;       // absent where the platform does not say who shared
+  optional uint32 share_count = 2;    // the stream's shares in all
+
+  oneof source {
+    tiktok.TikTokWebcastMessage tiktok = 100;
+    whatnot.WhatnotLivestreamSharedEvent whatnot = 105;
+  }
+
+}

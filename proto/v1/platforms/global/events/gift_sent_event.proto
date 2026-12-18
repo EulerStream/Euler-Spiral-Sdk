@@ -10,6 +10,7 @@ import "v1/platforms/kick/events/gift_event.proto";
 import "v1/platforms/youtube/events/gift_event.proto";
 import "v1/platforms/youtube/events/super_chat_event.proto";
 import "v1/platforms/youtube/events/super_sticker_event.proto";
+import "v1/platforms/whatnot/events/tip_sent_event.proto";
 
 message GlobalGiftSentEvent {
 
@@ -24,6 +25,7 @@ message GlobalGiftSentEvent {
     twitch.TwitchChatMessageEvent twitch = 101;
     kick.KickGiftEvent kick = 102;
     youtube.YouTubeSuperChatEvent youtube_super_chat = 103;
+    whatnot.WhatnotTipSentEvent whatnot = 105;
     youtube.YouTubeSuperStickerEvent youtube_super_sticker = 110;   // a platform's second source counts up from 110, clear of the per-platform numbers
     youtube.YouTubeGiftEvent youtube_gift = 111;
   }

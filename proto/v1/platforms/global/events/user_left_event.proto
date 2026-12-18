@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.global;
+
+import "v1/platforms/global/common/user.proto";
+import "v1/platforms/twitch/events/part_event.proto";
+import "v1/platforms/whatnot/events/presence_diff_event.proto";
+
+message GlobalUserLeftEvent {
+
+  GlobalUser user = 1;
+
+  oneof source {
+    twitch.TwitchPartEvent twitch = 101;
+    whatnot.WhatnotPresenceDiffEvent whatnot = 105;   // the one leave this event is of
+  }
+
+}

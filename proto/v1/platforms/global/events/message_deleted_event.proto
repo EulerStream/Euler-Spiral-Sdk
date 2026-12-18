@@ -7,6 +7,7 @@ import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/clear_message_event.proto";
 import "v1/platforms/kick/events/message_deleted_event.proto";
 import "v1/platforms/youtube/events/message_deleted_event.proto";
+import "v1/platforms/ebay/events/message_deleted_event.proto";
 
 message GlobalMessageDeletedEvent {
 
@@ -18,6 +19,7 @@ message GlobalMessageDeletedEvent {
     twitch.TwitchClearMessageEvent twitch = 101;
     kick.KickMessageDeletedEvent kick = 102;
     youtube.YouTubeMessageDeletedEvent youtube = 103;
+    ebay.EbayMessageDeletedEvent ebay = 106;
   }
 
 }
