@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/product.proto";
+
+message WhatnotAuctionEndedEvent {
+  WhatnotEventCommon common = 1;
+  WhatnotProduct product = 2;
+  bool is_first_time_buyer = 3;
+  bool is_seller_referral = 4;
+  bool use_reward_balance = 5;
+  optional string unmapped_json = 100;
+}

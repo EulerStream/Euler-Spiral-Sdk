@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+message WhatnotUnknownEvent {
+  string event = 1;
+  string payload_json = 2;
+  optional string topic = 3;
+}

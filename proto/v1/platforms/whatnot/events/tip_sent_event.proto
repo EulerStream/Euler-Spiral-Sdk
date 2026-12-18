@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/user.proto";
+import "v1/platforms/whatnot/common/money.proto";
+
+message WhatnotTipSentEvent {
+  WhatnotEventCommon common = 1;
+  WhatnotUser user = 2;        // senderUser
+  WhatnotMoney value = 3;      // tipValue
+  optional string message = 4;
+  optional double magnitude = 5;
+  optional string unmapped_json = 100;
+}

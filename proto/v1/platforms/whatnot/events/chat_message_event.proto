@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/user.proto";
+
+message WhatnotTaggedUser {
+  string user_id = 1;
+  string unique_id = 2;
+}
+
+message WhatnotChatMessageEvent {
+  WhatnotEventCommon common = 1;
+  WhatnotUser user = 2;
+  string text = 3;
+  optional string message_type = 4;
+  repeated WhatnotTaggedUser tagged_users = 5;
+  optional string chat_effect_type = 6;
+  optional string unmapped_json = 100;
+}

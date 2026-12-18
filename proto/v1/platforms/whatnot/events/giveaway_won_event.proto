@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/product.proto";
+
+message WhatnotGiveawayWonEvent {
+  WhatnotEventCommon common = 1;
+  WhatnotProduct product = 2;
+  WhatnotGiveawayState giveaway = 3;
+  repeated string giveaway_entries = 4;
+  optional string unmapped_json = 100;
+}

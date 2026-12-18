@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.whatnot;
+
+import "v1/platforms/whatnot/common/event_common.proto";
+import "v1/platforms/whatnot/common/user.proto";
+import "v1/platforms/whatnot/common/product.proto";
+import "v1/platforms/whatnot/common/bid.proto";
+
+message WhatnotNewBidEvent {
+  WhatnotEventCommon common = 1;
+  WhatnotUser highest_bidder = 2;
+  WhatnotProduct product = 3;
+  optional WhatnotBid overtaken_by_max_bid = 4;
+  optional string unmapped_json = 100;
+}
