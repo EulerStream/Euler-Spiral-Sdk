@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayUnknownEvent {
+
+  string typename = 1;
+  string payload_json = 2;
+  optional string event_id = 3;
+  optional int64 server_created_at = 4;
+
+}

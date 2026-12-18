@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+import "v1/platforms/ebay/common/chat_message.proto";
+
+message EbayMessageUnpinnedEvent {               // eBay's "FeaturedMessageRemoved"
+
+  optional string event_id = 1;
+  optional string listing_id = 2;
+  EbayChatMessage message = 3;   // its id, and its author when eBay names them
+  int64 server_created_at = 4;
+
+  optional string unmapped_json = 100;
+
+}

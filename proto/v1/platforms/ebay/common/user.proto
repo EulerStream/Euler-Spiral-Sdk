@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayUserRef {
+
+  string id = 1;
+  string username = 2;
+  optional string profile_image_url = 3;
+
+}

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+message EbayPrice {
+
+  string amount = 1;        // decimal string as sent, e.g. "1", "15", "1.5"
+  string currency_code = 2;
+
+}
+
+message EbayMoney {
+
+  EbayPrice original = 1;
+  optional EbayPrice converted = 2;
+
+}

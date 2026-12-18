@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.ebay;
+
+enum EbayCloseReason {
+  EBAY_CLOSE_REASON_UNSPECIFIED = 0;
+  EBAY_CLOSE_REASON_EVENT_ENDED = 1;
+  EBAY_CLOSE_REASON_EVENT_NOT_FOUND = 2;
+  EBAY_CLOSE_REASON_EVENT_NOT_LIVE = 3;
+  EBAY_CLOSE_REASON_EVENT_FETCH_ERROR = 4;
+  EBAY_CLOSE_REASON_CONNECT_FAILED = 5;
+  EBAY_CLOSE_REASON_SOCKET_CLOSED = 6;
+  EBAY_CLOSE_REASON_KEEPALIVE_TIMEOUT = 7;
+  EBAY_CLOSE_REASON_SUBSCRIBE_TIMEOUT = 8;
+  EBAY_CLOSE_REASON_UNAUTHORIZED = 9;
+  EBAY_CLOSE_REASON_STREAM_ENDED = 10;
+  EBAY_CLOSE_REASON_NO_MESSAGES_TIMEOUT = 11;
+}
+
+enum EbaySocket {
+  EBAY_SOCKET_UNSPECIFIED = 0;
+  EBAY_SOCKET_FANOUT = 1;
+}
+
+message EbayCloseDetail {
+
+  EbayCloseReason reason = 1;
+  optional string message = 2;
+  optional EbaySocket socket = 3;
+  optional uint32 code = 4;
+  optional string stomp_command = 5;
+
+}
