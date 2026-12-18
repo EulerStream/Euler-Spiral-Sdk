@@ -1,0 +1,11 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeSessionPhaseChangeEvent {
+  bool is_test_session = 1;
+  uint64 test_phase_start_time = 2;
+  uint64 normal_phase_start_time = 3;
+}
+message ShopeeMetaStreamStatusEvent {
+  uint32 status = 1;
+  uint64 updated_at = 2;
+}

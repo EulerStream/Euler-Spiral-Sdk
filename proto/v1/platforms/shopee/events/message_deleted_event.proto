@@ -1,0 +1,8 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeMessageDeletedEvent {
+  string message_id = 1;
+  optional string session_id = 2;
+  uint64 comment_id = 3;
+  optional string unmapped_json = 100;
+}

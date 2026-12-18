@@ -1,0 +1,19 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+import "v1/platforms/shopee/common/user.proto";
+import "v1/platforms/shopee/common/translation.proto";
+message ShopeeJoinSessionEvent {
+  ShopeeUser user = 1;
+  int64 timestamp = 2;
+  string content = 3;
+  bool is_boost = 4;
+  uint32 boost_type = 5;
+  uint64 user_id = 6;
+  bool agg = 7;
+  bool from_item = 8;
+  uint64 item_id = 9;
+  uint64 shop_id = 10;
+  repeated ShopeeTranslation translations = 11;
+  repeated ShopeeTranslation full_translations = 12;
+  optional string unmapped_json = 100;
+}

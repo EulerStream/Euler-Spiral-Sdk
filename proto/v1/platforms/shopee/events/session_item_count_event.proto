@@ -1,0 +1,7 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeSessionItemCountEvent {
+  uint32 product_cnt = 1;
+  bool is_food = 2;
+  uint32 food_product_cnt = 3;
+}

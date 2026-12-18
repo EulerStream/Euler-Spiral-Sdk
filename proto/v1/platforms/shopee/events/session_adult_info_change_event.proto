@@ -1,0 +1,7 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeSessionAdultInfoChangeEvent {
+  bool need_kyc = 1;
+  uint64 age_threshold = 2;
+  string mask_image = 3;
+}

@@ -1,0 +1,6 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeSessionCountEvent {
+  uint64 like_cnt = 1;
+  uint64 share_cnt = 2;
+}

@@ -1,0 +1,15 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+import "v1/platforms/shopee/common/user.proto";
+import "v1/platforms/shopee/common/translation.proto";
+message ShopeeChatMessageEvent {
+  string id = 1;
+  string session_id = 2;
+  ShopeeUser sender = 3;
+  string text = 4;
+  int64 timestamp = 5;
+  bool is_sum = 6;
+  uint64 sum = 7;
+  repeated ShopeeTranslation translations = 8;
+  optional string unmapped_json = 100;
+}

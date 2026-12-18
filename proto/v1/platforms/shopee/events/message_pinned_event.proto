@@ -1,0 +1,6 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeMessagePinnedEvent {
+  bool is_pin = 1;
+  string msg = 2;
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeSessionEndEvent {
+  int64 timestamp = 1;
+  optional string message = 2;
+  bool is_end = 3;
+  uint64 like_cnt = 4;
+  uint64 total_views = 5;
+  uint64 duration = 6;
+  uint32 status = 7;
+  bool is_vts = 8;
+}
