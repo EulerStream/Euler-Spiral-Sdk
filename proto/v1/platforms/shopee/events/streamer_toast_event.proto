@@ -1,0 +1,17 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeToastTranslation {
+  string lang = 1;
+  string trans = 2;
+  int32 trans_idx = 3;
+}
+message ShopeeStreamerToastEvent {
+  int32 type = 1;
+  repeated ShopeeToastTranslation trans = 2;
+  uint64 shop_id = 3;
+  uint64 item_id = 4;
+  uint64 item_idx = 5;
+  int32 tab_type = 6;
+  bool show_assistant_entrance = 7;
+  bool show_view_button = 8;
+}

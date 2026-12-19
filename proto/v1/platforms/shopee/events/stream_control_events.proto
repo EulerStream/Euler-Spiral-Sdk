@@ -1,0 +1,11 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeStreamForceDispatchEvent {
+  string reason = 1;
+}
+message ShopeeStartCoinsEvent {
+  uint64 session_id = 1;
+  float coins_per_claim = 2;
+  int32 delay = 3;
+  uint64 coin_id = 4;
+}

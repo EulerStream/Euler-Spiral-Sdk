@@ -1,0 +1,33 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeStreamerTaskRewardInfo {
+  int32 type = 1;
+  int64 value = 2;
+  double percentage = 3;
+  int32 status = 4;
+}
+message ShopeeStreamerTaskProgressInfo {
+  int64 current_progress = 1;
+  int64 total_progress = 2;
+  int32 type = 3;
+}
+message ShopeeStreamerTaskProgressEvent {
+  uint64 id = 1;
+  uint32 type = 2;
+  uint64 current_progress = 3;
+  uint64 total_progress = 4;
+  uint32 status = 5;
+  string title = 6;
+  string progress_unit = 7;
+  uint64 template_id = 8;
+  repeated ShopeeStreamerTaskRewardInfo reward_info_list = 9;
+  repeated ShopeeStreamerTaskProgressInfo progress_info_list = 10;
+  uint64 current_progress_index = 11;
+  uint64 current_reward_index = 12;
+  uint64 achieved_max_progress_index = 13;
+  string extra_info = 14;
+  string extra_detail = 15;
+  int32 task_type = 16;
+  uint64 task_start_time = 17;
+  uint64 task_end_time = 18;
+}

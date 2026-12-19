@@ -1,0 +1,21 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeTrafficBonusStrategy {
+  string price = 1;
+  uint64 traffic_bonus = 2;
+}
+message ShopeeTrafficBonusEvent {
+  uint64 idx = 1;
+  uint64 shop_id = 2;
+  uint64 item_id = 3;
+  uint64 model_id = 4;
+  string item_name = 5;
+  string model_name = 6;
+  repeated string item_images = 7;
+  string model_image = 8;
+  uint32 stock = 9;
+  string price_before_discount = 10;
+  string streaming_price = 11;
+  uint64 traffic_bonus = 12;
+  repeated ShopeeTrafficBonusStrategy strategies = 13;
+}

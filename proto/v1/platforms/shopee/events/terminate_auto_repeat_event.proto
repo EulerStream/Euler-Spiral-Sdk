@@ -1,0 +1,5 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeTerminateAutoRepeatEvent {
+  uint64 auto_repeat_err_code = 1;
+}

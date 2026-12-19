@@ -1,0 +1,8 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeModeratorChangeEvent {
+  int32 operation = 1;
+  repeated string permissions = 2;
+  uint64 uid = 3;
+  string username = 4;
+}

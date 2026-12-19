@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeNoHostVerificationEvent {
+  string popup_id = 1;
+  string title = 2;
+  string description = 3;
+  uint32 violation_cnt = 4;
+  string severity = 5;
+}

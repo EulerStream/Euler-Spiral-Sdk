@@ -1,0 +1,8 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeHostUserBanInSessionEvent {
+  string msg = 1;
+  uint64 uid = 2;
+  bool is_ban = 3;
+}
+message ShopeeUserBanStateChangedEvent { string msg = 1; }

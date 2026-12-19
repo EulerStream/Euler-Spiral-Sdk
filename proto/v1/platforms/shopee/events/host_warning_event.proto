@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeHostWarningEvent {
+  string message = 1;
+  repeated string msgs = 2;
+  repeated string severity = 3;
+  repeated string title = 4;
+  optional string unmapped_json = 100;
+}
