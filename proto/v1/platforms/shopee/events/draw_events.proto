@@ -1,0 +1,40 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeDrawToggleEvent { repeated uint32 available_draw_type = 1; }
+message ShopeeDrawHostEvent {
+  uint64 session_id = 1;
+  uint64 draw_id = 2;
+  string budget = 3;
+  string give_out_amount = 4;
+  uint64 prize_cnt = 5;
+  uint64 player_cnt = 6;
+  uint32 draw_type = 7;
+}
+message ShopeeDrawClaimEvent {
+  uint64 session_id = 1;
+  int32 status = 2;
+  uint64 draw_id = 3;
+  uint32 prize_kind = 4;
+}
+message ShopeeDrawSessionEvent {
+  message Prize {
+    uint32 index = 1;
+    string amount = 2;
+    bool is_biggest = 3;
+  }
+  uint64 session_id = 1;
+  uint64 draw_id = 2;
+  uint32 draw_type = 3;
+  uint32 num_of_winner = 4;
+  uint64 start_time = 5;
+  string title = 6;
+  int32 status = 7;
+  uint32 play_limit = 8;
+  repeated Prize prize_info = 9;
+  string budget = 10;
+  uint32 participants = 11;
+  uint64 min_delay_time = 12;
+  uint64 max_delay_time = 13;
+  uint64 count_down = 14;
+}
+message ShopeeDrawDailyPlayTimeEvent { uint32 play_time = 1; }

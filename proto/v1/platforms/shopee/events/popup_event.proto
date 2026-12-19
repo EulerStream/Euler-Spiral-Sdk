@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeePopUpEvent {
+  string id = 1;
+  uint64 scene_id = 2;
+  string title = 3;
+  string text = 4;
+  string image = 5;
+}

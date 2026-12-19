@@ -1,0 +1,18 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeLeaderboardEvent {
+  uint64 ranking = 1;
+  uint32 leaderboard_type = 2;
+  uint32 track_id = 3;
+  ShopeeCampaignBanner campaign_banner = 4;
+}
+message ShopeeCampaignBanner {
+  uint64 banner_id = 1;
+  string title = 2;
+  string redirect_url = 3;
+  string banner_image = 4;
+  string label_image = 5;
+  uint64 start_time = 6;
+  uint64 end_time = 7;
+  string label_desc = 8;
+}

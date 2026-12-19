@@ -1,0 +1,26 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeePollStats {
+  uint64 count1 = 1;
+  uint64 count2 = 2;
+  uint64 count3 = 3;
+  uint64 count4 = 4;
+}
+message ShopeePollMetaEvent {
+  uint64 poll_id = 1;
+  uint64 session_id = 2;
+  string theme = 3;
+  int32 timer = 4;
+  int32 status = 5;
+  string option1 = 6;
+  string option2 = 7;
+  string option3 = 8;
+  string option4 = 9;
+  uint64 start_time = 10;
+  ShopeePollStats stats = 11;
+}
+message ShopeePollStatsEvent {
+  uint64 session_id = 1;
+  uint64 poll_id = 2;
+  ShopeePollStats stats = 3;
+}

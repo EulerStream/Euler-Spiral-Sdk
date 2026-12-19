@@ -1,0 +1,12 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeAuctionCancelEvent {
+  uint64 auction_id = 1;
+  uint64 start_time = 2;
+  uint64 end_time = 3;
+}
+message ShopeeAuctionHideEvent {
+  uint64 auction_id = 1;
+  uint64 start_time = 2;
+  uint64 end_time = 3;
+}

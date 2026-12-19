@@ -1,0 +1,53 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeCostreamMetaEvent {
+  uint64 costream_id = 1;
+  uint32 state = 2;
+  uint64 uid = 3;
+  uint64 shop_id = 4;
+  string avatar = 5;
+  string nickname = 6;
+  uint32 exit_user = 7;
+  uint32 costream_type = 8;
+  uint64 start_time = 9;
+}
+message ShopeeCostreamInviteEvent {
+  uint64 host_id = 1;
+  uint64 session_id = 2;
+  bool invite = 3;
+  uint32 source = 4;
+  uint64 expired_time = 5;
+  uint32 type = 6;
+}
+message ShopeeCostreamReplyEvent {
+  uint64 costream_id = 1;
+  uint64 uid = 2;
+  bool reply = 3;
+  uint32 costream_type = 4;
+}
+message ShopeeCostreamRequestEvent {
+  uint64 uid = 1;
+  string username = 2;
+  uint32 costream_type = 3;
+}
+message ShopeeCostreamStreamStateEvent {
+  uint64 session_id = 1;
+  uint64 costream_id = 2;
+  uint64 uid = 3;
+  uint32 user_type = 4;
+  uint32 pull_status = 5;
+}
+message ShopeeCostreamStreamNetworkEvent {
+  uint32 user_type = 1;
+  uint32 alert_duration = 2;
+  uint64 alert_start_time = 3;
+  uint32 costream_type = 4;
+}
+message ShopeeCostreamStatusEvent {
+  uint32 host_mute = 1;
+  uint32 host_background = 2;
+  uint32 costreamer_mute = 3;
+  uint32 costreamer_background = 4;
+  uint32 host_exit_channel = 5;
+  uint32 costreamer_exit_channel = 6;
+}

@@ -1,0 +1,3 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeLuckyRainEvent { string lucky_rain_raw = 1; }

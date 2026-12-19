@@ -1,0 +1,14 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+import "v1/platforms/shopee/common/translation.proto";
+message ShopeePublishReminderEvent {
+  string reminder_event = 1;
+}
+message ShopeeReminderSubscribeEvent {
+  string content = 1;
+  bool is_sum = 2;
+  uint64 sum = 3;
+  repeated ShopeeTranslation translations = 4;
+  string reminder_event = 5;
+  bool is_aggregation = 6;
+}
