@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeVoucherClaimEvent {
+  uint64 promotion_id = 1;
+  string voucher_code = 2;
+  int32 err_code = 3;
+  int32 invalid_message_code = 4;
+  uint32 scene = 5;
+}

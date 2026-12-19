@@ -1,0 +1,12 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeShowItemEvent {
+  string json = 1;
+  optional string text = 2;
+  string item = 3;
+  uint64 shift_duration = 4;
+  bool need_detail = 5;
+  bool has_price_change = 6;
+  bool is_food = 7;
+  string food_item = 8;
+}

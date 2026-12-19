@@ -1,0 +1,10 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeShowVoucherEvent {
+  string json = 1;
+  string voucher = 2;
+  uint64 timestamp = 3;
+  uint64 duration = 4;
+  bool need_refresh_end_time = 5;
+  uint64 request_detail_max_delay = 6;
+}

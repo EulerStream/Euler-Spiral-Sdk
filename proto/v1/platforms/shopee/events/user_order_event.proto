@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.eulerstream.spiral.v1.shopee;
+
+import "v1/platforms/shopee/common/translation.proto";
+
+// Shopee tells of it in words alone: neither who did it nor what with
+message ShopeeUserOrderEvent {
+
+  int64 timestamp = 1;
+  string content = 2;
+  bool is_sum = 3;
+  uint64 sum = 4;
+  bool is_aggregation = 5;
+  repeated ShopeeTranslation translations = 6;
+
+}

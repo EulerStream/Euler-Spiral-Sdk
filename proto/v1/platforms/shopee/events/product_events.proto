@@ -1,0 +1,47 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeAddSkuItemEvent {
+  string item = 1;
+  uint64 request_final_price_delay = 2;
+  bool request_final_price = 3;
+}
+message ShopeeItemChangeEvent {
+  repeated uint64 deleted_item_ids = 1;
+  repeated uint64 item_no_changes = 2;
+  uint64 refresh_delay = 3;
+  bool allow_refresh = 4;
+}
+message ShopeePspChangeEvent {
+  uint64 id = 1;
+  uint64 shop_id = 2;
+  uint64 item_id = 3;
+  string name = 4;
+  string image = 5;
+  uint64 promotion_id = 6;
+  string price = 7;
+  string price_before_discount = 8;
+  uint32 before_status = 9;
+  uint32 status = 10;
+  uint64 start_time = 11;
+  uint64 end_time = 12;
+  string bg_image = 13;
+  string btn_image = 14;
+  uint64 real_promotion_id = 15;
+  uint32 stock = 16;
+}
+message ShopeePspSoldOutEvent {
+  uint64 shop_id = 1;
+  uint64 item_id = 2;
+}
+message ShopeeShareRewardEvent {
+  uint64 reward_id = 1;
+  uint64 start_time = 2;
+  uint64 end_time = 3;
+  uint32 status = 4;
+  uint32 reward_type = 5;
+}
+message ShopeeStreamingPriceNotiEvent {
+  int32 type = 1;
+  string content = 2;
+  uint64 item_idx = 3;
+}

@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeVariantSoldOutEvent {
+  uint64 shop_id = 1;
+  uint64 item_id = 2;
+  uint64 model_id = 3;
+  uint64 promotion_id = 4;
+  string cover = 5;
+}

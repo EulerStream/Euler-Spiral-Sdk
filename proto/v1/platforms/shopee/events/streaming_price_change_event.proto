@@ -1,0 +1,6 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeStreamingPriceChangeEvent {
+  string json = 1;
+  string item = 2;
+}

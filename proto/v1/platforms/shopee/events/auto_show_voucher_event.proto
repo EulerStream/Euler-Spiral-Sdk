@@ -1,0 +1,23 @@
+syntax = "proto3";
+package com.eulerstream.spiral.v1.shopee;
+message ShopeeAutoShowVoucherEvent {
+  uint64 promotion_id = 1;
+  string voucher_code = 2;
+  uint32 reward_type = 3;
+  string discount_value = 4;
+  uint32 discount_percentage = 5;
+  string min_spend = 6;
+  uint64 end_time = 7;
+  string discount_cap = 8;
+  uint32 coin_percentage_real = 9;
+  string coin_cap = 10;
+  uint64 shop_id = 11;
+  uint32 use_type = 12;
+  uint32 status = 13;
+  uint32 resident_pos = 14;
+  bool exclusive = 15;
+  bool stream_exclusive = 16;
+  bool ls_exclusive = 17;
+  uint64 max_delay_time = 18;
+  uint64 start_time = 19;
+}
