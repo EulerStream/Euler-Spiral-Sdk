@@ -5,7 +5,9 @@
 // source: v1/platforms/global/events/message_unpinned_event.proto
 
 /* eslint-disable */
+import type { EbayMessageUnpinnedEvent } from "../../ebay/events/message_unpinned_event";
 import type { KickMessageUnpinnedEvent } from "../../kick/events/message_unpinned_event";
+import type { ShopeeMessagePinnedEvent } from "../../shopee/events/message_pinned_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchMessagePinnedEvent } from "../../twitch/events/message_pinned_event";
 import type { GlobalUser } from "../common/user";
@@ -20,4 +22,6 @@ export interface GlobalMessageUnpinnedEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchMessagePinnedEvent | undefined;
   kick?: KickMessageUnpinnedEvent | undefined;
+  shopee?: ShopeeMessagePinnedEvent | undefined;
+  ebay?: EbayMessageUnpinnedEvent | undefined;
 }

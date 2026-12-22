@@ -5,9 +5,12 @@
 // source: v1/platforms/global/events/viewer_count_event.proto
 
 /* eslint-disable */
+import type { EbayViewerCountEvent } from "../../ebay/events/viewer_count_event";
 import type { KickViewerCountEvent } from "../../kick/events/viewer_count_event";
+import type { ShopeeViewerCountEvent } from "../../shopee/events/viewer_count_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchViewerCountEvent } from "../../twitch/events/viewer_count_event";
+import type { WhatnotLivestreamUpdateEvent } from "../../whatnot/events/livestream_update_event";
 
 export interface GlobalViewerCountEvent {
   /** watching now, not in all */
@@ -15,4 +18,7 @@ export interface GlobalViewerCountEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchViewerCountEvent | undefined;
   kick?: KickViewerCountEvent | undefined;
+  shopee?: ShopeeViewerCountEvent | undefined;
+  whatnot?: WhatnotLivestreamUpdateEvent | undefined;
+  ebay?: EbayViewerCountEvent | undefined;
 }

@@ -5,14 +5,22 @@
 // source: v1/platforms/global/events/room_status_changed_event.proto
 
 /* eslint-disable */
+import type { EbayCloseDetail } from "../../ebay/common/close_detail";
+import type { EbayStreamDownEvent } from "../../ebay/events/stream_down_event";
 import type { KickCloseDetail } from "../../kick/common/close_detail";
 import type { KickStreamDownEvent } from "../../kick/events/stream_down_event";
 import type { KickStreamUpEvent } from "../../kick/events/stream_up_event";
+import type { ShopeeCloseDetail } from "../../shopee/common/close_detail";
+import type { ShopeeSessionEndEvent } from "../../shopee/events/session_end_event";
 import type { TikTokCloseDetail } from "../../tiktok/common/close_detail";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchCloseDetail } from "../../twitch/common/close_detail";
 import type { TwitchStreamDownEvent } from "../../twitch/events/stream_down_event";
 import type { TwitchStreamUpEvent } from "../../twitch/events/stream_up_event";
+import type { WhatnotCloseDetail } from "../../whatnot/common/close_detail";
+import type { WhatnotLivestreamStatusEvent } from "../../whatnot/events/livestream_status_event";
+import type { WhatnotLivestreamUpdateEvent } from "../../whatnot/events/livestream_update_event";
+import type { YouTubeCloseDetail } from "../../youtube/common/close_detail";
 
 export enum GlobalRoomStatusState {
   GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED = "GLOBAL_ROOM_STATUS_STATE_UNSPECIFIED",
@@ -32,9 +40,17 @@ export interface GlobalRoomStatusChangedEvent {
   tiktok?: TikTokCloseDetail | undefined;
   twitch?: TwitchCloseDetail | undefined;
   kick?: KickCloseDetail | undefined;
+  youtube?: YouTubeCloseDetail | undefined;
+  shopee?: ShopeeCloseDetail | undefined;
+  whatnot?: WhatnotCloseDetail | undefined;
+  ebay?: EbayCloseDetail | undefined;
   tiktokWebcastControlMessage?: TikTokWebcastMessage | undefined;
   kickStreamUp?: KickStreamUpEvent | undefined;
   kickStreamDown?: KickStreamDownEvent | undefined;
   twitchStreamUp?: TwitchStreamUpEvent | undefined;
   twitchStreamDown?: TwitchStreamDownEvent | undefined;
+  shopeeSessionEnd?: ShopeeSessionEndEvent | undefined;
+  whatnotLivestreamStatus?: WhatnotLivestreamStatusEvent | undefined;
+  ebayStreamDown?: EbayStreamDownEvent | undefined;
+  whatnotLivestreamUpdate?: WhatnotLivestreamUpdateEvent | undefined;
 }

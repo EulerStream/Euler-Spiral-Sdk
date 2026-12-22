@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import type { KickFollowersUpdatedEvent } from "../../kick/events/followers_updated_event";
+import type { ShopeeUserFollowEvent } from "../../shopee/events/user_follow_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { GlobalUser } from "../common/user";
 
@@ -18,4 +19,5 @@ export interface GlobalUserFollowedEvent {
   followerCount?: number | undefined;
   tiktok?: TikTokWebcastMessage | undefined;
   kick?: KickFollowersUpdatedEvent | undefined;
+  shopee?: ShopeeUserFollowEvent | undefined;
 }

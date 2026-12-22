@@ -5,9 +5,13 @@
 // source: v1/platforms/global/events/message_sent_event.proto
 
 /* eslint-disable */
+import type { EbayChatMessageEvent } from "../../ebay/events/chat_message_event";
 import type { KickChatMessageEvent } from "../../kick/events/chat_message_event";
+import type { ShopeeChatMessageEvent } from "../../shopee/events/chat_message_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchChatMessageEvent } from "../../twitch/events/chat_message_event";
+import type { WhatnotChatMessageEvent } from "../../whatnot/events/chat_message_event";
+import type { YouTubeChatMessageEvent } from "../../youtube/events/chat_message_event";
 import type { GlobalEmote } from "../common/emote";
 import type { GlobalUser } from "../common/user";
 
@@ -19,6 +23,10 @@ export interface GlobalMessageSentEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchChatMessageEvent | undefined;
   kick?: KickChatMessageEvent | undefined;
+  youtube?: YouTubeChatMessageEvent | undefined;
+  shopee?: ShopeeChatMessageEvent | undefined;
+  whatnot?: WhatnotChatMessageEvent | undefined;
+  ebay?: EbayChatMessageEvent | undefined;
 }
 
 export interface GlobalMessageSentEvent_Reply {

@@ -7,8 +7,10 @@
 /* eslint-disable */
 import type { KickPollDeletedEvent } from "../../kick/events/poll_deleted_event";
 import type { KickPollEvent } from "../../kick/events/poll_event";
+import type { ShopeePollMetaEvent, ShopeePollStatsEvent } from "../../shopee/events/poll_events";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchPollEvent } from "../../twitch/events/poll_event";
+import type { YouTubePollUpdateEvent } from "../../youtube/events/poll_update_event";
 
 export enum GlobalPollStatus {
   /** GLOBAL_POLL_STATUS_UNSPECIFIED - the platform does not say */
@@ -26,6 +28,9 @@ export interface GlobalPollEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchPollEvent | undefined;
   kick?: KickPollEvent | undefined;
+  youtube?: YouTubePollUpdateEvent | undefined;
+  shopee?: ShopeePollMetaEvent | undefined;
+  shopeePollStats?: ShopeePollStatsEvent | undefined;
   kickPollDeleted?: KickPollDeletedEvent | undefined;
 }
 

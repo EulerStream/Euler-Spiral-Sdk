@@ -7,6 +7,7 @@
 /* eslint-disable */
 import type { KickRoomSettingsEvent } from "../../kick/events/room_settings_event";
 import type { TwitchRoomStateEvent } from "../../twitch/events/room_state_event";
+import type { YouTubeModeChangeEvent } from "../../youtube/events/mode_change_event";
 
 export interface GlobalRoomSettingsEvent {
   emoteOnly?: boolean | undefined;
@@ -19,4 +20,5 @@ export interface GlobalRoomSettingsEvent {
   uniqueChat?: boolean | undefined;
   twitch?: TwitchRoomStateEvent | undefined;
   kick?: KickRoomSettingsEvent | undefined;
+  youtube?: YouTubeModeChangeEvent | undefined;
 }

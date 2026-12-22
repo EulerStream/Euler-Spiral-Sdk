@@ -5,10 +5,19 @@
 // source: v1/platforms/global/events/user_joined_event.proto
 
 /* eslint-disable */
+import type { ShopeeJoinSessionEvent } from "../../shopee/events/join_session_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
+import type { TwitchJoinEvent } from "../../twitch/events/join_event";
+import type { WhatnotPresenceDiffEvent } from "../../whatnot/events/presence_diff_event";
 import type { GlobalUser } from "../common/user";
 
 export interface GlobalUserJoinedEvent {
   user: GlobalUser | undefined;
   tiktok?: TikTokWebcastMessage | undefined;
+  twitch?: TwitchJoinEvent | undefined;
+  shopee?:
+    | ShopeeJoinSessionEvent
+    | undefined;
+  /** the one join this event is of */
+  whatnot?: WhatnotPresenceDiffEvent | undefined;
 }

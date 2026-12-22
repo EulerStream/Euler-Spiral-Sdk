@@ -6,7 +6,9 @@
 
 /* eslint-disable */
 import type { KickStreamInfoUpdatedEvent } from "../../kick/events/stream_info_updated_event";
+import type { ShopeeSessionMetaEvent } from "../../shopee/events/session_meta_event";
 import type { TwitchBroadcastSettingsUpdateEvent } from "../../twitch/events/broadcast_settings_update_event";
+import type { WhatnotLivestreamUpdateEvent } from "../../whatnot/events/livestream_update_event";
 import type { GlobalCategory } from "../common/category";
 
 export interface GlobalStreamInfoEvent {
@@ -14,4 +16,6 @@ export interface GlobalStreamInfoEvent {
   categories: GlobalCategory[];
   twitch?: TwitchBroadcastSettingsUpdateEvent | undefined;
   kick?: KickStreamInfoUpdatedEvent | undefined;
+  shopee?: ShopeeSessionMetaEvent | undefined;
+  whatnot?: WhatnotLivestreamUpdateEvent | undefined;
 }

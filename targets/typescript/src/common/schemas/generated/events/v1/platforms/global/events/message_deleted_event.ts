@@ -5,9 +5,12 @@
 // source: v1/platforms/global/events/message_deleted_event.proto
 
 /* eslint-disable */
+import type { EbayMessageDeletedEvent } from "../../ebay/events/message_deleted_event";
 import type { KickMessageDeletedEvent } from "../../kick/events/message_deleted_event";
+import type { ShopeeMessageDeletedEvent } from "../../shopee/events/message_deleted_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchClearMessageEvent } from "../../twitch/events/clear_message_event";
+import type { YouTubeMessageDeletedEvent } from "../../youtube/events/message_deleted_event";
 import type { GlobalUser } from "../common/user";
 
 export interface GlobalMessageDeletedEvent {
@@ -16,4 +19,7 @@ export interface GlobalMessageDeletedEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchClearMessageEvent | undefined;
   kick?: KickMessageDeletedEvent | undefined;
+  youtube?: YouTubeMessageDeletedEvent | undefined;
+  shopee?: ShopeeMessageDeletedEvent | undefined;
+  ebay?: EbayMessageDeletedEvent | undefined;
 }

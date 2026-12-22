@@ -5,9 +5,13 @@
 // source: v1/platforms/global/events/room_info_event.proto
 
 /* eslint-disable */
+import type { EbayRoomInfoEvent } from "../../ebay/events/room_info_event";
 import type { KickRoomInfoEvent } from "../../kick/events/room_info_event";
+import type { ShopeeRoomInfoEvent } from "../../shopee/events/room_info_event";
 import type { TikTokRoomInfoEvent } from "../../tiktok/events/room_info_event";
 import type { TwitchRoomInfoEvent } from "../../twitch/events/room_info_event";
+import type { WhatnotRoomInfoEvent } from "../../whatnot/events/room_info_event";
+import type { YouTubeRoomInfoEvent } from "../../youtube/events/room_info_event";
 import type { GlobalCategory } from "../common/category";
 import type { GlobalUser } from "../common/user";
 
@@ -22,4 +26,8 @@ export interface GlobalRoomInfoEvent {
   tiktok?: TikTokRoomInfoEvent | undefined;
   twitch?: TwitchRoomInfoEvent | undefined;
   kick?: KickRoomInfoEvent | undefined;
+  youtube?: YouTubeRoomInfoEvent | undefined;
+  shopee?: ShopeeRoomInfoEvent | undefined;
+  whatnot?: WhatnotRoomInfoEvent | undefined;
+  ebay?: EbayRoomInfoEvent | undefined;
 }

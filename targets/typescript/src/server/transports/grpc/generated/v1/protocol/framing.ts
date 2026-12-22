@@ -13,6 +13,10 @@ export enum Platform {
   PLATFORM_TIKTOK = 0,
   PLATFORM_TWITCH = 1,
   PLATFORM_KICK = 2,
+  PLATFORM_YOUTUBE = 3,
+  PLATFORM_SHOPEE = 4,
+  PLATFORM_WHATNOT = 5,
+  PLATFORM_EBAY = 6,
   UNRECOGNIZED = -1,
 }
 
@@ -24,6 +28,14 @@ export function platformToJSON(object: Platform): string {
       return "PLATFORM_TWITCH";
     case Platform.PLATFORM_KICK:
       return "PLATFORM_KICK";
+    case Platform.PLATFORM_YOUTUBE:
+      return "PLATFORM_YOUTUBE";
+    case Platform.PLATFORM_SHOPEE:
+      return "PLATFORM_SHOPEE";
+    case Platform.PLATFORM_WHATNOT:
+      return "PLATFORM_WHATNOT";
+    case Platform.PLATFORM_EBAY:
+      return "PLATFORM_EBAY";
     case Platform.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";

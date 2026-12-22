@@ -8,6 +8,7 @@
 import type { KickSubscriptionEvent } from "../../kick/events/subscription_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchUserNoticeEvent } from "../../twitch/events/user_notice_event";
+import type { YouTubeMembershipEvent } from "../../youtube/events/membership_event";
 import type { GlobalUser } from "../common/user";
 
 export interface GlobalSubscriptionStartedEvent {
@@ -21,4 +22,5 @@ export interface GlobalSubscriptionStartedEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchUserNoticeEvent | undefined;
   kick?: KickSubscriptionEvent | undefined;
+  youtube?: YouTubeMembershipEvent | undefined;
 }

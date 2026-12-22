@@ -5,8 +5,10 @@
 // source: v1/platforms/global/events/raid_received_event.proto
 
 /* eslint-disable */
+import type { EbaySystemMessageEvent } from "../../ebay/events/system_message_event";
 import type { KickRaidReceivedEvent } from "../../kick/events/raid_received_event";
 import type { TwitchUserNoticeEvent } from "../../twitch/events/user_notice_event";
+import type { WhatnotRaidReceivedEvent } from "../../whatnot/events/raid_received_event";
 import type { GlobalUser } from "../common/user";
 
 export interface GlobalRaidReceivedEvent {
@@ -14,4 +16,6 @@ export interface GlobalRaidReceivedEvent {
   viewerCount?: number | undefined;
   twitch?: TwitchUserNoticeEvent | undefined;
   kick?: KickRaidReceivedEvent | undefined;
+  whatnot?: WhatnotRaidReceivedEvent | undefined;
+  ebay?: EbaySystemMessageEvent | undefined;
 }

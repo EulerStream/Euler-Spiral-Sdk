@@ -5,12 +5,20 @@
 // source: v1/protocol/commands/subscribe.proto
 
 /* eslint-disable */
+import type { EbayCloseDetail } from "../../platforms/ebay/common/close_detail";
+import type { EbaySubscribeCommandOptions } from "../../platforms/ebay/common/subscribe_command_options";
 import type { KickCloseDetail } from "../../platforms/kick/common/close_detail";
 import type { KickSubscribeCommandOptions } from "../../platforms/kick/common/subscribe_command_options";
+import type { ShopeeCloseDetail } from "../../platforms/shopee/common/close_detail";
+import type { ShopeeSubscribeCommandOptions } from "../../platforms/shopee/common/subscribe_command_options";
 import type { TikTokCloseDetail } from "../../platforms/tiktok/common/close_detail";
 import type { TikTokSubscribeCommandOptions } from "../../platforms/tiktok/common/subscribe_command_options";
 import type { TwitchCloseDetail } from "../../platforms/twitch/common/close_detail";
 import type { TwitchSubscribeCommandOptions } from "../../platforms/twitch/common/subscribe_command_options";
+import type { WhatnotCloseDetail } from "../../platforms/whatnot/common/close_detail";
+import type { WhatnotSubscribeCommandOptions } from "../../platforms/whatnot/common/subscribe_command_options";
+import type { YouTubeCloseDetail } from "../../platforms/youtube/common/close_detail";
+import type { YouTubeSubscribeCommandOptions } from "../../platforms/youtube/common/subscribe_command_options";
 import type { CommandContext } from "../commands";
 import type { Platform } from "../framing";
 
@@ -35,6 +43,10 @@ export interface SubscribeCommand {
   tiktok?: TikTokSubscribeCommandOptions | undefined;
   twitch?: TwitchSubscribeCommandOptions | undefined;
   kick?: KickSubscribeCommandOptions | undefined;
+  youtube?: YouTubeSubscribeCommandOptions | undefined;
+  shopee?: ShopeeSubscribeCommandOptions | undefined;
+  whatnot?: WhatnotSubscribeCommandOptions | undefined;
+  ebay?: EbaySubscribeCommandOptions | undefined;
 }
 
 export interface SubscribeResult {
@@ -43,4 +55,8 @@ export interface SubscribeResult {
   tiktok?: TikTokCloseDetail | undefined;
   twitch?: TwitchCloseDetail | undefined;
   kick?: KickCloseDetail | undefined;
+  youtube?: YouTubeCloseDetail | undefined;
+  shopee?: ShopeeCloseDetail | undefined;
+  whatnot?: WhatnotCloseDetail | undefined;
+  ebay?: EbayCloseDetail | undefined;
 }

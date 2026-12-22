@@ -7,6 +7,7 @@
 /* eslint-disable */
 import type { KickGiftedSubscriptionsEvent } from "../../kick/events/gifted_subscriptions_event";
 import type { TwitchUserNoticeEvent } from "../../twitch/events/user_notice_event";
+import type { YouTubeMembershipGiftEvent } from "../../youtube/events/membership_gift_event";
 import type { GlobalUser } from "../common/user";
 
 export interface GlobalSubscriptionGiftedEvent {
@@ -21,4 +22,5 @@ export interface GlobalSubscriptionGiftedEvent {
   tier?: string | undefined;
   twitch?: TwitchUserNoticeEvent | undefined;
   kick?: KickGiftedSubscriptionsEvent | undefined;
+  youtube?: YouTubeMembershipGiftEvent | undefined;
 }

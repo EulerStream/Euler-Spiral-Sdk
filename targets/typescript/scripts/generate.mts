@@ -131,13 +131,22 @@ const inGlobal = new Set(protos
 
 // These a connector sends by themselves too, when what they tell is nobody else's: a chat cleared whole, an unfollow
 const SENT_ALONE = [
+  "EbaySystemMessageEvent",
   "KickFollowersUpdatedEvent",
   "KickStreamUpEvent",
+  "ShopeeSessionEndEvent",
   "TwitchClearChatEvent",
   "TwitchMessagePinnedEvent",
   "TwitchRewardRedemptionEvent",
   "TwitchStreamUpEvent",
   "TwitchUserNoticeEvent",
+  "WhatnotAuctionEndedEvent",
+  "WhatnotAuctionStartedEvent",
+  "WhatnotLivestreamStatusEvent",
+  "WhatnotLivestreamUpdateEvent",
+  "WhatnotNewBidEvent",
+  "WhatnotPresenceDiffEvent",
+  "YouTubeModeChangeEvent",
 ];
 
 for (const name of SENT_ALONE) {
@@ -158,6 +167,7 @@ writeFileSync(
 // GlobalMessageSentEvent -> GLOBAL_MESSAGE_SENT
 const toMember = (name: string): string => name
   .replace(/Event$/, "")
+  .replace("YouTube", "Youtube")
   .replace("TikTok", "Tiktok")
   .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
   .replace(/([a-z0-9])([A-Z])/g, "$1_$2")

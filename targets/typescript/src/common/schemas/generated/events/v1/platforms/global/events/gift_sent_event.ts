@@ -8,6 +8,10 @@
 import type { KickGiftEvent } from "../../kick/events/gift_event";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { TwitchChatMessageEvent } from "../../twitch/events/chat_message_event";
+import type { WhatnotTipSentEvent } from "../../whatnot/events/tip_sent_event";
+import type { YouTubeGiftEvent } from "../../youtube/events/gift_event";
+import type { YouTubeSuperChatEvent } from "../../youtube/events/super_chat_event";
+import type { YouTubeSuperStickerEvent } from "../../youtube/events/super_sticker_event";
 import type { GlobalValue } from "../common/currency";
 import type { GlobalUser } from "../common/user";
 
@@ -21,4 +25,11 @@ export interface GlobalGiftSentEvent {
   tiktok?: TikTokWebcastMessage | undefined;
   twitch?: TwitchChatMessageEvent | undefined;
   kick?: KickGiftEvent | undefined;
+  youtubeSuperChat?: YouTubeSuperChatEvent | undefined;
+  whatnot?:
+    | WhatnotTipSentEvent
+    | undefined;
+  /** a platform's second source counts up from 110, clear of the per-platform numbers */
+  youtubeSuperSticker?: YouTubeSuperStickerEvent | undefined;
+  youtubeGift?: YouTubeGiftEvent | undefined;
 }

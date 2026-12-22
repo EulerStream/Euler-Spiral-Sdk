@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import type { KickUserUnbannedEvent } from "../../kick/events/user_unbanned_event";
+import type { ShopeeHostUserBanInSessionEvent } from "../../shopee/events/ban_state_events";
 import type { TikTokWebcastMessage } from "../../tiktok/common/webcast_message";
 import type { GlobalUser } from "../common/user";
 
@@ -17,4 +18,5 @@ export interface GlobalUserUnbannedEvent {
   moderator?: GlobalUser | undefined;
   tiktok?: TikTokWebcastMessage | undefined;
   kick?: KickUserUnbannedEvent | undefined;
+  shopee?: ShopeeHostUserBanInSessionEvent | undefined;
 }
