@@ -4,6 +4,7 @@ package com.eulerstream.spiral.v1.global;
 
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
+import "v1/platforms/shopee/events/user_share_event.proto";
 import "v1/platforms/whatnot/events/livestream_shared_event.proto";
 
 message GlobalStreamSharedEvent {
@@ -13,6 +14,7 @@ message GlobalStreamSharedEvent {
 
   oneof source {
     tiktok.TikTokWebcastMessage tiktok = 100;
+    shopee.ShopeeUserShareEvent shopee = 104;
     whatnot.WhatnotLivestreamSharedEvent whatnot = 105;
   }
 

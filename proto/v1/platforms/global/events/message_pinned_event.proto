@@ -6,6 +6,7 @@ import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/message_pinned_event.proto";
 import "v1/platforms/kick/events/message_pinned_event.proto";
+import "v1/platforms/shopee/events/message_pinned_event.proto";
 import "v1/platforms/ebay/events/message_pinned_event.proto";
 
 message GlobalMessagePinnedEvent {
@@ -19,6 +20,7 @@ message GlobalMessagePinnedEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchMessagePinnedEvent twitch = 101;
     kick.KickMessagePinnedEvent kick = 102;
+    shopee.ShopeeMessagePinnedEvent shopee = 104;
     ebay.EbayMessagePinnedEvent ebay = 106;
   }
 

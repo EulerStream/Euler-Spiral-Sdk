@@ -8,6 +8,7 @@ import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/chat_message_event.proto";
 import "v1/platforms/kick/events/chat_message_event.proto";
 import "v1/platforms/youtube/events/chat_message_event.proto";
+import "v1/platforms/shopee/events/chat_message_event.proto";
 import "v1/platforms/whatnot/events/chat_message_event.proto";
 import "v1/platforms/ebay/events/chat_message_event.proto";
 
@@ -30,6 +31,7 @@ message GlobalMessageSentEvent {
     twitch.TwitchChatMessageEvent twitch = 101;
     kick.KickChatMessageEvent kick = 102;
     youtube.YouTubeChatMessageEvent youtube = 103;
+    shopee.ShopeeChatMessageEvent shopee = 104;
     whatnot.WhatnotChatMessageEvent whatnot = 105;
     ebay.EbayChatMessageEvent ebay = 106;
   }

@@ -7,6 +7,7 @@ import "v1/platforms/twitch/events/poll_event.proto";
 import "v1/platforms/kick/events/poll_event.proto";
 import "v1/platforms/kick/events/poll_deleted_event.proto";
 import "v1/platforms/youtube/events/poll_update_event.proto";
+import "v1/platforms/shopee/events/poll_events.proto";
 
 enum GlobalPollStatus {
   GLOBAL_POLL_STATUS_UNSPECIFIED = 0;   // the platform does not say
@@ -27,6 +28,8 @@ message GlobalPollEvent {
     twitch.TwitchPollEvent twitch = 101;
     kick.KickPollEvent kick = 102;
     youtube.YouTubePollUpdateEvent youtube = 103;
+    shopee.ShopeePollMetaEvent shopee = 104;
+    shopee.ShopeePollStatsEvent shopee_poll_stats = 110;
     kick.KickPollDeletedEvent kick_poll_deleted = 111;
   }
 

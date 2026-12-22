@@ -11,6 +11,8 @@ import "v1/platforms/kick/events/stream_down_event.proto";
 import "v1/platforms/kick/events/stream_up_event.proto";
 import "v1/platforms/kick/common/close_detail.proto";
 import "v1/platforms/youtube/common/close_detail.proto";
+import "v1/platforms/shopee/common/close_detail.proto";
+import "v1/platforms/shopee/events/session_end_event.proto";
 import "v1/platforms/whatnot/common/close_detail.proto";
 import "v1/platforms/whatnot/events/livestream_status_event.proto";
 import "v1/platforms/whatnot/events/livestream_update_event.proto";
@@ -39,6 +41,7 @@ message GlobalRoomStatusChangedEvent {
     twitch.TwitchCloseDetail twitch = 101;
     kick.KickCloseDetail kick = 102;
     youtube.YouTubeCloseDetail youtube = 103;
+    shopee.ShopeeCloseDetail shopee = 104;
     whatnot.WhatnotCloseDetail whatnot = 105;
     ebay.EbayCloseDetail ebay = 106;
   }
@@ -49,6 +52,7 @@ message GlobalRoomStatusChangedEvent {
     kick.KickStreamDownEvent kick_stream_down = 112;
     twitch.TwitchStreamUpEvent twitch_stream_up = 113;
     twitch.TwitchStreamDownEvent twitch_stream_down = 114;
+    shopee.ShopeeSessionEndEvent shopee_session_end = 115;
     whatnot.WhatnotLivestreamStatusEvent whatnot_livestream_status = 116;
     ebay.EbayStreamDownEvent ebay_stream_down = 117;
     whatnot.WhatnotLivestreamUpdateEvent whatnot_livestream_update = 118;

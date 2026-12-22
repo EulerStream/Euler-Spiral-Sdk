@@ -5,6 +5,7 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/join_event.proto";
+import "v1/platforms/shopee/events/join_session_event.proto";
 import "v1/platforms/whatnot/events/presence_diff_event.proto";
 
 message GlobalUserJoinedEvent {
@@ -14,6 +15,7 @@ message GlobalUserJoinedEvent {
   oneof source {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchJoinEvent twitch = 101;
+    shopee.ShopeeJoinSessionEvent shopee = 104;
     whatnot.WhatnotPresenceDiffEvent whatnot = 105;   // the one join this event is of
   }
 

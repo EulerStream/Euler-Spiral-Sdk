@@ -6,6 +6,7 @@ import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/twitch/events/clear_chat_event.proto";
 import "v1/platforms/kick/events/user_banned_event.proto";
+import "v1/platforms/shopee/events/ban_state_events.proto";
 
 message GlobalUserBannedEvent {
 
@@ -17,6 +18,7 @@ message GlobalUserBannedEvent {
     tiktok.TikTokWebcastMessage tiktok = 100;
     twitch.TwitchClearChatEvent twitch = 101;
     kick.KickUserBannedEvent kick = 102;
+    shopee.ShopeeHostUserBanInSessionEvent shopee = 104;
   }
 
 }

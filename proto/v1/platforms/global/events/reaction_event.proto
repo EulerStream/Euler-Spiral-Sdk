@@ -5,6 +5,8 @@ package com.eulerstream.spiral.v1.global;
 import "v1/platforms/global/common/user.proto";
 import "v1/platforms/tiktok/common/webcast_message.proto";
 import "v1/platforms/youtube/events/reaction_event.proto";
+import "v1/platforms/shopee/events/friend_like_event.proto";
+import "v1/platforms/shopee/events/session_count_event.proto";
 import "v1/platforms/ebay/events/reaction_event.proto";
 
 // Likes and emoji reactions
@@ -18,7 +20,9 @@ message GlobalReactionEvent {
   oneof source {
     tiktok.TikTokWebcastMessage tiktok = 100;
     youtube.YouTubeReactionEvent youtube = 103;
+    shopee.ShopeeSessionCountEvent shopee = 104;
     ebay.EbayStreamReactionEvent ebay = 106;
+    shopee.ShopeeFriendLikeEvent shopee_friend_like = 110;
   }
 
 }

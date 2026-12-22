@@ -8,6 +8,7 @@ import "v1/platforms/tiktok/events/room_info_event.proto";
 import "v1/platforms/twitch/events/room_info_event.proto";
 import "v1/platforms/kick/events/room_info_event.proto";
 import "v1/platforms/youtube/events/room_info_event.proto";
+import "v1/platforms/shopee/events/room_info_event.proto";
 import "v1/platforms/whatnot/events/room_info_event.proto";
 import "v1/platforms/ebay/events/room_info_event.proto";
 
@@ -26,6 +27,7 @@ message GlobalRoomInfoEvent {
     twitch.TwitchRoomInfoEvent twitch = 101;
     kick.KickRoomInfoEvent kick = 102;
     youtube.YouTubeRoomInfoEvent youtube = 103;
+    shopee.ShopeeRoomInfoEvent shopee = 104;
     whatnot.WhatnotRoomInfoEvent whatnot = 105;
     ebay.EbayRoomInfoEvent ebay = 106;
   }
