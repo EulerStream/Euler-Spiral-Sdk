@@ -1,9 +1,13 @@
 import * as z from "zod/v4";
 import type {
+    EbaySubscribeCommandOptions,
     KickSubscribeCommandOptions,
     Platform,
+    ShopeeSubscribeCommandOptions,
     TikTokSubscribeCommandOptions,
     TwitchSubscribeCommandOptions,
+    WhatnotSubscribeCommandOptions,
+    YouTubeSubscribeCommandOptions,
 } from "./generated/events";
 
 
@@ -29,6 +33,10 @@ export enum PlatformName {
     KICK = "kick",
     TIKTOK = "tiktok",
     TWITCH = "twitch",
+    YOUTUBE = "youtube",
+    SHOPEE = "shopee",
+    WHATNOT = "whatnot",
+    EBAY = "ebay",
 }
 
 
@@ -71,6 +79,51 @@ export const TikTokOptionsSchema = z.object(
     },
 );
 
+export const ShopeeRegionSchema = z.enum(
+    [
+        "TH",
+        "SG",
+        "MY",
+        "ID",
+        "VN",
+        "PH",
+        "TW",
+        "BR",
+        "MX",
+        "CL",
+        "CO",
+    ],
+);
+
+export type ShopeeRegion = z.infer<typeof ShopeeRegionSchema>;
+
+export const ShopeeOptionsSchema = z.object(
+    {
+        region: ShopeeRegionSchema.default("TH"),
+    },
+);
+
+export const EbayRegionSchema = z.enum(
+    [
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "FR",
+        "DE",
+        "IT",
+        "ES",
+    ],
+);
+
+export type EbayRegion = z.infer<typeof EbayRegionSchema>;
+
+export const EbayOptionsSchema = z.object(
+    {
+        region: EbayRegionSchema.default("US"),
+    },
+);
+
 
 export interface TikTokSessionCookies {
     sessionId: string;
@@ -82,4 +135,8 @@ export interface SubscribeOptions {
     [Platform.PLATFORM_TIKTOK]: Partial<TikTokSubscribeCommandOptions>;
     [Platform.PLATFORM_TWITCH]: Partial<TwitchSubscribeCommandOptions>;
     [Platform.PLATFORM_KICK]: Partial<KickSubscribeCommandOptions>;
+    [Platform.PLATFORM_YOUTUBE]: Partial<YouTubeSubscribeCommandOptions>;
+    [Platform.PLATFORM_SHOPEE]: Partial<ShopeeSubscribeCommandOptions>;
+    [Platform.PLATFORM_WHATNOT]: Partial<WhatnotSubscribeCommandOptions>;
+    [Platform.PLATFORM_EBAY]: Partial<EbaySubscribeCommandOptions>;
 }

@@ -74,6 +74,10 @@ export const PLATFORMS: Record<PlatformName, Platform> = {
     [PlatformName.TIKTOK]: Platform.PLATFORM_TIKTOK,
     [PlatformName.TWITCH]: Platform.PLATFORM_TWITCH,
     [PlatformName.KICK]: Platform.PLATFORM_KICK,
+    [PlatformName.YOUTUBE]: Platform.PLATFORM_YOUTUBE,
+    [PlatformName.SHOPEE]: Platform.PLATFORM_SHOPEE,
+    [PlatformName.WHATNOT]: Platform.PLATFORM_WHATNOT,
+    [PlatformName.EBAY]: Platform.PLATFORM_EBAY,
 };
 
 /** The reverse of PLATFORMS. A command also has a platform's options under this word */

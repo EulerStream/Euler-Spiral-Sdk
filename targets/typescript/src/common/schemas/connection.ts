@@ -64,6 +64,22 @@ const DirectSchema = z.discriminatedUnion(
             PlatformName.KICK,
             NoOptionsSchema,
         ),
+        buildDirectSchema(
+            PlatformName.YOUTUBE,
+            NoOptionsSchema,
+        ),
+        buildDirectSchema(
+            PlatformName.SHOPEE,
+            ShopeeOptionsSchema.prefault({}),
+        ),
+        buildDirectSchema(
+            PlatformName.WHATNOT,
+            NoOptionsSchema,
+        ),
+        buildDirectSchema(
+            PlatformName.EBAY,
+            EbayOptionsSchema.prefault({}),
+        ),
     ],
 );
 

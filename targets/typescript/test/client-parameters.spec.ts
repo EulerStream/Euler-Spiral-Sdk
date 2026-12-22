@@ -184,6 +184,34 @@ describe("the parameters of SpiralWsClient", () => {
             );
         }
     });
+
+    it("do not compile without a direct connection's room, with a transport, or with another platform's region", () => {
+        const wrong: SpiralWsParameters[] = [
+            // @ts-expect-error a direct connection names its platform and uniqueId
+            {
+                mode: ConnectionMode.DIRECT,
+                auth: AUTH,
+            },
+            {
+                mode: ConnectionMode.MULTIPLEXED,
+                auth: AUTH,
+                // @ts-expect-error the client sets its own transport
+                transport: "wss",
+            },
+            {
+                mode: ConnectionMode.DIRECT,
+                auth: AUTH,
+                platform: PlatformName.SHOPEE,
+                uniqueId: "shop",
+                options: {
+                    // @ts-expect-error US is an eBay region
+                    region: "US",
+                },
+            },
+        ];
+
+        expect(wrong).toHaveLength(3);
+    });
 });
 
 describe("the parameters of SpiralSseClient", () => {
