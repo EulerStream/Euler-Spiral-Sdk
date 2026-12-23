@@ -3,8 +3,10 @@ import {
     ClientCloseCode,
     ConnectionMode,
     Platform,
+    PlatformName,
     SpiralErrorCode,
     SubscribeCommandResponseCode,
+    WebcastPlatform,
     type JsonObject,
     type SpiralClient,
     type SpiralEvent,
@@ -64,6 +66,33 @@ const multiplexed: SpiralGrpcParameters = {
     },
 };
 
+const directTwitch: SpiralGrpcParameters = {
+    mode: ConnectionMode.DIRECT,
+    auth: {
+        apiKey: "k",
+    },
+    platform: PlatformName.TWITCH,
+    uniqueId: "xqc",
+};
+
+const directTikTok: SpiralGrpcParameters = {
+    mode: ConnectionMode.DIRECT,
+    auth: {
+        apiKey: "k",
+    },
+    platform: PlatformName.TIKTOK,
+    uniqueId: "tv_asahi_news",
+    options: {
+        normalizeUniqueId: true,
+        useEnterpriseApi: false,
+        webcastPlatform: WebcastPlatform.WEB,
+        cookies: {
+            sessionId: "s",
+            ttTargetIdc: "useast1a",
+        },
+    },
+};
+
 let gateway: MockGrpcGateway | undefined;
 let client: SpiralClient | undefined;
 
@@ -84,6 +113,15 @@ async function start(config: SpiralGrpcParameters, options?: MockGrpcGatewayOpti
     );
     client = started;
     return started;
+}
+
+function errorOf(fn: () => unknown): unknown {
+    try {
+        fn();
+    } catch (error) {
+        return error;
+    }
+    throw new Error("expected a throw");
 }
 
 describe("SpiralGrpcClient", () => {
@@ -117,6 +155,78 @@ describe("SpiralGrpcClient", () => {
             },
         );
         await vi.waitFor(() => expect(messages).toEqual(["hello"]));
+    });
+
+    it("a direct connection sends its room as a SubscribeCommand, receives frames and refuses to send commands", async () => {
+        const connected = await start(directTwitch);
+        const messages: string[] = [];
+        connected.on(
+            SpiralClientEvent.GLOBAL_MESSAGE_SENT,
+            (received) => messages.push(received.payload.text),
+        );
+
+        await connected.connect();
+        gateway!.push(frame);
+
+        expect(gateway!.directRequests[0]).toEqual(
+            {
+                type: "SubscribeCommand",
+                payload: {
+                    platform: Platform.PLATFORM_TWITCH,
+                    channel: "xqc",
+                    twitch: {},
+                },
+            },
+        );
+        await vi.waitFor(() => expect(messages).toEqual(["hello"]));
+        await expect(connected.subscriptions()).rejects.toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_UNSUPPORTED,
+            },
+        );
+    });
+
+    it("a direct TikTok connection carries its options as a command has them", async () => {
+        const connected = await start(directTikTok);
+
+        await connected.connect();
+
+        expect(gateway!.directRequests[0].payload.tiktok).toEqual(
+            {
+                normalizeUniqueId: true,
+                useEnterpriseApi: false,
+                webcastPlatform: "TIKTOK_WEBCAST_PLATFORM_WEB",
+                xCookieHeader: "sessionid=s; tt-target-idc=useast1a",
+            },
+        );
+    });
+
+    it("sends a direct TikTok connection's OAuth token as its session", async () => {
+        const token = "ab".repeat(32);
+        const connected = await start(
+            {
+                mode: ConnectionMode.DIRECT,
+                auth: {
+                    apiKey: "k",
+                },
+                platform: PlatformName.TIKTOK,
+                uniqueId: "tv_asahi_news",
+                options: {
+                    oAuthToken: token,
+                },
+            },
+        );
+
+        await connected.connect();
+
+        expect(gateway!.directRequests[0].payload.tiktok).toEqual(
+            {
+                normalizeUniqueId: true,
+                useEnterpriseApi: false,
+                webcastPlatform: "TIKTOK_WEBCAST_PLATFORM_WEB",
+                xOauthToken: token,
+            },
+        );
     });
 
     it.each([
@@ -286,5 +396,19 @@ describe("SpiralGrpcClient", () => {
                 payload: CHAT,
             }
         )));
+    });
+
+    it("refuses a word it does not know as invalid options", () => {
+        expect(errorOf(() => new SpiralGrpcClient(
+            {
+                ...directTwitch,
+                // @ts-expect-error myspace is not a platform
+                platform: "myspace",
+            },
+        ))).toMatchObject(
+            {
+                code: SpiralErrorCode.SPIRAL_ERROR_CODE_INVALID_OPTIONS,
+            },
+        );
     });
 });

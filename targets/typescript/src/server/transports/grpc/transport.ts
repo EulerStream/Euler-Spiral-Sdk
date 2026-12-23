@@ -1,6 +1,8 @@
 import {
     BaseTransport,
     buildOrigin,
+    buildSubscribeInput,
+    ConnectionMode,
     DEFAULT_HOSTNAME,
     isLocalHost,
     type OutgoingCommand,
@@ -121,6 +123,24 @@ export class GrpcTransport extends BaseTransport<SpiralEvent> {
                 "x-jwt-key": jwtKey,
             },
         );
+
+        if (this.parameters.mode === ConnectionMode.DIRECT) {
+            const { path, requestSerialize, responseDeserialize } = spiralGatewayService.Direct;
+
+            // A call has no URL, so what the URL would say goes in the command it opens with
+            return client.makeServerStreamRequest(
+                path,
+                requestSerialize,
+                responseDeserialize,
+                encodeCommandFrame(
+                    {
+                        type: "SubscribeCommand",
+                        payload: buildSubscribeInput(this.parameters),
+                    },
+                ),
+                metadata,
+            );
+        }
 
         const { path, requestSerialize, responseDeserialize } = spiralGatewayService.Multiplexed;
         this.writable = client.makeBidiStreamRequest(

@@ -4,11 +4,17 @@ import {
     ConnectionSchema,
     Platform,
     PlatformName,
+    TikTokWebcastPlatform,
     Transport,
+    WebcastPlatform,
+    type CommandInput,
+    type DirectConnectionParameters,
     type JsonObject,
+    type OmitEach,
     type SpiralConnectionInput,
     type SpiralConnectionParameters,
     type SpiralEvent,
+    type TikTokSessionCookies,
 } from "./schemas";
 
 
@@ -84,6 +90,53 @@ export const PLATFORMS: Record<PlatformName, Platform> = {
 export const PLATFORM_NAMES = Object.fromEntries(
     Object.entries(PLATFORMS).map(([name, platform]) => [platform, name]),
 ) as Record<Platform, PlatformName>;
+
+const WEBCAST_PLATFORMS: Record<WebcastPlatform, TikTokWebcastPlatform> = {
+    [WebcastPlatform.WEB]: TikTokWebcastPlatform.TIKTOK_WEBCAST_PLATFORM_WEB,
+    [WebcastPlatform.MOBILE]: TikTokWebcastPlatform.TIKTOK_WEBCAST_PLATFORM_MOBILE,
+};
+
+/** The xCookieHeader of a TikTok subscribe, from the two cookies of a logged-in session */
+export function tiktokCookieHeaderOf(session: TikTokSessionCookies): string {
+    return `sessionid=${session.sessionId}; tt-target-idc=${session.ttTargetIdc}`;
+}
+
+/** A direct connection names a YouTube channel by its handle, never by an id, with the `@` or without */
+export function toYouTubeHandle(uniqueId: string): string {
+    return `@${uniqueId.replace(
+        /^@/,
+        "",
+    )}`;
+}
+
+/**
+ * The subscribe a direct connection stands for: its one room, with that platform's options
+ */
+export function buildSubscribeInput(room: OmitEach<DirectConnectionParameters, "mode" | "transport" | "auth">): CommandInput<"SubscribeCommand"> {
+
+    let options: object = room.options;
+
+    if (room.platform === PlatformName.TIKTOK) {
+        const { cookies, oAuthToken, webcastPlatform, ...rest } = room.options;
+        options = {
+            ...rest,
+            webcastPlatform: WEBCAST_PLATFORMS[webcastPlatform],
+            ...(cookies && {
+                xCookieHeader: tiktokCookieHeaderOf(cookies),
+            }),
+            ...(oAuthToken && {
+                xOauthToken: oAuthToken,
+            }),
+        };
+    }
+
+    return {
+        platform: PLATFORMS[room.platform],
+        channel: room.platform === PlatformName.YOUTUBE ? toYouTubeHandle(room.uniqueId) : room.uniqueId,
+        [room.platform]: options,
+    };
+
+}
 
 
 export const DEFAULT_HOSTNAME = "spiral.eulerstream.com";
