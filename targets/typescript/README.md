@@ -105,3 +105,108 @@ const client = new SpiralWsClient({
 
 These go with an API key. A JWT carries its login inside it, put there when it is created, and another one sent beside it is refused. A token is checked when a room is joined: the rooms already joined keep running after it expires. A login that cannot be used is refused with a message that says why, and the room is never connected logged out instead.
 
+## Events
+
+An event has a `type`, a `context` that says where it came from, and a `payload`. The client emits it under its type.
+
+```json
+{
+  "type": "GlobalGiftSentEvent",
+  "context": { "channel": "someuser", "platformContext": { "platform": "PLATFORM_TIKTOK", "platformEventId": "7412…" }, "serverContext": { "serverTsMs": "1766…" } },
+  "payload": {
+    "user": { "username": "alice" },
+    "tiktok": { "method": "TikTokGiftEvent", "msgId": "7412…", "payload": { "giftId": "5655", "repeatCount": 3 } }
+  }
+}
+```
+
+An event that more than one platform has is a `Global…Event`. The platform's own event is beside the shared fields, under the platform's word: `payload.tiktok`, `payload.twitch`. An event only one platform has goes out under that platform's own name. `context.platformContext.platform` says the platform of every event of a room.
+
+| Event | Fires for |
+|---|---|
+| `SpiralClientEvent`, e.g. `SpiralClientEvent.GLOBAL_MESSAGE_SENT` for `GlobalMessageSentEvent` | Every event that can arrive, typed. A platform's own event that a global one carries, e.g. `KickChatMessageEvent`, arrives inside it and has no name here; its type is exported. |
+| A TikTok message, e.g. `SpiralClientEvent.TIKTOK_CHAT_MESSAGE` for what TikTok calls `WebcastChatMessage` | TikTok's own message with every field it has, whether it arrived on its own or as what a global event was made from. |
+| `unknown` | A type this version of the package has no name for. Nothing is dropped. |
+| `frame` | Every event, before the one named for it. |
+| `open`, `close(code: ClientCloseCode, reason)`, `error(spiralError)` | Connection lifecycle and unreadable messages. |
+
+An enum is its name (`"GLOBAL_POLL_STATUS_OPEN"`), and the package exports each one. A 64-bit number is a string, and bytes are base64. A field is always sent when it is zero or an empty list. TikTok's own messages keep TikTok's numbers for their enums.
+
+Command replies arrive as `GlobalCommandEvent` and are also emitted under that name.
+
+There is no automatic reconnect. Subscriptions belong to the connection, so after `close` call `connect()` and then `subscribe()` again for every room you want. A new connection starts with none.
+
+Listeners run inside the connection's message handler. A listener that throws behaves as it would on any event emitter: in Node it becomes an uncaught exception.
+
+## Close codes
+
+`close` gives a `ClientCloseCode` and a sentence that says why.
+
+| Code | `CLIENT_CLOSE_CODE_…` | What to do |
+|---|---|---|
+| `1000` | `NORMAL` | Nothing: you closed it. |
+| `1008` | `SLOW_CLIENT` | Too many messages were waiting to be sent. Reconnect, and read them as they arrive. |
+| `1011` | `INTERNAL_SERVER_ERROR` | Reconnect with backoff. |
+| `1012` | `SERVICE_RESTART` | Reconnect with backoff. |
+| `4400` | `INVALID_OPTIONS` | Correct the parameters. The same ones are refused again. |
+| `4401` | `INVALID_AUTH` | Check the API key, the JWT or the TikTok login, and that your plan has what was asked for. |
+| `4403` | `NO_PERMISSION` | Check what the key or the JWT may connect to. |
+| `4408` | `KEEPALIVE_TIMEOUT` | The client stopped answering pings. Reconnect. |
+| `4429` | `TOO_MANY_CONNECTIONS` | A limit was reached. Close another connection, or wait for the limit to reset. |
+| `4555` | `MAX_LIFETIME_EXCEEDED` | The connection was open for 48 hours. Reconnect. |
+| `4558` | `NO_SUBSCRIPTION` | A multiplexed connection held no subscription for 60 seconds, from when it opened or from when it left its last room. Connect when you have a room to join. |
+
+## The legacy client
+
+`TikTokSpiralClient`, on `./legacy`, speaks the `ws.eulerstream.com` contract: one TikTok room over a WebSocket, no commands. It alone has a `schemaVersion`, in its `features`: `"v1"`, `"v2"` (the default) or `"v3"`, which also types its events.
+
+```ts
+import { TikTokSpiralClient } from "@eulerstream/euler-spiral-sdk/legacy";
+
+const client = new TikTokSpiralClient({ uniqueId: "@someuser", apiKey: process.env.EULER_API_KEY });
+```
+
+## Browsers
+
+**The credential is in the URL.** A browser cannot set a header on a `WebSocket` or an `EventSource`, so the key travels as a query parameter (`auth.jwtKey`; `jwtKey` on the legacy client). Whatever a page connects with can be read by whoever opens the page. A page must therefore use a JWT that your server created for that visitor, and never an API key.
+
+**Other origins.** A WebSocket is not subject to CORS, and the gateway does not check `Origin`. The SSE routes answer `Access-Control-Allow-Origin: *` and never allow credentials, so a page on any origin can open a stream. A reader that sends its key in an `x-jwt-key` header instead (`fetch` can, `EventSource` cannot) is preflighted by the browser, and the gateway answers that `OPTIONS` request.
+
+**Closes.** `EventSource` shows neither the status nor the body of a response. The gateway therefore answers an SSE request with a `200` stream whatever happens, and says why the stream ends, a refused connection included, in a last `close` event that carries the code and reason. The client hands them to its `close` listeners, as the WebSocket client does, and closes the `EventSource` so that the browser does not reconnect. A browser's `WebSocket` sends only `1000` or `3000` to `4999` as a close code, and at most 123 bytes of reason: `close(code, reason)` with anything else closes the socket without them.
+
+**Bundlers.** No polyfill is needed. The builds are ES modules with bare imports of `eventemitter3` and `zod`, so a page without a bundler needs an import map.
+
+Under a Content-Security-Policy without `'unsafe-eval'` the clients work, but zod tries `new Function` once when it is first imported, and the browser reports that as a violation. To avoid the report, import a module that calls `z.config({ jitless: true })` before the first import of the client.
+
+## gRPC (Node.js only)
+
+`SpiralGrpcClient`, on `@eulerstream/euler-spiral-sdk/server`, connects over gRPC instead of a WebSocket.
+
+It takes the same connection parameters and has the same events and methods. protobuf is only the envelope: a frame holds the event's type, its context, and its JSON as a `google.protobuf.Struct`, so an event reads the same as over a WebSocket. This entry is the only one that decodes protobuf. The mode picks the call: a direct connection is one request and a stream of events, a multiplexed one is a bidirectional stream.
+
+```ts
+import { ConnectionMode, Platform, PlatformName } from "@eulerstream/euler-spiral-sdk/server";
+import { SpiralGrpcClient } from "@eulerstream/euler-spiral-sdk/server";
+
+const direct = new SpiralGrpcClient({
+  mode: ConnectionMode.DIRECT,
+  auth: { apiKey: process.env.EULER_API_KEY! },
+  platform: PlatformName.TWITCH,
+  uniqueId: "xqc",
+});
+
+const multiplexed = new SpiralGrpcClient({
+  mode: ConnectionMode.MULTIPLEXED,
+  auth: { apiKey: process.env.EULER_API_KEY! },
+});
+
+await multiplexed.connect();
+await multiplexed.subscribe(Platform.PLATFORM_TWITCH, "xqc");
+```
+
+The credential travels as call metadata (`x-api-key` or `x-jwt-key`). A direct connection cannot send commands: they reject with `SPIRAL_ERROR_CODE_UNSUPPORTED`. When the gateway closes a stream, the `close` event carries the Spiral close code from the `spiral-close-code` trailer.
+
+Another language needs a client generated from the gateway's protos: `v1/protocol/gateway.proto` and what it imports. They are not in this package, but in [`proto`](https://github.com/EulerStream/Euler-Spiral-Sdk/tree/master/proto) in its repository. `Direct` and `Multiplexed` both take a `CommandFrame`. A `Struct` has every number as a double, which is why 64-bit ids are strings.
+
+The same entry holds what a gRPC server for this contract needs: `spiralGatewayService` (the grpc-js service definition, in which every message crosses as bytes) and the mapping between Spiral close codes and gRPC statuses.
+
