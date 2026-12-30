@@ -13,6 +13,8 @@ export enum TikTokClientCloseCode {
   TIKTOK_CLIENT_CLOSE_CODE_INVALID_AUTH = 4401,
   TIKTOK_CLIENT_CLOSE_CODE_NO_PERMISSION = 4403,
   TIKTOK_CLIENT_CLOSE_CODE_NOT_LIVE = 4404,
+  /** TIKTOK_CLIENT_CLOSE_CODE_LIVE_RESTRICTED - The LIVE is on but not open to this viewer; the detail's reason says which restriction */
+  TIKTOK_CLIENT_CLOSE_CODE_LIVE_RESTRICTED = 4423,
   TIKTOK_CLIENT_CLOSE_CODE_TOO_MANY_CONNECTIONS = 4429,
   TIKTOK_CLIENT_CLOSE_CODE_TIKTOK_CLOSED_CONNECTION = 4500,
   TIKTOK_CLIENT_CLOSE_CODE_WEBCAST_FETCH_ERROR = 4556,
@@ -21,4 +23,9 @@ export enum TikTokClientCloseCode {
 
 export interface TikTokCloseDetail {
   closeCode: TikTokClientCloseCode;
+  /**
+   * Set only with LIVE_RESTRICTED: the word the HTTP API answers the same refusal with in `detail.reason`,
+   * such as `limited_audience`, `age_restricted` or `subscribers_only`. Words may be added.
+   */
+  reason?: string | undefined;
 }

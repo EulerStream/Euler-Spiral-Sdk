@@ -10,4 +10,9 @@ import type { TikTokClientCloseCode } from "../../../../../../codes";
 
 export interface TikTokCloseDetail {
   closeCode: keyof typeof TikTokClientCloseCode;
+  /**
+   * Set only with LIVE_RESTRICTED: the word the HTTP API answers the same refusal with in `detail.reason`,
+   * such as `limited_audience`, `age_restricted` or `subscribers_only`. Words may be added.
+   */
+  reason?: string | undefined;
 }
