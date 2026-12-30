@@ -1,7 +1,29 @@
 {
   "name": "@eulerstream/euler-spiral-sdk",
   "version": "0.1.0",
+  "description": "Euler Stream Spiral: live events of TikTok, Twitch, Kick, YouTube, Shopee, Whatnot and eBay over one connection, in a page or in Node.js.",
   "author": "eulerstream",
+  "homepage": "https://www.eulerstream.com/docs/spiral",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EulerStream/Euler-Spiral-Sdk.git",
+    "directory": "targets/typescript"
+  },
+  "keywords": [
+    "tiktok",
+    "tiktok live",
+    "twitch",
+    "kick",
+    "youtube",
+    "shopee",
+    "whatnot",
+    "ebay",
+    "live chat",
+    "livestream",
+    "websocket",
+    "sse",
+    "grpc"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
