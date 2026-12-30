@@ -37,6 +37,7 @@ describe("close codes and gRPC statuses", () => {
         [4401, status.UNAUTHENTICATED],
         [4403, status.PERMISSION_DENIED],
         [4404, status.NOT_FOUND],
+        [4423, status.PERMISSION_DENIED],
         [4429, status.RESOURCE_EXHAUSTED],
         [4555, status.UNAVAILABLE],
         [1011, status.INTERNAL],

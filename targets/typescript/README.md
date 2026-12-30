@@ -156,6 +156,8 @@ Listeners run inside the connection's message handler. A listener that throws be
 | `4555` | `MAX_LIFETIME_EXCEEDED` | The connection was open for 48 hours. Reconnect. |
 | `4558` | `NO_SUBSCRIPTION` | A multiplexed connection held no subscription for 60 seconds, from when it opened or from when it left its last room. Connect when you have a room to join. |
 
+A direct connection has one room and closes with it, so it can also carry a `TikTokClientCloseCode`: `4404` when the room is offline and `4005` when the stream ends, on every platform, and TikTok's own `4006`, `4423`, `4500`, `4556` and `4557`. `4423` is a LIVE that is on but not open to the viewer: the reason is the word of its restriction, such as `limited_audience`, `age_restricted` or `subscribers_only`.
+
 ## The legacy client
 
 `TikTokSpiralClient`, on `./legacy`, speaks the `ws.eulerstream.com` contract: one TikTok room over a WebSocket, no commands. It alone has a `schemaVersion`, in its `features`: `"v1"`, `"v2"` (the default) or `"v3"`, which also types its events.
