@@ -1,9 +1,9 @@
 # EulerStream Spiral SDK
 
-SDKs for Spiral, the [Euler Stream](https://www.eulerstream.com) API for LIVE events. Receive the chat, gifts, likes and viewers of TikTok LIVE, Twitch, Kick, YouTube, Shopee, Whatnot and eBay rooms as strongly-typed JSON, with as many rooms as you like on one connection.
+SDKs for Spiral, the [Euler Stream](https://www.eulerstream.com?utm_source=eulerstream_euler_spiral_sdk&utm_medium=referral&utm_campaign=readme_text) API for LIVE events. Receive the chat, gifts, likes and viewers of TikTok LIVE, Twitch, Kick, YouTube, Shopee, Whatnot and eBay rooms as strongly-typed JSON, with as many rooms as you like on one connection.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&style=flat-square)](https://www.linkedin.com/in/isaackogan/)
-[![Patrons](https://www.eulerstream.com/api/pips/patrons?v=002)](https://www.eulerstream.com/)
+[![Patrons](https://www.eulerstream.com/api/pips/patrons?v=002)](https://www.eulerstream.com/?utm_source=eulerstream_euler_spiral_sdk&utm_medium=referral&utm_campaign=readme_badge)
 ![Connections](https://tiktok.eulerstream.com/analytics/pips)
 ![Stars](https://img.shields.io/github/stars/EulerStream/Euler-Spiral-Sdk?style=flat&color=0274b5&alt=1)
 ![Issues](https://img.shields.io/github/issues/EulerStream/Euler-Spiral-Sdk)
@@ -14,7 +14,7 @@ SDKs for Spiral, the [Euler Stream](https://www.eulerstream.com) API for LIVE ev
 <tr>
     <td><br/><img width="180px" style="border-radius: 10px" src="https://raw.githubusercontent.com/isaackogan/TikTokLive/master/.github/SquareLogo.png"><br/><br/></td>
     <td>
-        <a href="https://www.eulerstream.com">
+        <a href="https://www.eulerstream.com?utm_source=eulerstream_euler_spiral_sdk&utm_medium=referral&utm_campaign=readme_text">
             <strong>Euler Stream</strong> is a paid TikTok LIVE service providing managed TikTok LIVE WebSocket connections, increased access, TikTok LIVE alerts, JWT authentication and more.
         </a>
     </td>
@@ -145,7 +145,7 @@ What to do about each one, and the codes that only a connection to a single room
 
 ## Documentation
 
-Guides and API keys are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral).
+Guides and API keys are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral?utm_source=eulerstream_euler_spiral_sdk&utm_medium=referral&utm_campaign=readme_text).
 
 ## License
 

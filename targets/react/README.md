@@ -10,7 +10,7 @@ One connection carries every room. You name the rooms once, on a provider, and t
 npm install @eulerstream/spiral-react-sdk
 ```
 
-It needs React 18 or later. Everything of [`@eulerstream/euler-spiral-sdk`](https://www.npmjs.com/package/@eulerstream/euler-spiral-sdk) for a page is exported from here too, so one import is enough. Guides and tokens are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral).
+It needs React 18 or later. Everything of [`@eulerstream/euler-spiral-sdk`](https://www.npmjs.com/package/@eulerstream/euler-spiral-sdk) for a page is exported from here too, so one import is enough. Guides and tokens are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral?utm_source=eulerstream_euler_spiral_sdk_react&utm_medium=referral&utm_campaign=readme_text).
 
 ## Quick start
 

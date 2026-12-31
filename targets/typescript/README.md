@@ -16,7 +16,7 @@ There is no import without one of these. A browser build that imports `/server` 
 npm install @eulerstream/euler-spiral-sdk
 ```
 
-Node.js 22 or later has the `WebSocket` the clients use. On an older one, pass the `ws` package's (see Connecting). Guides and the API key are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral).
+Node.js 22 or later has the `WebSocket` the clients use. On an older one, pass the `ws` package's (see Connecting). Guides and the API key are at [eulerstream.com/docs/spiral](https://www.eulerstream.com/docs/spiral?utm_source=eulerstream_euler_spiral_sdk_typescript&utm_medium=referral&utm_campaign=readme_text).
 
 ## Quick start
 
