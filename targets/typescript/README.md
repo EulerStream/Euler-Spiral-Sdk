@@ -212,3 +212,6 @@ Another language needs a client generated from the gateway's protos: `v1/protoco
 
 The same entry holds what a gRPC server for this contract needs: `spiralGatewayService` (the grpc-js service definition, in which every message crosses as bytes) and the mapping between Spiral close codes and gRPC statuses.
 
+## License
+
+This package is licensed under a modified AGPL License: the GNU AGPL-3.0 with additional permissions and exceptions under its section 7. See the `LICENSE` file in this package for details.

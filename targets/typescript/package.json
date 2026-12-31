@@ -2,6 +2,7 @@
   "name": "@eulerstream/euler-spiral-sdk",
   "version": "0.1.0",
   "description": "Euler Stream Spiral: live events of TikTok, Twitch, Kick, YouTube, Shopee, Whatnot and eBay over one connection, in a page or in Node.js.",
+  "license": "AGPL-3.0-only",
   "author": "eulerstream",
   "homepage": "https://www.eulerstream.com/docs/spiral",
   "repository": {
