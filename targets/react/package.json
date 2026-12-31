@@ -1,0 +1,71 @@
+{
+  "name": "@eulerstream/spiral-react-sdk",
+  "version": "0.1.0",
+  "description": "Euler Stream Spiral for React: live events of TikTok, Twitch, Kick, YouTube, Shopee, Whatnot and eBay in an overlay or a page.",
+  "license": "AGPL-3.0-only",
+  "author": "eulerstream",
+  "homepage": "https://www.eulerstream.com/docs/spiral",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EulerStream/Euler-Spiral-Sdk.git",
+    "directory": "targets/react"
+  },
+  "keywords": [
+    "react",
+    "hooks",
+    "overlay",
+    "obs",
+    "tiktok",
+    "tiktok live",
+    "twitch",
+    "kick",
+    "youtube",
+    "live chat",
+    "livestream"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "@eulerstream:registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown --config-loader unconfig",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@eulerstream/euler-spiral-sdk": "^0.1.0",
+    "zustand": "^5.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eventemitter3": "^5.0.4",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.21.10",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
