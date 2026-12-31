@@ -1,0 +1,101 @@
+name: "Release: Publish @eulerstream/euler-spiral-sdk"
+
+# Publishes targets/typescript to npmjs.org.
+#
+# npm lets this workflow in as a trusted publisher, with no token. That is set in the package's settings on npmjs.com
+# (repository EulerStream/Euler-Spiral-Sdk, workflow release-typescript.yml), so the package has to be there first:
+# the first version is published by hand, from targets/typescript, with `npm publish`.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump — skip to abort'
+        type: choice
+        options:
+          - skip
+          - patch
+          - minor
+          - major
+        default: skip
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  check-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce master branch
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "::error::Release must be triggered from master, got ${{ github.ref }}"
+          exit 1
+
+  publish:
+    needs: check-branch
+    if: ${{ inputs.bump != 'skip' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: targets/typescript
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+
+      - name: Upgrade npm for Trusted Publishing
+        working-directory: .
+        run: npm install -g npm@latest
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm run typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Bump version
+        run: npm version ${{ inputs.bump }} --no-git-tag-version
+
+      - name: Read new version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      # Its prepack builds dist. The provenance names this repository and this workflow run
+      - name: Publish to npm (Trusted Publishing via OIDC)
+        run: npm publish --provenance
+
+      - name: Commit + tag
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add targets/typescript/package.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: release @eulerstream/euler-spiral-sdk v${{ steps.version.outputs.version }} [skip ci]"
+          git tag "euler-spiral-sdk-v${{ steps.version.outputs.version }}"
+          git push
+          git push origin "euler-spiral-sdk-v${{ steps.version.outputs.version }}"
+
+      - name: GitHub release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "euler-spiral-sdk-v${{ steps.version.outputs.version }}"
+          --title "@eulerstream/euler-spiral-sdk v${{ steps.version.outputs.version }}"
+          --generate-notes
+          --verify-tag
+
+      - name: Summary
+        run: echo "### Published @eulerstream/euler-spiral-sdk@${{ steps.version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
