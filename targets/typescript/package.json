@@ -25,7 +25,17 @@
     "sse",
     "grpc"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "@eulerstream:registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "exports": {
     "./browser": {
@@ -48,6 +58,7 @@
   "scripts": {
     "generate": "tsx scripts/generate.mts",
     "build": "tsdown --config-loader unconfig",
+    "prepack": "pnpm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts && tsc --noEmit -p test/browser/tsconfig.json"
